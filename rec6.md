@@ -6,53 +6,95 @@ title: Introduction to Control -- Recitation 6
 
 ## Nyquist Plot
 
-The denominator of a closed-loop system is of the form:
+For a unity negative-feedback system with open-loop transfer function $G(s)$, the closed-loop characteristic equation is
 
 $$
-1 + G(s).
+    1+G(s)=0.
 $$
 
-The idea behind the Nyquist plot is to study this expression as a function of frequency $\omega$ to determine at whether the system is unstable.
+The idea behind the Nyquist criterion is to study the frequency response of $G(s)$ to determine whether the closed-loop system is stable, without explicitly solving its characteristic equation.
 
-## Reminder – Cauchy’s Principle
+## Reminder – Cauchy's Argument Principle
 
-If we map a contour $\Gamma_s$ in the $s$-plane to the $\omega$-plane, we obtain a contour $\Gamma_\omega$ that encircles the origin $N$ times in the counter-clockwise direction, then:
+If we map a **clockwise-oriented** contour $\Gamma_s$ in the $s$-plane through $G(s)$, we obtain a contour $\Gamma_\omega=G(\Gamma_s)$. If this contour makes $N$ net counter-clockwise encirclements of the origin, then:
 
 $$
 N = P-Z.
 $$
 
-Where $P$ is the number of poles of $G(s)$ enclosed by $\Gamma_s$ in the original plane, and $Z$ is the number of zeros of $G(s)$ enclosed by $\Gamma_s$. Essentially, there are $N$ more zeros than poles.
+Here, $P$ is the number of poles of $G(s)$ enclosed by $\Gamma_s$ in the original plane, and $Z$ is the number of zeros of $G(s)$ enclosed by $\Gamma_s$. Both are counted with multiplicity, and we assume that there are no poles or zeros on the contour. Thus, $N$ is the number of poles minus the number of zeros.
 
 ### Example
 
-For a given transfer function:
+Consider the transfer function
 
 $$
 G(s) = \frac{(s-1)(s-2)}{s-3}.
 $$
 
-There are two zeros in the right half-plane, $s=1,2$ and one pole in the right half-plane, $s=3$, so:
+There are two zeros in the right half-plane, $s=1,2$, and one pole in the right half-plane, $s=3$.
 
 ```{figure} images/Rec6/rec61.png
 ---
 width: 70%
 name: fig:ex4
 ---
-Contour $\Gamma_s$ in the $s$-plane and $\Gamma_\omega$ in the $\omega$-plane.
+Contour $\Gamma_s$ in the $s$-plane and its mapped contour $\Gamma_\omega=G(\Gamma_s)$ in the $G$-plane.
 ```
 
 $$
-N = 2 - 1 = 1.
+N = P-Z = 1 - 2 = -1.
 $$
 
-This means there is one encirclement of the origin. The number of encirclements around the origin indicates how many more zeros exist than poles. However, we prefer to have no zeros at all (since a zero in $1+G(s)$ corresponds to a pole in the closed-loop system). Hence, we want to know the number of poles in advance.
+This means there is one **clockwise** encirclement of the origin.
 
-To determine if there are zeros in the right half-plane of $1 + G(s) $, we choose a contour $\Gamma_N$ that encloses the entire right half-plane. This means it extends from $-j\infty$ to $+j\infty$, encloses the right half-plane, and returns to the origin.
+Recall that for a unity negative-feedback system, the closed-loop transfer function is
 
-The Nyquist plot is the contour in the $\omega$-plane, $\Gamma_\omega=G(\Gamma_N)$ corresponding to the contour $\Gamma_N$ in the $s$-plane that encloses the right half-plane.
+$$
+    T(s)=\frac{G(s)}{1+G(s)}=1-\frac{1}{1+G(s)}.
+$$
 
-Instead of plotting $1+G(s)$, we directly plot the Nyquist plot of $G(s)$ and analyze encirclements around $-1$. By symmetry, we can calculate only the upper half-plane and mirror it downwards.
+Thus, the zeros of $1+G(s)$ are exactly the poles of $T(s)$, with the same multiplicities. In particular, if $1+G(s_0)=0$, then $G(s_0)=-1$, so the numerator of $T(s)$ is nonzero and the denominator is zero.
+
+Therefore, determining the number of right-half-plane zeros of $1+G(s)$ is equivalent to determining the number of right-half-plane poles of $T(s)$. Moreover, the poles of $1+G(s)$ are exactly the poles of $G(s)$. Applying Cauchy's argument principle to $1+G(s)$ will thus allow us to determine the number of unstable closed-loop poles from the number of unstable open-loop poles and the Nyquist plot.
+
+### The Nyquist contour
+
+To determine whether there are zeros of $1+G(s)$ in the right half-plane, we choose a contour $\Gamma_N$ that encloses the entire right half-plane in the clockwise direction. Assuming that $G(s)$ has no poles on the imaginary axis, the contour consists of an imaginary-axis segment and a semicircle of radius $R$, with $R\rightarrow\infty$:
+
+$$
+    \begin{aligned}
+        \Gamma_N={}&\big\{s=j\omega\mid \omega\in(-\infty,0]\big\}\\
+        &\cup\big\{s=j\omega\mid \omega\in[0,\infty)\big\}\\
+        &\cup\big\{s=Re^{j\theta}\mid R\rightarrow\infty,\;\theta:\frac{\pi}{2}\rightarrow-\frac{\pi}{2}\big\}.
+    \end{aligned}
+$$
+
+We first move upwards along the imaginary axis, from $-jR$ through the origin to $+jR$. We then return from $+jR$ to $-jR$ along the right semicircle, with $\theta$ decreasing from $90^\circ$ to $-90^\circ$.
+
+The Nyquist plot is the image of this contour under $G(s)$, i.e., $\Gamma_\omega=G(\Gamma_N)$. Instead of plotting $1+G(s)$ and analyzing encirclements of the origin, we directly plot $G(s)$ and analyze encirclements of $-1$.
+
+### Why is it sufficient to plot $G(j\omega)$ for $\omega\in[0,\infty)$?
+
+Although $\Gamma_N$ consists of three parts, for a proper rational transfer function with real coefficients and no imaginary-axis poles, we only need to plot its positive-frequency response.
+
+**1. Negative frequencies:** Since the coefficients of $G(s)$ are real, we have
+
+$$
+    G(\bar{s})=\overline{G(s)}.
+$$
+
+In particular, for $s=j\omega$, we obtain
+
+$$
+    \boxed{G(-j\omega)=\overline{G(j\omega)}}.
+$$
+
+Taking the complex conjugate of a complex number corresponds to reflecting it with respect to the real axis. Thus, the part of the Nyquist plot corresponding to $\omega\in(-\infty,0]$ is obtained by reflecting the plot for $\omega\in[0,\infty)$ with respect to the real axis. The negative-frequency branch is traversed from $\omega=-\infty$ to $\omega=0$.
+
+**2. The infinite semicircle:** For $s=Re^{j\theta}$ with $R\rightarrow\infty$, the image of the entire semicircle under a proper rational transfer function collapses to the single point $G(\infty)=\lim_{\omega\rightarrow\infty}G(j\omega)$. The highest powers of $s$ in the numerator and denominator determine this limit, independently of the direction of approach to infinity. This point is the origin if $G(s)$ is strictly proper. We will demonstrate this using asymptotic analysis in Exercise 1.
+
+Thus, once we plot $G(j\omega)$ for $\omega\in[0,\infty)$, we can reconstruct the entire limiting Nyquist plot without separately plotting the other two parts of the contour. If $G(s)$ has poles on the imaginary axis, we must additionally account for the small semicircles around those poles, as discussed later in this recitation. If $G(\infty)=-1$, the limiting contour passes through the critical point, so the usual encirclement test requires additional care.
 
 ## Magnitude Function of a Transfer Function
 
@@ -62,7 +104,7 @@ $$
     H(j\omega)=\frac{j\omega(j\omega+a)(j\omega-d)}{(j\omega+b)(j\omega-c)j\omega},\quad a,b,c,d>0.
 $$
 
-Then the magnitude function of $H(j\omega)$ is:
+For $\omega>0$, the magnitude function of $H(j\omega)$ is
 
 $$
     \big|H(j\omega)\big|=\frac{\omega\sqrt{\omega^2+a^2}\sqrt{\omega^2+d^2}}{\omega\sqrt{\omega^2+b^2}\sqrt{\omega^2+c^2}}.
@@ -72,7 +114,7 @@ $$
 If we write
 
 $$
-     H(j\omega)=\frac{a+jb}{c+jd},\quad a,b,c,d\in\mathbb{R},
+     H(j\omega)=\frac{a+jb}{c+jd},\quad a,b,c,d\in\mathbb{R},\quad c+jd\ne0,
 $$
 	
 then
@@ -82,7 +124,7 @@ $$
 $$
 	
 ```
-## Phase Function of a Transform Function
+## Phase Function of a Transfer Function
 
 Consider the transfer function:
 
@@ -90,10 +132,10 @@ $$
     H(j\omega)=\frac{j\omega(j\omega+a)(j\omega-d)}{(j\omega+b)(j\omega-c)j\omega},\quad a,b,c,d>0.
 $$
 
-Elements in the numerator will contribute $\tan^{-1}(\cdot)$, elements in the denominator will contribute $-\tan^{-1}(\cdot)$, a zero [pole] will contribute $90^\circ$ [$-90^\circ$].
+For $\omega>0$, the phase is the sum of the phases of the numerator factors minus the sum of the phases of the denominator factors. For a factor $a+j\omega$ with $a>0$, the phase is $\tan^{-1}(\omega/a)$. A zero at the origin contributes $90^\circ$, whereas a pole at the origin contributes $-90^\circ$.
 
 ```{prf:remark}
-Since $-90^\circ\leq\tan^{-1}(x)\leq90^\circ$, if a complex number is in the left-hand plane, we will add $180^\circ$. In our case, since $\omega>0$ if we have a right-handed pole/zero we will add $180^\circ$.
+The principal value of $\tan^{-1}(x)$ lies between $-90^\circ$ and $90^\circ$. Therefore, for $\omega>0$, a factor $-a+j\omega$ with $a>0$ lies in the upper-left quadrant, and its phase is $180^\circ+\tan^{-1}(\omega/(-a))$. This correction is needed for factors associated with right-half-plane poles or zeros. Remember to subtract the entire phase of a denominator factor.
 ```
 
 We obtain
@@ -102,29 +144,29 @@ $$
     \angle H(j\omega)=90^\circ+\tan^{-1}\big(\frac{\omega}{a}\big)+\tan^{-1}\big(\frac{\omega}{-d}\big)+180^\circ-\tan^{-1}\big(\frac{\omega}{b}\big)-\tan^{-1}\big(\frac{\omega}{-c}\big)-180^\circ-90^\circ.
 $$
 
-We also remind that
+Recall that
 
 $$
-    \lim_{\theta\rightarrow\infty}\tan^{-1}(\theta)=90^\circ,\;\lim_{\theta\rightarrow-\theta}\tan^{-1}(\theta)=-90^\circ,\;\lim_{\theta\rightarrow0}\tan^{-1}(\theta)=0.
+    \lim_{\theta\rightarrow\infty}\tan^{-1}(\theta)=90^\circ,\;\lim_{\theta\rightarrow-\infty}\tan^{-1}(\theta)=-90^\circ,\;\lim_{\theta\rightarrow0}\tan^{-1}(\theta)=0.
 $$
 
-We also note that for $|\theta|\ll1$, then $\tan^{-1}(\theta)\approx\theta$. Finally we give the following formula which we will use later on:
+When angles are expressed in radians, $\tan^{-1}(\theta)\approx\theta$ for $|\theta|\ll1$. Finally, we use the following identity:
 
 ```{math}
 :label: eq:arctan_formula
-    \tan^{-1}(\alpha)\pm\tan^{-1}(\beta)=\tan^{-1}\Big(\frac{\alpha\pm\beta}{1\mp \alpha\beta}\Big).
+    \tan^{-1}(\alpha)\pm\tan^{-1}(\beta)\equiv\tan^{-1}\Big(\frac{\alpha\pm\beta}{1\mp \alpha\beta}\Big)\pmod{180^\circ}.
 ```
 
-```{prf:remark}
-Note that every complex number $z=x+jy$ can be written in terms of magnitude and phase: $z=re^{j\theta}$, where $r$, the magnitude, is the distance of the complex number from the origin, and $\theta$, the phase, is the angle with respect to the positive real axis, where positive angle trend is in the counter-clockwise direction. 
+This identity is valid modulo $180^\circ$ (when the denominator is nonzero), so we must keep track of the correct phase quadrant.
 
-<center>
-<a href="https://mybinder.org/v2/gh/Omrid1994/intro_to_control_recs/main?urlpath=voila/render/complex_number.ipynb" target="_blank">
-    <button style="font-size:18px; padding:10px 20px; background-color:#0078D4; color:white; border:none; border-radius:5px; cursor:pointer;">
-        💡 Click to Open Interactive Complex Number Plot
-    </button>
+```{prf:remark}
+Every nonzero complex number $z=x+jy$ can be written in terms of its magnitude and phase: $z=re^{j\theta}$, where $r=|z|$ is its distance from the origin and $\theta$ is its angle with respect to the positive real axis. Positive angles are measured in the counter-clockwise direction. The phase of $z=0$ is undefined. 
+
+<div style="text-align:center;">
+<a href="https://mybinder.org/v2/gh/Omrid1994/intro_to_control_recs/main?urlpath=voila/render/complex_number.ipynb" target="_blank" rel="noopener noreferrer" style="display:inline-block; font-size:18px; padding:10px 20px; background-color:#0078D4; color:white; border:none; border-radius:5px; text-decoration:none; cursor:pointer;">
+    💡 Click to Open Interactive Complex Number Plot
 </a>
-</center>
+</div>
 
 
 ```
@@ -135,26 +177,26 @@ Note that every complex number $z=x+jy$ can be written in terms of magnitude and
 2. Compute $\big|G(j\omega)\big|$ and $\angle G(j\omega)$.
 3. Evaluate $\big|G(j\omega)\big|$ and $\angle G(j\omega)$ at $\omega\rightarrow0$ and $\omega\rightarrow\infty$.
 4. Evaluate the trend of the curve.
-5. Find intersections with the real and imaginary axis. 
+5. Find intersections with the real and imaginary axes. 
 6. Draw the curve for $\omega\in[0,\infty)$. 
-7. Reflect with respect to the real axis.
+7. Reflect with respect to the real axis to obtain the negative-frequency branch, traversed from $\omega=-\infty$ to $\omega=0$. If needed, include the images of any indentations around imaginary-axis poles.
 
 
 ```{prf:remark}
-Note that the Nyquist plot is the plot of the complex function $G(j\omega):\mathbb{R}\rightarrow\mathbb{C}$ for all values of $\omega\in\mathbb{R}$.
+For a proper rational transfer function with real coefficients and no imaginary-axis poles, the full Nyquist plot is obtained from the frequency response $G(j\omega)$ for all $\omega\in\mathbb{R}$, together with its limiting point at infinity. If there are poles on the imaginary axis, the images of the corresponding indentations must also be included.
 ```
 
 ```{prf:remark}
 The intersection with the real axis can be obtained by finding the values of $\omega\geq0$ such that
 
 $$
-    \text{Img}\big(G(j\omega)\big)=0.
+    \operatorname{Im}\big(G(j\omega)\big)=0.
 $$
 
-After finding the relevant values of $\omega$, we substitute into $\big|G(j\omega)\big|$ and $\angle G(j\omega)$ to find the exact location of the intersection on the real axis. Alternatively, we can find the values of $\omega$ using
+After finding the relevant frequencies, we evaluate $G(j\omega)$ to locate the real-axis intersections. At points where $G(j\omega)\neq0$, we can alternatively find the frequencies using
 
 $$
-    \angle G(j\omega)=\pm180^\circ,0,360^\circ.
+    \angle G(j\omega)=180^\circ\ell,\qquad \ell\in\mathbb{Z}.
 $$
 
 ```
@@ -163,34 +205,35 @@ $$
 The intersection with the imaginary axis can be obtained by finding the values of $\omega\geq0$ such that
 
 $$
-    \text{Re}\big(G(j\omega)\big)=0.
+    \operatorname{Re}\big(G(j\omega)\big)=0.
 $$
 
-After finding the relevant values of $\omega$, we substitute into $\big|G(j\omega)\big|$ and $\angle G(j\omega)$ to find the exact location of the intersection on the imaginary axis. Alternatively, we can find the values of $\omega$ using
+After finding the relevant frequencies, we evaluate $G(j\omega)$ to locate the imaginary-axis intersections. At points where $G(j\omega)\neq0$, we can alternatively find the frequencies using
 
 $$
-    \angle G(j\omega)=\pm90^\circ,\pm270^\circ.
+    \angle G(j\omega)=90^\circ+180^\circ\ell,\qquad \ell\in\mathbb{Z}.
 $$
 
 ```
 
 ```{prf:remark}
-We can find the trend of the curve in many ways. First note that the Nyquist plot is one uniform continuous curve, so if we find the trend of the curve in one place, we know the trend of the plot throughout. One way is to examine the phase for $\omega\ll1$. If the phase increases, the curve goes counter-clockwise, if the phase decreases, the curve goes clockwise. If we have the Bode plot of $G(j\omega)$ we can examine it and see if the phase increases or decreases around $\omega=0$.
+One way to find the direction of the curve is to examine the phase as $\omega$ increases. An increasing phase corresponds to counter-clockwise angular motion around the origin, whereas a decreasing phase corresponds to clockwise angular motion. The Bode phase plot can help determine this direction. However, the phase need not be monotonic: the direction can change with frequency. Moreover, rotation around the origin is not the same as an encirclement of the critical point $-1$. Track the curve as $\omega$ increases and mark arrows to indicate its direction.
 ```
 
 ## Stability Condition
 
 
-- $P$ is the number of right-handed poles of $G(s)$.
-- $N$ is the number of \underline{counter-clockwise} encirclements around $-1$.
-- $Z$ is the number of unstable poles of the closed-loop transfer function.
+- $P$ is the number of right-half-plane poles of $G(s)$, counted with multiplicity.
+- $N$ is the net number of **counter-clockwise** encirclements around $-1$.
+- $Z$ is the number of right-half-plane poles of $T(s)$, counted with multiplicity.
 
-
-We want to have $Z=0$, when the following always holds:
+By the Nyquist criterion,
 
 $$
     N=P-Z.
 $$
+
+For internal stability of a well-posed feedback interconnection, we require $Z=0$, i.e., $N=P$, no poles of $T(s)$ on the imaginary axis, and no hidden unstable pole-zero cancellations.
 
 ```{prf:remark}
 Note that a clockwise encirclement around $-1$ counts as a negative value for $N$. That is, if we have two clockwise encirclements around $-1$, then $N=-2$.
@@ -198,7 +241,7 @@ Note that a clockwise encirclement around $-1$ counts as a negative value for $N
 
 ### Exercise 1
 
-Consider the unit feedback system with
+Consider the unity negative-feedback system with
 
 $$
 C(s)=1,\quad P(s)=\frac{150}{(s+2)(s+5)(s+10)}.
@@ -217,7 +260,7 @@ $$
 
 1. **Substitute $s=j\omega$**:
    
-Substituting $s=j\omega$ we have
+Substituting $s=j\omega$, we have
 
 $$
     G(j\omega)=\frac{150}{(j\omega+2)(j\omega+5)(j\omega+10)}.
@@ -225,7 +268,7 @@ $$
 
 2. **Compute the Argument and Magnitude of $G(j\omega)$**:
 
-In this case we have
+In this case, we have
 
 $$
     \big|G(j\omega)\big|=\frac{150}{\sqrt{\omega^2+4}\sqrt{\omega^2+25}\sqrt{\omega^2+100}}.
@@ -249,21 +292,64 @@ $$
     \angle G(j\cdot0)=-\tan^{-1}(0)-\tan^{-1}(0)-\tan^{-1}(0)=0^\circ.
 $$
 
-This implies that for $\omega=0$ we have the real number $1.5$. Continuing:
+Thus, the curve starts at $G(0)=1.5$ on the positive real axis. At high frequencies,
 
 $$
-    \big|G(j\omega\rightarrow\infty)\big|=\frac{150}{"\infty"}=0.
+    \lim_{\omega\rightarrow\infty}\big|G(j\omega)\big|=0.
 $$
 
 $$
-    \angle G(j\omega\rightarrow\infty)=-90^\circ-90^\circ-90^\circ=-270^\circ.
+    \lim_{\omega\rightarrow\infty}\angle G(j\omega)=-90^\circ-90^\circ-90^\circ=-270^\circ.
 $$
 
-This implies that for $\omega\rightarrow\infty$ we converge to the origin, from above. 
+Thus, as $\omega\rightarrow\infty$, the curve approaches the origin from above.
+
+**Analysis of the semicircle at infinity:**
+
+Recall that the semicircle of the Nyquist contour is parametrized by
+
+$$
+    s=Re^{j\theta},\qquad
+    R\to\infty,\qquad
+    \theta:\frac{\pi}{2}\to-\frac{\pi}{2}.
+$$
+
+Substituting into the transfer function,
+
+$$
+    G(Re^{j\theta})=
+    \frac{150}{
+    (Re^{j\theta}+2)
+    (Re^{j\theta}+5)
+    (Re^{j\theta}+10)
+    }.
+$$
+
+Extracting $R$ from each factor yields
+
+$$
+    G(Re^{j\theta})=
+    \frac{\dfrac{150}{R^3}}{
+    \left(e^{j\theta}+\frac{2}{R}\right)
+    \left(e^{j\theta}+\frac{5}{R}\right)
+    \left(e^{j\theta}+\frac{10}{R}\right)
+    }.
+$$
+
+Taking the limit as $R\to\infty$, we obtain
+
+$$
+    \boxed{
+        \lim_{R\to\infty}G(Re^{j\theta})
+        =\frac{0}{e^{3j\theta}}=0
+    }
+$$
+
+independently of $\theta$.
 
 4. **Trend of the Nyquist Curve**:
 
-It is evident that the  phase decrease as $\omega$ increases. Thus, we start at $|G(j0)|$ with zero phase and end at $|G(j\infty)|$ with phase $-180^\circ$. Since the phase decreases, the trend will be clockwise.
+It is evident that the phase decreases as $\omega$ increases. Thus, we start at $|G(j0)|$ with zero phase and approach the origin with limiting phase $-270^\circ$. Since the phase decreases, the trend will be clockwise.
 
 5. **Intersection with the Real Axis**:
 
@@ -274,56 +360,39 @@ We compare the argument of $G(j\omega)$ to $-180^\circ$ to find the values of $\
     -\Big(\tan^{-1}\big(\frac{\omega}{2}\big)+\tan^{-1}\big(\frac{\omega}{5}\big)+\tan^{-1}\big(\frac{\omega}{10}\big)\Big)=-180^\circ.
 ```
 
-We use {eq}`eq:arctan_formula` twice to unify the left hand term into one single $tan^{-1}$:
+We use {eq}`eq:arctan_formula` twice, keeping track of the phase modulo $180^\circ$:
 
-:::{admonition} Click here for the derivation of the table elements
+:::{admonition} Click here for the derivation
 :class: seealso, dropdown
-$$
-    \tan^{-1}\big(\frac{\omega}{2}\big)+\tan^{-1}\big(\frac{\omega}{5}\big)=tan^{-1}\Big(\frac{7\omega}{10-\omega^2}\Big).
-$$
 
-Derivation:
+For the sum of the first two terms, we have
 
 $$
-    \tan^{-1}\big(\frac{\omega}{2}\big)+\tan^{-1}\big(\frac{\omega}{5}\big)=\tan^{-1}\Big(\frac{\frac{\omega}{2}+\frac{\omega}{5}}{1-\frac{\omega}{2}\frac{\omega}{5}}\Big).
+    \tan\left(\tan^{-1}\big(\frac{\omega}{2}\big)+\tan^{-1}\big(\frac{\omega}{5}\big)\right)
+    =\frac{\frac{\omega}{2}+\frac{\omega}{5}}{1-\frac{\omega}{2}\frac{\omega}{5}}
+    =\frac{7\omega}{10-\omega^2}.
 $$
 
-Simplifying the expression in the brackets we have:
+Applying the tangent addition formula a second time, we obtain
 
 $$
-    \frac{\frac{\omega}{2}+\frac{\omega}{5}}{1-\frac{\omega}{2}\frac{\omega}{5}}=\frac{\frac{5\omega+2\omega}{10}}{\frac{10-\omega^2}{10}}=\frac{7\omega}{10-\omega^2}.
+    \begin{aligned}
+        &\tan\left(\tan^{-1}\big(\frac{\omega}{2}\big)+\tan^{-1}\big(\frac{\omega}{5}\big)+\tan^{-1}\big(\frac{\omega}{10}\big)\right)\\
+        &\qquad=\frac{\frac{7\omega}{10-\omega^2}+\frac{\omega}{10}}{1-\frac{7\omega}{10-\omega^2}\frac{\omega}{10}}\\
+        &\qquad=\frac{70\omega+\omega(10-\omega^2)}{10(10-\omega^2)-7\omega^2}\\
+        &\qquad=\frac{\omega(80-\omega^2)}{100-17\omega^2}.
+    \end{aligned}
 $$
 
-Finally we have
-
-$$
-    tan^{-1}\Big(\frac{7\omega}{10-\omega^2}\Big)+\tan^{-1}\big(\frac{\omega}{10}\big)=\tan^{-1}\Big(\frac{\omega(80-\omega^2)}{100-17\omega^2}\Big).
-$$
-
-Derivation:
-
-$$
-    tan^{-1}\Big(\frac{7\omega}{10-\omega^2}\Big)+\tan^{-1}\big(\frac{\omega}{10}\big)=\tan^{-1}\Big(\frac{\omega(80-\omega^2)}{100-17\omega^2}\Big)=\tan^{-1}\Bigg(\frac{\frac{7\omega}{10-\omega^2}+\frac{\omega}{10}}{1-\frac{7\omega}{10-\omega^2}\frac{\omega}{10}}\Bigg).
-$$
-
-Simplifying the expression in the brackets we have:
-
-$$
-    \frac{\frac{7\omega}{10-\omega^2}+\frac{\omega}{10}}{1-\frac{7\omega}{10-\omega^2}\frac{\omega}{10}}=\frac{\frac{70\omega+\omega(10-\omega^2)}{10(10-\omega^2)}}{\frac{10(10-\omega^2)-4\omega^2}{10(10-\omega^2)}}=\frac{\omega(80-\omega^2)}{100-17\omega^2}.
-$$
-
-Substituting back in {eq}`eq:phase_real` we have:
 :::
 
-$$
-    \tan^{-1}\Big(\frac{\omega(80-\omega^2)}{100-17\omega^2}\Big)=180^\circ.
-$$
-
-Taking $tan(\cdot)$ on both sides we have:
+Taking $\tan(\cdot)$ on both sides of {eq}`eq:phase_real` gives (where the tangent is defined)
 
 $$
-    \frac{\omega(80-\omega^2)}{100-17\omega^2}=0.
+    \frac{\omega(80-\omega^2)}{100-17\omega^2}=\tan(180^\circ)=0.
 $$
+
+Since the tangent is periodic, we must check that the solution also has the desired phase of $-180^\circ$.
 
 The solutions for the numerator are
 
@@ -331,13 +400,13 @@ $$
     \omega=0,\sqrt{80}.
 $$
 
-We know that $\omega=0$ is an intersection. We need to substitute $\omega=\sqrt{80}$ to see where the plot intersects for this value of $\omega$:
+We already know that $\omega=0$ gives the starting point on the positive real axis. The other solution, $\omega=\sqrt{80}$, gives the intersection with the negative real axis:
 
 $$
-    \big|G(j\sqrt{80})\big|\approx0.12,\quad \angle G(j\sqrt{80})=-180^\circ.
+    \big|G(j\sqrt{80})\big|=\frac{150}{1260}=\frac{5}{42}\approx0.12,\quad \angle G(j\sqrt{80})=-180^\circ.
 $$
 
-To the intersection is of the negative real axis. Here we skip the intersection of the imaginary axis. Try finding it as a homework exercise. 
+Thus, the intersection is at $-5/42$ on the negative real axis. We leave the intersection with the imaginary axis as a homework exercise. 
 
 We can now plot the Nyquist curve:
 
@@ -346,20 +415,20 @@ We can now plot the Nyquist curve:
 width: 70%
 name: fig:R6_EX1
 ---
-Nyquist Plot of $G(s)=\frac{150}{(s+2)(s+5)(s+10)}$.
+Nyquist plot of $G(s)=\frac{150}{(s+2)(s+5)(s+10)}$.
 ```
 
-We move on to stability. $G(s)$ has no right-handed poles, so $P=0$. We have no encirclements of $-1$ in {numref}`fig:R6_EX1`, so $N=0$. We thus have
+We move on to stability. $G(s)$ has no right-half-plane poles, so $P=0$. We have no encirclements of $-1$ in {numref}`fig:R6_EX1`, so $N=0$. We thus have
 
 $$
     N=P-Z\rightarrow 0=0-Z\rightarrow Z=0.
 $$
 
-We obtained that the closed-loop transfer function is stable. 
+The Nyquist plot does not pass through $-1$, so there are no closed-loop characteristic roots on the imaginary axis. The closed-loop system is stable. 
 
-## Affect of Gain on the Nyquist Plot
+## Effect of Gain on the Nyquist Plot
 
-One of the factors determining stability is the intersection of the Nyquist curve with the negative real axis. The location of this intersection can be found by substituting the relevant frequency into the magnitude expression. Multiplying a transfer function by a constant gain simply scales the magnitude of the transfer function by that gain, thereby shifting the Nyquist curve accordingly. 
+One of the factors determining stability is the intersection of the Nyquist curve with the negative real axis. The location of this intersection can be found by substituting the relevant frequency into the magnitude expression. Multiplying a transfer function by a constant gain scales the magnitude by the absolute value of that gain, thereby scaling the Nyquist curve radially about the origin. 
 
 More precisely, for a given transfer function $G(s)$ and a real constant $k$, we have:
 
@@ -370,12 +439,13 @@ $$
 
 1. If $k > 1$, the Nyquist curve expands.
 2. If $0 < k < 1$, the Nyquist curve contracts.
-3. If $k < 0$, the Nyquist curve rotates by $180^\circ$ and undergoes expansion or contraction as per rules 1. and 2. **The trend of the curves remains unchanged!**
+3. If $k<0$, the Nyquist curve rotates by $180^\circ$ around the origin and expands if $|k|>1$, or contracts if $0<|k|<1$. The direction of traversal is unchanged.
+4. If $k=0$, the entire curve collapses to the origin.
 
 
 ### Example
 
-The following is the the Nyquist plot of the transfer function:
+The following figure shows the Nyquist plots of the transfer function
 
 $$
 G(s) = \frac{k}{s+2},\quad k=-1,0.5,1,2.
@@ -386,7 +456,7 @@ $$
 width: 70%
 name: fig:r6_different_k
 ---
-Nyquist Plot of $G(s)=\frac{k}{s+2}$ for $k=-1,0.5,1,2$.
+Nyquist plot of $G(s)=\frac{k}{s+2}$ for $k=-1,0.5,1,2$.
 ```
 
 ```{prf:remark}
@@ -394,7 +464,7 @@ Note that if $a_1,...,a_n$ are the intersection points of the Nyquist plot of $G
 ```
 
 ```{prf:remark}
-Note that for negative $k$, the trend of the Nyquist plot remains the same.
+For negative $k$, multiplying the curve by $k$ preserves the order in which its points are traversed. The resulting rotation by $180^\circ$ is about the origin, not a reflection across either axis.
 ```
 
 
@@ -406,7 +476,7 @@ $$
     G(s)=\frac{k}{(s+1)(s-1)},\quad k>0.
 $$
 
-## Solution
+### Solution
 
 1. **Substitute $s=j\omega$**:
 
@@ -416,27 +486,31 @@ $$
     G(j\omega)=\frac{k}{(j\omega+1)(j\omega-1)}=-\frac{k}{\omega^2+1}.
 $$
 	
-Note that for every $\omega\geq0$, $k>0$, $G(j\omega)\in\mathbb{R}_-$. We will always get a negative real number so there is no need to calculate the expression for the magnitude and phase. The phase is always $-180^\circ$. The magnitude is the value for any given $\omega$. 
+For every finite $\omega\geq0$ and $k>0$, $G(j\omega)$ is a negative real number. Therefore, the phase is $-180^\circ$ (equivalently, $180^\circ$), and its magnitude is
+
+$$
+    |G(j\omega)|=\frac{k}{\omega^2+1}.
+$$
 
 2. **Value at $\omega\rightarrow0$ and $\omega\rightarrow\infty$**:
 
-Calculating explicitly we have:
+Evaluating the limits, we obtain
 
 $$
 \lim_{\omega \to 0} G(j\omega) = -k, \quad \lim_{\omega \to \infty} G(j\omega) = 0.
 $$
 
-Observing that the magnitude decreases as $\omega$ increases, the Nyquist plot starts at $-k$, moves along the real axis to zero, and completes a clockwise encirclement:
+As $\omega$ increases from zero to infinity, the magnitude decreases and the curve moves along the real axis from $-k$ towards the origin. The negative-frequency branch traverses the same segment in the opposite direction. The limiting semicircle maps to the origin, so the full Nyquist plot traces the same real-axis segment twice, without enclosing any area.
 
 ```{figure} images/Rec6/download(2).png
 ---
 width: 70%
 name: fig:R6_EX2
 ---
-Nyquist Plot of $G(s)=\frac{2}{(s+1)(s-1)}$.
+Nyquist plot of $G(s)=\frac{2}{(s+1)(s-1)}$.
 ```
 
-$G(s)$ has one right-hand pole, meaning:
+$G(s)$ has one right-half-plane pole, meaning:
 
 $$
 P = 1.
@@ -448,39 +522,43 @@ $$
 N=P-Z\rightarrow N=1-Z\rightarrow Z=1-N.
 $$
 
-For stability, we need to have one counter-clockwise encirclement around $-1$. It is important to emphasize that here we only pass through $-1$, and we never encircle it. So in this case, the system is no stable for any value of $k$.
+For stability, we need one counter-clockwise encirclement of $-1$, and the curve must not pass through $-1$.
 
-<center>
-<a href="https://mybinder.org/v2/gh/Omrid1994/intro_to_control_recs/main?urlpath=voila/render/Nyquist_ex2.ipynb" target="_blank">
-    <button style="font-size:18px; padding:10px 20px; background-color:#0078D4; color:white; border:none; border-radius:5px; cursor:pointer;">
-        📊 Click to Open Interactive Nyquist of Exercise 2
-    </button>
+- If $0<k<1$, the segment lies strictly to the right of $-1$. Hence $N=0$ and $Z=1$: the closed-loop system is unstable.
+- If $k=1$, the plot passes through $-1$ at $\omega=0$, so the closed-loop system has a pole at the origin.
+- If $k>1$, the plot passes through $-1$ at $\omega=\pm\sqrt{k-1}$. The closed-loop system has purely imaginary poles.
+
+For the latter two cases, the usual encirclement count about $-1$ is not defined because the curve passes through that point. The system is therefore not asymptotically stable for any $k>0$.
+
+<div style="text-align:center;">
+<a href="https://mybinder.org/v2/gh/Omrid1994/intro_to_control_recs/main?urlpath=voila/render/Nyquist_ex2.ipynb" target="_blank" rel="noopener noreferrer" style="display:inline-block; font-size:18px; padding:10px 20px; background-color:#0078D4; color:white; border:none; border-radius:5px; text-decoration:none; cursor:pointer;">
+    📊 Click to Open Interactive Nyquist of Exercise 2
 </a>
-</center>
+</div>
 
 ```{prf:remark}
-It is important to emphasize that if the Nyquist plot of $G(s)$ passes through $-1$, we will not have stability. This case corresponds to being on the verge if stability, that is, the closed-loop transfer function will have purely imaginary poles.
+If the Nyquist plot of $G(s)$ passes through $-1$ at a finite frequency $\omega$, then $1+G(j\omega)=0$. Consequently, the closed-loop system has a characteristic root on the imaginary axis (including possibly the origin) and is not asymptotically stable. This can correspond to a stability boundary; other unstable roots may also be present.
 ```
 
-## Nyquist Plot of a Transfer Function with Imaginary Poles
+## Nyquist Plot of a Transfer Function with Imaginary-Axis Poles
 
-$\Gamma_s$ encircles all right-handed poles and zeros. If we have a pole on the imaginary axis, they will not be encircled by $\Gamma_s$. In order to make up for this, we encircle the pole itself and take the radius go to zero. 
+The argument principle requires that no pole lie on the contour. If $G(s)$ has a pole on the imaginary axis, we make a small semicircular indentation to the right of the imaginary axis, excluding the pole from the enclosed region. We then take the radius of the indentation to zero. 
 
 ```{figure} images/Rec6/r6_pole_at_Zero.png
 ---
 width: 70%
-name: fig:r6_different_k
+name: fig:r6_pole_at_origin
 ---
-Nyquist Plot of $G(s)=\frac{k}{s+2}$ for $k=-1,0.5,1,2$.
+Nyquist contour with a small right-half-plane indentation around the pole at the origin.
 ```
 
-We draw the Nyquist plot per usual, and for the pole at the origin, we take
+We draw the imaginary-axis branches as usual, and parametrize the indentation around the origin by
 
 $$
-    s=\varepsilon e^{j\theta},\; \varepsilon\rightarrow0,\;\theta\in[-90^\circ,90^\circ].
+    s=\varepsilon e^{j\theta},\qquad \varepsilon\rightarrow0,\qquad\theta:-90^\circ\rightarrow90^\circ.
 $$
 
-We obtain that $\angle G(s=\varepsilon e^{j\theta},\;\varepsilon\rightarrow0)$ is in some range of angles. The trend of the angles will imply clock-wise or counter-clockwise rotation around the right or left handed plane. 
+Because the imaginary axis is traversed upwards, the indentation is traversed counter-clockwise in the $s$-plane, from $-j\varepsilon$ to $+j\varepsilon$. Evaluating the magnitude and phase of $G(\varepsilon e^{j\theta})$ as $\varepsilon\rightarrow0$ determines the direction and location of its image in the $G$-plane. 
 
 
 ### Exercise 3
@@ -491,7 +569,7 @@ $$
     G(s)=\frac{s+1}{s(s+3)(s+10)}.
 $$
 
-For what values of $k\in\mathbb{R}$ is the closed-loop system stable?
+For what values of the real gain $k$ is the unity negative-feedback system with open-loop transfer function $kG(s)$ internally stable?
 
 ### Solution
 
@@ -523,61 +601,63 @@ Note that $-90^\circ$ is due to the pole at the origin.
 Checking the limits:
 
 $$
-    \big|G(j\cdot0)\big|=\sqrt{\frac{1}{0\cdot9\cdot100}}\rightarrow\infty.
+    \lim_{\omega\to0^+}|G(j\omega)|=\infty.
 $$
 
 $$
-    \angle G(j\cdot0)=-90^\circ.
+    \lim_{\omega\to0^+}\angle G(j\omega)=-90^\circ.
 $$
 
-The Nyquist plot begins at infinity along the negative imaginary axis. 
+The positive-frequency branch starts at infinity in the direction of the negative imaginary axis. 
 
 $$
-    \big|G(j\omega\rightarrow\infty)\big|\rightarrow0,
+    \lim_{\omega\to\infty}|G(j\omega)|=0,
 $$
 
 since the denominator is dominant.
 
 $$
-    \angle G(j\omega\rightarrow\infty)=-90^\circ+90^\circ-90^\circ-90^\circ=-180^\circ.
+    \lim_{\omega\to\infty}\angle G(j\omega)=-90^\circ+90^\circ-90^\circ-90^\circ=-180^\circ.
 $$
 
-We converge to the origin along the negative real axis.
+The curve approaches the origin in the direction of the negative real axis.
 
-As $\omega$ increases, the magnitude decreases, meaning the curve follows the imaginary axis from negative infinity up to the origin, where it approaches from the left. Since the curve starts from an infinite value, we examine the asymptotic behavior along the real axis.
+Since the positive-frequency branch starts at infinity, we examine its real part as $\omega\to0^+$ to determine whether there is a vertical asymptote. We also examine the real and imaginary parts to determine how the curve approaches the origin.
 
 We explicitly write the real and imaginary parts of the transfer function:
 
 $$
+    \begin{aligned}
     G(j\omega) &= \frac{j\omega+1}{j\omega (j\omega + 3)(j\omega+10)}\\
      &=\frac{j\omega+1}{-13\omega^2+j\omega(30-\omega^2)}\\
      &=\frac{j\omega+1}{-13\omega^2+j\omega(30-\omega^2)}\cdot\frac{-13\omega^2-j\omega(30-\omega^2)}{-13\omega^2-j\omega(30-\omega^2)}.
+    \end{aligned}
 $$
 
-After simplifying the expression and separating real and imaginary parts we obtain
+After simplifying the expression and separating the real and imaginary parts, we obtain
 
 ```{math}
 :label: eq:G_real_img
     G(j\omega)=\frac{17-\omega^2}{(30-\omega^2)^2+169\omega^2}-j\frac{12\omega^2+30}{\omega\big((30-\omega^2)^2+169\omega^2\big)}.
 ```
 
-We are interested in the real part when $\omega \to 0$:
+We are interested in the real part as $\omega\to0^+$:
 
 $$
-    \frac{17-0^2}{(30-0^2)^2}=\frac{17}{30^2}\approx0.02.
+    \lim_{\omega\to0^+}\operatorname{Re}G(j\omega)=\frac{17}{30^2}\approx0.02.
 $$
 
-The curve begins at negative infinity along the imaginary axis, and raises upwards along the vertical asymptote "x=0.02".
+The curve begins at negative imaginary infinity and initially moves upwards along the vertical asymptote $x=17/900\approx0.02$, to the right of the imaginary axis.
 
-4. **Intersection with the Imaginary Axes**:
+4. **Intersection with the Imaginary Axis**:
 
 To find intersections with the imaginary axis, we set the real part to zero:
 
 $$
-\text{Re}\big(G(j\omega)\big)=\frac{17-\omega^2}{(30-\omega^2)^2+169\omega^2}=0.
+\operatorname{Re}\big(G(j\omega)\big)=\frac{17-\omega^2}{(30-\omega^2)^2+169\omega^2}=0.
 $$
 
-This holds for $\omega\rightarrow0$, which we already know corresponds to an intersection with the origin (the imaginary axis). Nullifying the numerator we have:
+The origin is already obtained in the limit $\omega\to\infty$. To find a finite-frequency intersection with the imaginary axis, we set the numerator to zero:
 
 $$
     17-\omega^2=0\rightarrow \omega=\sqrt{17}.
@@ -586,17 +666,17 @@ $$
 Substituting this value in the imaginary part, we determine the intersection point:
 
 $$
-\text{Im}(G(j\cdot\sqrt{17})) = -\frac{12\cdot17+30}{\sqrt{17}\big((30-17)^2+169\cdot17\big)}\approx-0.02.
+\operatorname{Im}(G(j\sqrt{17})) = -\frac{12\cdot17+30}{\sqrt{17}\big((30-17)^2+169\cdot17\big)}\approx-0.02.
 $$
 
-It is evident that there are no intersections with the real axis since setting the imaginary part to zero yields a complex frequency. So far, we obtain:
+For every finite $\omega>0$, the imaginary part is strictly negative, so there are no finite-frequency intersections with the real axis. As $\omega\to\infty$, both the real and imaginary parts are negative and approach zero; the curve approaches the origin from the lower-left quadrant. We obtain the following positive-frequency branch:
 
 ```{figure} images/Rec6/r6_ex3_half.png
 ---
 width: 70%
-name: fig:r6_different_k
+name: fig:r6_ex3_positive_frequency
 ---
-Nyquist Plot of $G(s)=\frac{k}{s+2}$ for $k=-1,0.5,1,2$.
+Positive-frequency branch of the Nyquist plot of $G(s)=\frac{s+1}{s(s+3)(s+10)}$.
 ```
 
 5. **Handling the Pole at the Origin**:
@@ -610,9 +690,11 @@ $$
 We evaluate each expression in brackets separately for $\varepsilon\rightarrow0$:
 
 $$
-    \varepsilon e^{j\theta}+1\approx1,\\
-    \varepsilon e^{j\theta}+3\approx3,\\
-    \varepsilon e^{j\theta}+10\approx10.
+    \begin{aligned}
+    \varepsilon e^{j\theta}+1&\approx1,\\
+    \varepsilon e^{j\theta}+3&\approx3,\\
+    \varepsilon e^{j\theta}+10&\approx10.
+    \end{aligned}
 $$
 
 We thus have
@@ -621,7 +703,7 @@ $$
     G(s=\varepsilon e^{j\theta})\underbrace{\approx}_{\varepsilon\rightarrow0}\frac{1}{30\varepsilon}e^{-j\theta}.
 $$
 
-Clearly, as $\varepsilon\rightarrow0$, 
+As $\varepsilon\rightarrow0$, 
 
 $$
     \Big|\frac{1}{30\varepsilon}e^{-j\theta}\Big|\rightarrow\infty.
@@ -633,7 +715,7 @@ $$
     \angle \frac{1}{30\varepsilon}e^{-j\theta}=-\theta.
 $$
 
-Since $\theta\in[-90^\circ,90^\circ]$, $-\theta\in[90^\circ,-90^\circ]$, so we encircle starting from $\infty$ along the positive imaginary axis, all the way to $-\infty$ along the negative imaginary axis.
+As $\theta$ increases from $-90^\circ$ to $90^\circ$, the phase $-\theta$ decreases from $90^\circ$ to $-90^\circ$. Thus, in the $G$-plane, the indentation maps asymptotically to a clockwise semicircle of radius $1/(30\varepsilon)\to\infty$ in the right half-plane, starting at positive imaginary infinity and ending at negative imaginary infinity.
 
 Altogether, the Nyquist plot is:
 
@@ -642,36 +724,42 @@ Altogether, the Nyquist plot is:
 width: 70%
 name: fig:r6_ex3
 ---
-Nyquist Plot of $G(s)=\frac{s+1}{s(s+3)(s+10)}$.
+Nyquist plot of $G(s)=\frac{s+1}{s(s+3)(s+10)}$.
 ```
 
-Note that here the encirclement is around the entire right-half plane, not as depicted in the figure. 
+The image of the indentation extends arbitrarily far into the right half of the $G$-plane as $\varepsilon\to0$. Any finite semicircle shown in the figure is therefore schematic. 
 
-Regarding stability, $G(s)$ has no right-handed poles, so $P=0$. We have
+Regarding stability, $G(s)$ has no right-half-plane poles, so $P=0$. We have
 
 $$
     N=P-Z\rightarrow Z=P-N\rightarrow Z=-N.
 $$
 
-We want there to be no encirclements around $-1$. This holds as long as $k>0$ since the only intersection of the real axis is at $\infty$. For $k=-1$, we have:
+For $k>0$, the finite-frequency branches do not cross the real axis and the image of the indentation closes through the right half of the $G$-plane. Hence the curve does not encircle $-1$, and $N=0$. There are no closed-loop roots on the imaginary axis, so the system is internally stable for every $k>0$.
+
+For $k=-1$, the curve is rotated by $180^\circ$ about the origin:
 
 ```{figure} images/Rec6/r6_ex3_negative.png
 ---
 width: 70%
-name: fig:r6_ex3
+name: fig:r6_ex3_negative
 ---
-Nyquist Plot of $G(s)=-\frac{s+1}{s(s+3)(s+10)}$.
+Nyquist plot of $-G(s)=-\frac{s+1}{s(s+3)(s+10)}$.
 ```
 
-This will be the Nyquist for any value of $k<0$. In this case there is one clockwise encirclement around $-1$, so $-N=1$, in this case
+For every $k<0$, this rotated curve is scaled radially by $|k|$. Its infinite semicircle closes through the left half of the $G$-plane, and it makes one clockwise encirclement of $-1$. Thus, $N=-1$ and
 
 $$
     Z=-N=1.
 $$
 
-The closed-loop system is not stable. To summarize, the closed-loop system is stable for any $k>0$ and unstable for any $k<0$.
+The closed-loop system is therefore unstable for every $k<0$.
 
-### Exercise - 4
+For $k=0$, there is no feedback action and the plant's pole at the origin remains an internal characteristic root. Although the loop transfer function collapses to zero, this does not imply internal stability.
+
+To summarize, the closed-loop system is internally stable if and only if $k>0$.
+
+### Exercise 4
 
 Draw the Nyquist plot of
 
@@ -679,7 +767,7 @@ $$
     G(s)=\frac{8(s-25)}{s^2+4s+70}.
 $$
 
-For which values of $k\in\mathbb{R}$ is the closed-loop system stable?
+For which values of the real gain $k$ is the unity negative-feedback system with open-loop transfer function $kG(s)$ internally stable?
 
 ### Solution
 
@@ -700,29 +788,29 @@ $$
     \big|G(j\omega)\big|=\frac{\sqrt{64\omega^2+(200)^2}}{\sqrt{\big(70-\omega^2\big)^2+16\omega^2}}.
 $$
 
-Computing for $\omega\rightarrow0$ and $\omega\rightarrow\infty$ we have
+Evaluating the limits at $\omega=0$ and $\omega\to\infty$, we obtain
 
 $$
-    \big|G(j\cdot0)\big|=\frac{\sqrt{200^2}}{\sqrt{70^2}}=2.85,\quad \big|G(j\cdot\omega\rightarrow\infty)\big|\rightarrow0.
+    \big|G(0)\big|=\frac{200}{70}=\frac{20}{7}\approx2.86,\qquad \lim_{\omega\to\infty}|G(j\omega)|=0.
 $$
 
-The last result holds since the denominator is dominant.
+The last result follows because the degree of the denominator exceeds that of the numerator.
 
-Note that the roots of the denominator are complex, we cannot write the denominator in the form:
+The denominator has complex-conjugate roots, so it cannot be factored over $\mathbb{R}$ into the form
 
 $$
 (s + a)(s + b)
 $$
 
-which is a problem when expressing the phase of the transfer function, since a denominator of this form contributes specific phase shifts. 
+with real $a$ and $b$. We can instead compute the phase of the quadratic factor directly, taking its quadrant into account. 
 
-Instead of computing a closed-form expression for the phase, we compute $G(j\omega)$ as $s\rightarrow0$ and $s\rightarrow\infty$ and figure the phase. 
+Rather than deriving a complete phase expression at this stage, we evaluate $G(j\omega)$ at $\omega=0$ and as $\omega\to\infty$ to determine its limiting directions. 
 
 $$
     G(0)=-\frac{8\cdot25}{70}.
 $$
 
-This is a negative real number. The phase which corresponds to such a number is $-180^\circ$. for $s\rightarrow\infty$ we do an asymptotic analysis, we only keep the dominant terms in the denominator and numerator:
+This is a negative real number, so we choose the initial phase $-180^\circ$. As $s\to\infty$, we carry out an asymptotic analysis by keeping only the dominant terms in the numerator and denominator:
 
 $$
     G(s)\underbrace{\approx}_{s\rightarrow\infty}\frac{8s}{s^2}=\frac{8}{s}.
@@ -731,33 +819,37 @@ $$
 Clearly,
 
 $$
-    \angle \frac{8}{s}=-90^\circ,
+    \angle\frac{8}{j\omega}=-90^\circ,\qquad \omega>0,
 $$
 
 so,
 
 $$
-    \angle G(j\omega\rightarrow\infty)=-90^\circ.
+    \lim_{\omega\to\infty}\angle G(j\omega)\equiv-90^\circ\pmod{360^\circ}.
 $$
 
-To summarize,
+With a continuous (unwrapped) phase starting at $-180^\circ$, the limiting phase is $-450^\circ$, equivalently $-90^\circ$. To summarize,
 
 $$
-    \big|G(j\cdot0)\big|=2.85,\quad \angle G(j\cdot0)=-180^\circ,\\
-    \big|G(j\omega\rightarrow\infty)\big|=0,\quad \angle G(j\omega\rightarrow\infty)=-90^\circ.
+    \begin{aligned}
+        |G(0)|&=\frac{20}{7}, & \angle G(0)&=-180^\circ,\\
+        \lim_{\omega\to\infty}|G(j\omega)|&=0, & \lim_{\omega\to\infty}\angle G(j\omega)&=-450^\circ.
+    \end{aligned}
 $$
 
 3. **Curve Trend**:
 
-We know that complex poles in the denominator contribute to a decrease in phase. The numerator will contribute an increase, but for $\omega\ll1$, the phase will decrease, so the phase decreases and the trend is clockwise.
+For positive frequencies, the numerator $8(-25+j\omega)$ has continuous phase $-180^\circ-\tan^{-1}(\omega/25)$, which decreases from $-180^\circ$ to $-270^\circ$. The denominator $70-\omega^2+4j\omega$ has a phase that increases continuously from $0^\circ$ to $180^\circ$. Since the denominator phase is subtracted, the total phase decreases continuously from $-180^\circ$ to $-450^\circ$. Thus, the positive-frequency branch moves clockwise around the origin.
 
 4. **Intersections with the Real Axis**:
 
-Since computing $G(j\omega)$ explicitly is complex, we decompose it into real and imaginary parts. The intersection with the real axis occurs where the imaginary part is zero:
+To find the intersections with the real axis, we decompose $G(j\omega)$ into its real and imaginary parts. The intersection with the real axis occurs where the imaginary part is zero:
 
 $$
+    \begin{aligned}
     G(j\omega)&=\frac{8(j\omega-25)}{70-\omega^2+4j\omega}\cdot\frac{70-\omega^2-4j\omega}{70-\omega^2-4j\omega}\\
     &=\frac{32\omega^2-200(70-\omega^2)}{(70-\omega^2)^2+16\omega^2}+j\frac{8\omega(70-\omega^2)+800\omega}{(70-\omega^2)^2+16\omega^2}.
+    \end{aligned}
 $$
 
 Setting the imaginary part to zero:
@@ -772,22 +864,22 @@ $$
 \omega=0,\quad\omega=\pm\sqrt{170}.
 $$
 
-For $\omega = 0$, we already found the intersection where the Nyquist curve begins. The valid solution corresponds to the positive root (no such thing as a negative frequency), yielding an intersection on the positive real axis:
+For $\omega=0$, we already found the starting point on the negative real axis. Since we are constructing the positive-frequency branch, we now use $\omega=\sqrt{170}$. The negative-frequency point follows from conjugate symmetry. Substitution yields an intersection on the positive real axis:
 
 $$
 G(j\sqrt{170})=\frac{32\cdot(\sqrt{170})^2-200\big(70-(\sqrt{170})^2\big)}{\big(70-(\sqrt{170})^2\big)^2+16\cdot(\sqrt{170})^2}=2.
 $$
 
-That is, $\big|G(j\sqrt{170})\big|=2$, $\angle G(j\sqrt{170})=0^\circ$.
+That is, $|G(j\sqrt{170})|=2$, with unwrapped phase $-360^\circ$ (equivalently, $0^\circ$).
 
 We can now draw the Nyquist plot:
 
 ```{figure} images/Rec6/r6_ex4_nyquist1.png
 ---
 width: 70%
-name: fig:r6_ex3
+name: fig:r6_ex4_nominal
 ---
-Nyquist Plot of $G(s)=\frac{8(s-25)}{s^2+4s+70}$.
+Nyquist plot of $G(s)=\frac{8(s-25)}{s^2+4s+70}$.
 ```
 
 We now move on to stability. The poles of $G(s)$ are 
@@ -796,80 +888,90 @@ $$
     s^2+4s+70=0\rightarrow s=-2\pm j\sqrt{66}.
 $$
 
-There are no poles in the right half plane, so $P=0$. We have
+There are no poles in the right half-plane, so $P=0$. We have
 
 $$
     N=P-Z\rightarrow Z=P-N=-N.
 $$
 
-We have one clockwise rotation around $-1$, so $-N=1$, and we have
+The curve has one clockwise encirclement of $-1$, so $N=-1$. Therefore,
 
 $$
     Z=1,
 $$
 
-and the system is not stable. Now, assume we add gain $k>0$. The Nyquist plot will be:
+and the system is unstable for $k=1$. Now suppose we multiply the open-loop transfer function by a positive gain $k$:
 
 ```{figure} images/Rec6/r6_ex4_nyquistk.png
 ---
 width: 70%
-name: fig:r6_ex3
+name: fig:r6_ex4_positive_gain
 ---
-Nyquist Plot of $kG(s)=k\frac{8(s-25)}{s^2+4s+70}$.
+Nyquist plot of $kG(s)=k\frac{8(s-25)}{s^2+4s+70}$.
 ```
 
-If $k>1$, the gain $k$ will increase the distance of the intersection points from the origin. If $0<k<1$, the gain will decrease the intersection points to the origin. We want no rotation around $-1$. For $k=\frac{1}{2.85}$, we obtain:
+The negative real-axis intersection of $kG(s)$ is $-20k/7$. If $k>1$, the curve expands away from the origin; if $0<k<1$, it contracts towards the origin. We want no encirclements of $-1$. The exact positive-gain stability boundary is determined by
+
+$$
+    -\frac{20k}{7}=-1\quad\Longrightarrow\quad k=\frac{7}{20}.
+$$
+
+The following figure illustrates the curve near this boundary:
 
 ```{figure} images/Rec6/r6_ex4_nyquist_verge.png
 ---
 width: 70%
-name: fig:r6_ex3
+name: fig:r6_ex4_positive_boundary
 ---
-Nyquist Plot of $\frac{1}{2.85}\cdot G(s)=\frac{1}{2.85}\cdot\frac{8(s-25)}{s^2+4s+70}$.
+Nyquist plot near the positive-gain stability boundary $k=7/20$ (the original figure uses the rounded approximation $k=1/2.85$).
 ```
 
-Note that in this case, the Nyquist plot crosses the point $-1$. This implies the closed-loop system is on the verge of stability (but is not stable). As we decrease $k$, the intersection point will go towards the origin, and there will be no rotation around $-1$. This implies that if $k>0$, the closed-loop system is stable for 
+At the exact boundary $k=7/20$, the Nyquist plot passes through $-1$ at $\omega=0$, so the closed-loop system has a pole at the origin and is not asymptotically stable. For smaller positive gains, the curve contracts towards the origin and there are no encirclements of $-1$. For larger positive gains, there is one clockwise encirclement. Thus, among positive gains, the system is stable for
 
 $$
-    0<k<\frac{1}{2.85}.
+    0<k<\frac{7}{20}.
 $$
 
-If we take  $-k$, we obtain:
+For negative gains, the Nyquist curve is rotated by $180^\circ$ around the origin and scaled by $|k|$. The negative-gain case is illustrated below:
 
 ```{figure} images/Rec6/r6_ex4_nyquist_negative_k.png
 ---
 width: 70%
-name: fig:r6_ex3
+name: fig:r6_ex4_negative_gain
 ---
-Nyquist Plot of $-kG(s)=-k\frac{8(s-25)}{s^2+4s+70}$.
+Nyquist plot of $kG(s)$ for a negative gain $k$.
 ```
 
-Note that the Nyquist is rotated with respect to the imaginary axis, but the phase tendency is the same. If we take $k=\frac{1}{2}$, we exactly cross the point $-1$:
+The direction of traversal is unchanged. Since the positive real-axis intersection of $G(s)$ is $2$, the negative real-axis intersection of $kG(s)$ for $k<0$ is $2k$. The negative-gain stability boundary is given by
+
+$$
+    2k=-1\quad\Longrightarrow\quad k=-\frac12.
+$$
+
+The following figure illustrates this boundary:
 
 ```{figure} images/Rec6/r6_ex4_nyquist_negative_k_half.png
 ---
 width: 70%
-name: fig:r6_ex3
+name: fig:r6_ex4_negative_boundary
 ---
-Nyquist Plot of $-\frac{1}{2}\cdot G(s)=-\frac{1}{2}\cdot\frac{8(s-25)}{s^2+4s+70}$.
+Nyquist plot of $-\frac{1}{2}\cdot G(s)=-\frac{1}{2}\cdot\frac{8(s-25)}{s^2+4s+70}$.
 ```
 
-<center>
-<a href="https://mybinder.org/v2/gh/Omrid1994/intro_to_control_recs/main?urlpath=voila/render/nyquist_slider.ipynb" target="_blank">
-    <button style="font-size:18px; padding:10px 20px; background-color:#0078D4; color:white; border:none; border-radius:5px; cursor:pointer;">
-        🚀 Click to Open Interactive Nyquist Plot
-    </button>
+<div style="text-align:center;">
+<a href="https://mybinder.org/v2/gh/Omrid1994/intro_to_control_recs/main?urlpath=voila/render/nyquist_slider.ipynb" target="_blank" rel="noopener noreferrer" style="display:inline-block; font-size:18px; padding:10px 20px; background-color:#0078D4; color:white; border:none; border-radius:5px; text-decoration:none; cursor:pointer;">
+    🚀 Click to Open Interactive Nyquist Plot
 </a>
-</center>
+</div>
 
-Again, since the Nyquist crosses $-1$ the closed-loop system will be on the verge of stability (but not stable). As we decrease $k$ the intersection moves closer to the origin, so there will be no rotations around $-1$ and the closed-loop system will be stable. So we have
-
-$$
-    -\frac{1}{2}<k<0.
-$$
-
-Combining both cases, we have that the closed-loop system is stable for
+At $k=-1/2$, the curve passes through $-1$ at $\omega=\pm\sqrt{170}$, so the system has purely imaginary characteristic roots. For $-1/2<k<0$, the absolute gain is smaller, the curve contracts towards the origin, and there are no encirclements of $-1$. For $k<-1/2$, the curve makes two clockwise encirclements of $-1$, so the closed-loop system is unstable. Hence the stable negative gains satisfy
 
 $$
-    -\frac{1}{2}<k<\frac{1}{2.85}.
+    -\frac12<k<0.
+$$
+
+When $k=0$, the plant has only left-half-plane poles and the feedback interconnection remains internally stable. Combining all cases, the exact stability range is
+
+$$
+    \boxed{-\frac12<k<\frac7{20}.}
 $$
