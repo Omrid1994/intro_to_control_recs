@@ -192,6 +192,7 @@
 <li class="toctree-l1"><a class="reference internal" href="rec5.html">Introduction to Control – Recitation 5</a></li>
 <li class="toctree-l1"><a class="reference internal" href="rec6.html">Introduction to Control – Recitation 6</a></li>
 <li class="toctree-l1"><a class="reference internal" href="rec7.html">Introduction to Control – Recitation 7</a></li>
+<li class="toctree-l1"><a class="reference internal" href="InteractiveSummary.html">Introduction to Control — Course Half Point Summary</a></li>
 <li class="toctree-l1"><a class="reference internal" href="rec8.html">Introduction to Control – Recitation 8</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">Introduction to Control – Recitation 9</a></li>
 </ul>
@@ -415,20 +416,20 @@
 <h2>Controllability<a class="headerlink" href="#controllability" title="Link to this heading">#</a></h2>
 <p>Consider the system</p>
 <div class="math notranslate nohighlight" id="equation-eq-state-space">
-<span class="eqno">(39)<a class="headerlink" href="#equation-eq-state-space" title="Link to this equation">#</a></span>\[\begin{split}\dot x(t)&amp;=Ax(t)+B u(t),\\
+<span class="eqno">(40)<a class="headerlink" href="#equation-eq-state-space" title="Link to this equation">#</a></span>\[\begin{split}\dot x(t)&amp;=Ax(t)+B u(t),\\
 y(t)&amp;=C x(t)+D u(t).\nonumber\end{split}\]</div>
 <div class="proof definition admonition" id="definition-0">
 <p class="admonition-title"><span class="caption-number">Definition 8 </span></p>
 <section class="definition-content" id="proof-content">
-<p>The system <a class="reference internal" href="rec8.html#equation-eq-state-space">(34)</a> is called controllable if for any <span class="math notranslate nohighlight">\(a,b\in\mathbb{R}^n\)</span> there exists a time <span class="math notranslate nohighlight">\(T\geq 0\)</span> and a control <span class="math notranslate nohighlight">\(u(t)\)</span>, <span class="math notranslate nohighlight">\(t\in[0,T]\)</span>, such that for <span class="math notranslate nohighlight">\(x(0)=a\)</span> the solution <span class="math notranslate nohighlight">\(x(t)\)</span> of the system satisfies <span class="math notranslate nohighlight">\(x(T)=b\)</span>.</p>
+<p>The system <a class="reference internal" href="rec8.html#equation-eq-state-space">(35)</a> is called controllable if for any <span class="math notranslate nohighlight">\(a,b\in\mathbb{R}^n\)</span> there exists a time <span class="math notranslate nohighlight">\(T\geq 0\)</span> and a control <span class="math notranslate nohighlight">\(u(t)\)</span>, <span class="math notranslate nohighlight">\(t\in[0,T]\)</span>, such that for <span class="math notranslate nohighlight">\(x(0)=a\)</span> the solution <span class="math notranslate nohighlight">\(x(t)\)</span> of the system satisfies <span class="math notranslate nohighlight">\(x(T)=b\)</span>.</p>
 </section>
 </div><p>In other words, we can steer  the state from any initial condition <span class="math notranslate nohighlight">\(a\)</span> to any desired final condition <span class="math notranslate nohighlight">\(b\)</span> in finite time.</p>
 <div class="proof theorem admonition" id="thm:controll">
 <p class="admonition-title"><span class="caption-number">Theorem 3 </span></p>
 <section class="theorem-content" id="proof-content">
-<p>(Kalman Controllability Test) The system <a class="reference internal" href="rec8.html#equation-eq-state-space">(34)</a> is controllable if and only if</p>
+<p>(Kalman Controllability Test) The system <a class="reference internal" href="rec8.html#equation-eq-state-space">(35)</a> is controllable if and only if</p>
 <div class="math notranslate nohighlight" id="equation-eq-necc-sugg-cont">
-<span class="eqno">(40)<a class="headerlink" href="#equation-eq-necc-sugg-cont" title="Link to this equation">#</a></span>\[ \text{rank}\begin{bmatrix}
+<span class="eqno">(41)<a class="headerlink" href="#equation-eq-necc-sugg-cont" title="Link to this equation">#</a></span>\[ \text{rank}\begin{bmatrix}
      B&amp;AB&amp;\dots&amp;A^{n-1}B
  \end{bmatrix}=n. \]</div>
 </section>
@@ -454,16 +455,16 @@ y(t)&amp;=C x(t)+D u(t).\nonumber\end{split}\]</div>
 <div class="proof definition admonition" id="definition-4">
 <p class="admonition-title"><span class="caption-number">Definition 9 </span></p>
 <section class="definition-content" id="proof-content">
-<p>The dual system of  the system <a class="reference internal" href="rec8.html#equation-eq-state-space">(34)</a> is the control system</p>
+<p>The dual system of  the system <a class="reference internal" href="rec8.html#equation-eq-state-space">(35)</a> is the control system</p>
 <div class="math notranslate nohighlight" id="equation-eq-dual">
-<span class="eqno">(41)<a class="headerlink" href="#equation-eq-dual" title="Link to this equation">#</a></span>\[\begin{split}    \dot{\tilde x} &amp;=A^\top \tilde x+C^\top \tilde u ,\nonumber \\
+<span class="eqno">(42)<a class="headerlink" href="#equation-eq-dual" title="Link to this equation">#</a></span>\[\begin{split}    \dot{\tilde x} &amp;=A^\top \tilde x+C^\top \tilde u ,\nonumber \\
     \tilde y&amp;= B^\top \tilde x+D^\top \tilde u.\end{split}\]</div>
 </section>
 </div><p>Note that the matrix dimensions imply that <span class="math notranslate nohighlight">\(\tilde x(t) \in\mathbb{R}^n\)</span>, <span class="math notranslate nohighlight">\(\tilde u(t)\in\mathbb{R}^p\)</span>, and <span class="math notranslate nohighlight">\(\tilde y(t)\in\mathbb{R}^m\)</span>.</p>
 <div class="proof theorem admonition" id="thm:dula">
 <p class="admonition-title"><span class="caption-number">Theorem 4 </span></p>
 <section class="theorem-content" id="proof-content">
-<p>The system <a class="reference internal" href="rec8.html#equation-eq-state-space">(34)</a> is controllable if and only if the dual system <a class="reference internal" href="#equation-eq-dual">(41)</a> is observable.</p>
+<p>The system <a class="reference internal" href="rec8.html#equation-eq-state-space">(35)</a> is controllable if and only if the dual system <a class="reference internal" href="#equation-eq-dual">(42)</a> is observable.</p>
 </section>
 </div></section>
 <section id="stabilizability">
@@ -482,14 +483,14 @@ u(t)=Fx(t)
 <div class="proof definition admonition" id="def:stabiliz">
 <p class="admonition-title"><span class="caption-number">Definition 10 </span></p>
 <section class="definition-content" id="proof-content">
-<p>The system <a class="reference internal" href="rec8.html#equation-eq-state-space">(34)</a> is called stabilizable if
+<p>The system <a class="reference internal" href="rec8.html#equation-eq-state-space">(35)</a> is called stabilizable if
 there exists a matrix <span class="math notranslate nohighlight">\(F\in\mathbb{R}^{ m\times n}\)</span> such that <span class="math notranslate nohighlight">\(A+BF\)</span> is stable
 (that is, every eigenvalue of <span class="math notranslate nohighlight">\(A+BF\)</span> has a negative real part).</p>
 </section>
 </div><div class="proof proposition admonition" id="proposition-7">
 <p class="admonition-title"><span class="caption-number">Proposition 4 </span></p>
 <section class="proposition-content" id="proof-content">
-<p>The system <a class="reference internal" href="rec8.html#equation-eq-state-space">(34)</a> is stabilizable if and only if for any <span class="math notranslate nohighlight">\(x(0)\in\mathbb{R}^n\)</span> there exists a control <span class="math notranslate nohighlight">\(u:[0,\infty)\to\mathbb{R}^m\)</span>, with <span class="math notranslate nohighlight">\(\lim_{t\to\infty}u(t)=0\)</span>, such that</p>
+<p>The system <a class="reference internal" href="rec8.html#equation-eq-state-space">(35)</a> is stabilizable if and only if for any <span class="math notranslate nohighlight">\(x(0)\in\mathbb{R}^n\)</span> there exists a control <span class="math notranslate nohighlight">\(u:[0,\infty)\to\mathbb{R}^m\)</span>, with <span class="math notranslate nohighlight">\(\lim_{t\to\infty}u(t)=0\)</span>, such that</p>
 <div class="math notranslate nohighlight">
 \[
     \lim_{t\to\infty}x(t)=0. 
@@ -509,7 +510,7 @@ there exists a matrix <span class="math notranslate nohighlight">\(F\in\mathbb{R
 </div><div class="proof lemma admonition" id="lemma-9">
 <p class="admonition-title"><span class="caption-number">Lemma 1 </span></p>
 <section class="lemma-content" id="proof-content">
-<p>If <a class="reference internal" href="rec8.html#equation-eq-state-space">(34)</a> is controllable then it is stabilizable.</p>
+<p>If <a class="reference internal" href="rec8.html#equation-eq-state-space">(35)</a> is controllable then it is stabilizable.</p>
 </section>
 </div></section>
 <section id="detectability">
@@ -517,19 +518,19 @@ there exists a matrix <span class="math notranslate nohighlight">\(F\in\mathbb{R
 <div class="proof definition admonition" id="definition-10">
 <p class="admonition-title"><span class="caption-number">Definition 11 </span></p>
 <section class="definition-content" id="proof-content">
-<p>The system <a class="reference internal" href="rec8.html#equation-eq-state-space">(34)</a> is called detectable if <span class="math notranslate nohighlight">\(y(t)=0\)</span> for all <span class="math notranslate nohighlight">\( t\geq 0\)</span> implies that</p>
+<p>The system <a class="reference internal" href="rec8.html#equation-eq-state-space">(35)</a> is called detectable if <span class="math notranslate nohighlight">\(y(t)=0\)</span> for all <span class="math notranslate nohighlight">\( t\geq 0\)</span> implies that</p>
 <div class="math notranslate nohighlight" id="equation-eq-contoze">
-<span class="eqno">(42)<a class="headerlink" href="#equation-eq-contoze" title="Link to this equation">#</a></span>\[ \lim_{t\to\infty}x(t)= 0 .\]</div>
+<span class="eqno">(43)<a class="headerlink" href="#equation-eq-contoze" title="Link to this equation">#</a></span>\[ \lim_{t\to\infty}x(t)= 0 .\]</div>
 </section>
 </div><div class="proof theorem admonition" id="theorem-11">
 <p class="admonition-title"><span class="caption-number">Theorem 5 </span></p>
 <section class="theorem-content" id="proof-content">
-<p>(PBH Test for Detectability) Consider the system <a class="reference internal" href="rec8.html#equation-eq-system-obsvr">(35)</a>.
+<p>(PBH Test for Detectability) Consider the system <a class="reference internal" href="rec8.html#equation-eq-system-obsvr">(36)</a>.
 Let <span class="math notranslate nohighlight">\(\sigma(A)\)</span> denote the set of eigenvalues of <span class="math notranslate nohighlight">\(A\)</span>.
 Then <span class="math notranslate nohighlight">\((A,C)\)</span> is detectable
 if and only if</p>
 <div class="math notranslate nohighlight" id="equation-eq-pbh-test-detect">
-<span class="eqno">(43)<a class="headerlink" href="#equation-eq-pbh-test-detect" title="Link to this equation">#</a></span>\[\begin{split}        rank\begin{bmatrix}
+<span class="eqno">(44)<a class="headerlink" href="#equation-eq-pbh-test-detect" title="Link to this equation">#</a></span>\[\begin{split}        rank\begin{bmatrix}
             \lambda I_n-A\\
             C
         \end{bmatrix}=n,\text{ for any }\lambda\in\sigma(A) \text{ with }
@@ -538,7 +539,7 @@ if and only if</p>
 </div><div class="proof lemma admonition" id="lemma-12">
 <p class="admonition-title"><span class="caption-number">Lemma 2 </span></p>
 <section class="lemma-content" id="proof-content">
-<p>If <a class="reference internal" href="rec8.html#equation-eq-state-space">(34)</a> is observable then it is detectable.</p>
+<p>If <a class="reference internal" href="rec8.html#equation-eq-state-space">(35)</a> is observable then it is detectable.</p>
 </section>
 </div><section id="exercise-1">
 <h3>Exercise 1<a class="headerlink" href="#exercise-1" title="Link to this heading">#</a></h3>

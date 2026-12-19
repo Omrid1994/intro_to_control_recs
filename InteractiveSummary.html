@@ -1,0 +1,901 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Introduction to Control — Course Half Point Summary &#8212; Recitations - Omri Dalin</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=a3416100" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css?v=be8a1c11" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="_static/proof.css?v=b4b7a797" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script async="async" src="https://www.googletagmanager.com/gtag/js?id=G-E2TD05MHVH"></script>
+    <script>
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){ dataLayer.push(arguments); }
+                gtag('js', new Date());
+                gtag('config', 'G-E2TD05MHVH');
+            </script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){ dataLayer.push(arguments); }
+                gtag('js', new Date());
+                gtag('config', 'G-E2TD05MHVH');
+            </script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'InteractiveSummary';</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Introduction to Control – Recitation 8" href="rec8.html" />
+    <link rel="prev" title="Introduction to Control – Recitation 7" href="rec7.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="title.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/logo.png" class="logo__image only-light" alt="Recitations - Omri Dalin - Home"/>
+    <img src="_static/logo.png" class="logo__image only-dark pst-js-only" alt="Recitations - Omri Dalin - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="title.html">
+                    Intro to Control
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="rec1.html">Introduction to Control – Recitation 1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rec2.html">Introduction to Control – Recitation 2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rec3.html">Introduction to Control – Recitation 3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rec4.html">Introduction to Control – Recitation 4</a></li>
+<li class="toctree-l1"><a class="reference internal" href="RecSummary.html">Suammary – Transfer Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rec5.html">Introduction to Control – Recitation 5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rec6.html">Introduction to Control – Recitation 6</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rec7.html">Introduction to Control – Recitation 7</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Introduction to Control — Course Half Point Summary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rec8.html">Introduction to Control – Recitation 8</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rec9.html">Introduction to Control – Recitation 9</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book/issues/new?title=Issue%20on%20page%20%2FInteractiveSummary.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/InteractiveSummary.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Introduction to Control — Course Half Point Summary</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-closed-loop-system">The Closed-Loop System</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#closed-loop-system-stability">Closed-Loop System Stability</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#w-stability">w-Stability</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#steady-state-error">Steady-State Error</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-root-locus-plot">The Root-Locus Plot</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-can-we-do-with-the-root-locus">What can we do with the root locus?</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-nyquist-curve">The Nyquist Curve</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gain-and-phase-margins">Gain and Phase Margins</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="introduction-to-control-course-half-point-summary">
+<h1>Introduction to Control — Course Half Point Summary<a class="headerlink" href="#introduction-to-control-course-half-point-summary" title="Link to this heading">#</a></h1>
+<p><em>Omri Dalin</em></p>
+<p><a href="_static/control_summary/standalone.html" target="_blank" rel="noopener">Open the original standalone interactive lesson</a></p><section id="the-closed-loop-system">
+<span id="ics-closed-loop"></span><h2>The Closed-Loop System<a class="headerlink" href="#the-closed-loop-system" title="Link to this heading">#</a></h2>
+<p>In this course we consider a closed-loop system of the following form:</p>
+<figure class="align-center" id="ics-closed-loop-figure">
+<a class="reference internal image-reference" href="_images/closed_loop_system.png"><img alt="Unity negative feedback with plant-input disturbance, controller output u and total plant input v" src="_images/closed_loop_system.png" style="width: 100%;" /></a>
+<figcaption>
+<p><span class="caption-number">Fig. 37 </span><span class="caption-text">A closed-loop system with a controller, a plant, and a disturbance added at the plant input.</span><a class="headerlink" href="#ics-closed-loop-figure" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p><strong>Inputs and output</strong></p>
+<p><span class="math notranslate nohighlight">\(r\)</span> — the reference signal.</p>
+<p><span class="math notranslate nohighlight">\(d\)</span> — the disturbance signal.</p>
+<p><span class="math notranslate nohighlight">\(y\)</span> — the output signal.</p>
+<p><strong>Other signals</strong></p>
+<p><span class="math notranslate nohighlight">\(e:=r-y\)</span> — the error signal.</p>
+<p><span class="math notranslate nohighlight">\(u\)</span> — controller output; <span class="math notranslate nohighlight">\(v=u+d\)</span> — total plant input. When <span class="math notranslate nohighlight">\(d=0\)</span>, <span class="math notranslate nohighlight">\(v=u\)</span>.</p>
+<p>The closed-loop system is defined by two transfer functions:</p>
+<p><strong>Controller</strong></p>
+<div class="math notranslate nohighlight">
+\[
+C(s)=\frac{\hat u(s)}{\hat e(s)}
+\]</div>
+<p><strong>Plant</strong></p>
+<div class="math notranslate nohighlight">
+\[
+P(s)=\frac{\hat y(s)}{\hat v(s)}
+\]</div>
+<div class="note admonition">
+<p class="admonition-title">Remark · loop gain</p>
+<p>We refer to <span class="math notranslate nohighlight">\(PC\)</span> as the <strong>loop gain</strong> or <strong>open-loop transfer function</strong>. Setting the disturbance to zero, <span class="math notranslate nohighlight">\(PC=\hat y/\hat e\)</span>. Here <span class="math notranslate nohighlight">\(PC\)</span> is a rational function of the form</p>
+<div class="math notranslate nohighlight">
+\[
+G(s)=P(s)C(s)=\frac{n(s)}{d(s)}=\frac{a_ws^w+a_{w-1}s^{w-1}+\cdots+a_1s+a_0}{s^m+b_{m-1}s^{m-1}+\cdots+b_1s+b_0}.
+\]</div>
+<p>Here <span class="math notranslate nohighlight">\(\deg(n)=w,\quad\deg(d)=m\)</span>. The polynomial <span class="math notranslate nohighlight">\(d(s)\)</span> is distinct from the disturbance signal <span class="math notranslate nohighlight">\(d(t)\)</span>.</p>
+</div>
+<p>In our course we deal with the following three transfer functions (ratios with the other external input set to zero):</p>
+<p><strong>Open-loop transfer function</strong></p>
+<div class="math notranslate nohighlight">
+\[
+G=\frac{\hat y}{\hat e}=\frac{n}{d}
+\]</div>
+<p><strong>Closed-loop transfer function</strong></p>
+<div class="math notranslate nohighlight">
+\[
+T=\frac{\hat y}{\hat r}=\frac{G}{1+G}=\frac{n}{d+n}
+\]</div>
+<p><strong>Sensitivity transfer function</strong></p>
+<div class="math notranslate nohighlight">
+\[
+S=\frac{\hat e}{\hat r}=\frac{1}{1+G}=\frac{d}{d+n}
+\]</div>
+<p>The transfer function matrix from <span class="math notranslate nohighlight">\((d,r)\)</span> to the total plant input and error <span class="math notranslate nohighlight">\((v,e)\)</span> is</p>
+<div class="math notranslate nohighlight" id="equation-ics-feedback-matrix">
+<span class="eqno">(34)<a class="headerlink" href="#equation-ics-feedback-matrix" title="Link to this equation">#</a></span>\[\begin{split}\begin{bmatrix}\hat v\\\hat e\end{bmatrix}=\begin{bmatrix}S&amp;CS\\-PS&amp;S\end{bmatrix}\begin{bmatrix}\hat d\\\hat r\end{bmatrix}.\end{split}\]</div>
+<p>Equivalently, because <span class="math notranslate nohighlight">\(u=v-d\)</span>, the transfer function matrix to the controller output and error is</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{bmatrix}\hat u\\\hat e\end{bmatrix}=\begin{bmatrix}-T&amp;CS\\-PS&amp;S\end{bmatrix}\begin{bmatrix}\hat d\\\hat r\end{bmatrix}.
+\end{split}\]</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Derivation of the closed-loop transfer functions</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}\hat v&amp;=C\hat e+\hat d,\\ \hat e&amp;=\hat r-P\hat v\\ &amp;=\hat r-PC\hat e-P\hat d.\end{aligned}
+\end{split}\]</div>
+<div class="math notranslate nohighlight">
+\[
+(1+PC)\hat e=\hat r-P\hat d\quad\Rightarrow\quad\hat e=S\hat r-PS\hat d.
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+\hat v=C(S\hat r-PS\hat d)+\hat d=CS\hat r+S\hat d.
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+\hat y=P\hat v=T\hat r+PS\hat d,\qquad T=1-S.
+\]</div>
+</div>
+<section id="closed-loop-system-stability">
+<span id="ics-internal-stability"></span><h3>Closed-Loop System Stability<a class="headerlink" href="#closed-loop-system-stability" title="Link to this heading">#</a></h3>
+<div class="note admonition">
+<p class="admonition-title">Definition · Internal stability</p>
+<p>The closed-loop system depicted in <a class="reference internal" href="#ics-closed-loop-figure"><span class="std std-numref">Fig. 37</span></a>, composed of controller <span class="math notranslate nohighlight">\(C\)</span> and plant <span class="math notranslate nohighlight">\(P\)</span>, is called <strong>stable</strong> if the transfer function from <span class="math notranslate nohighlight">\((d,r)\)</span> to <span class="math notranslate nohighlight">\((v,e)\)</span> (equivalently, to <span class="math notranslate nohighlight">\((u,e)\)</span>) is stable. That is, if all transfer functions in Equation <a class="reference internal" href="#equation-ics-feedback-matrix">(34)</a> are stable. We assume a well-posed interconnection of proper rational transfer functions.</p>
+</div>
+<div class="note admonition">
+<p class="admonition-title">Definition · Transfer function stability</p>
+<p>A proper rational transfer function is stable if <strong>all</strong> its poles lie strictly in the left-half plane (LHP): <span class="math notranslate nohighlight">\(\operatorname{Re}(s_i)&lt;0\)</span>.</p>
+</div>
+<figure class="align-center" id="ics-left-half-plane">
+<a class="reference internal image-reference" href="_images/left_half_plane.png"><img alt="Complex plane, strictly negative real half shaded, imaginary axis excluded" src="_images/left_half_plane.png" style="width: 65%;" /></a>
+<figcaption>
+<p><span class="caption-number">Fig. 38 </span><span class="caption-text">Only poles strictly to the left of the imaginary axis are stable.</span><a class="headerlink" href="#ics-left-half-plane" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<div class="tip admonition">
+<p class="admonition-title">Example 1 · Why poles determine stability</p>
+<p>Choose <span class="math notranslate nohighlight">\(C(s)=1\)</span> and construct a plant with three adjustable closed-loop poles:</p>
+<div class="math notranslate nohighlight">
+\[
+q(s)=(s+a)\big((s+b)^2+\omega^2\big),\quad P(s)=\frac{1}{q(s)-1},\quad \omega&gt;0.
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+T(s)=\frac{P(s)C(s)}{1+P(s)C(s)}=\frac{1}{q(s)}=\frac{1}{(s+a)((s+b)^2+\omega^2)}.
+\]</div>
+<p>The poles are</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}s_1&amp;=-a,\\s_{2,3}&amp;=-b\pm j\omega.\end{aligned}
+\end{split}\]</div>
+<p>The input-output differential equation for the reference (with <span class="math notranslate nohighlight">\(d=0\)</span>) is</p>
+<div class="math notranslate nohighlight">
+\[
+y^{(3)}+(a+2b)\ddot y+(b^2+\omega^2+2ab)\dot y+a(b^2+\omega^2)y=r.
+\]</div>
+<p>For zero input, the general solution to the homogeneous equation is</p>
+<div class="math notranslate nohighlight">
+\[
+y_h(t)=A e^{-at}+e^{-bt}\big(B\cos(\omega t)+D\sin(\omega t)\big).
+\]</div>
+<p>The real parts of the poles determine exponential growth or decay. Their imaginary parts determine oscillation frequency. The constants <span class="math notranslate nohighlight">\(A,B,D\)</span> are determined by the initial conditions.</p>
+</div>
+<p><a href="_static/control_summary/pole_stability.html" target="_blank" rel="noopener">Open this interactive demonstration in a full browser tab</a></p>
+<iframe src="_static/control_summary/pole_stability.html" title="Explore poles and the homogeneous response" width="100%" height="1100" style="width:100%;border:0;display:block;" loading="lazy" onload="try{const el=this;const d=el.contentDocument;const lab=d.querySelector('.lab');const resize=()=>{el.style.height=Math.ceil(lab.getBoundingClientRect().height+4)+'px';};resize();new ResizeObserver(resize).observe(lab);}catch(e){}"></iframe><div class="important admonition">
+<p class="admonition-title">Theorem · Closed-loop stability</p>
+<p>The closed-loop system composed of <span class="math notranslate nohighlight">\(P\)</span> and <span class="math notranslate nohighlight">\(C\)</span> is stable if and only if the following conditions hold:</p>
+<ol class="arabic simple">
+<li><p>The sensitivity transfer function <span class="math notranslate nohighlight">\(S\)</span> is stable.</p></li>
+<li><p>There are no unstable pole-zero cancellations in <span class="math notranslate nohighlight">\(PC\)</span> (including cancellations on the imaginary axis).</p></li>
+</ol>
+<p>Under the proper, well-posed assumptions above. In particular, checking the poles of <span class="math notranslate nohighlight">\(T\)</span> alone may conceal an unstable cancellation between plant and controller.</p>
+</div>
+<div class="note admonition">
+<p class="admonition-title">Definition · BIBO stability</p>
+<p>A system is bounded-input bounded-output (BIBO) stable if every bounded input produces a bounded output from zero initial conditions. For a proper rational transfer function, BIBO stability is equivalent to all its transfer-function poles being in the open LHP.</p>
+</div>
+</section>
+<section id="w-stability">
+<span id="ics-w-stability"></span><h3>w-Stability<a class="headerlink" href="#w-stability" title="Link to this heading">#</a></h3>
+<div class="note admonition">
+<p class="admonition-title">Definition</p>
+<p>The closed-loop system is called <strong><span class="math notranslate nohighlight">\(w\)</span>-stable</strong> if</p>
+<div class="math notranslate nohighlight">
+\[
+|P(\infty)C(\infty)|&lt;1.
+\]</div>
+</div>
+<p><strong>Why do we care about the gain at infinity?</strong> In practice, our plant and controller models are least reliable at very high frequencies: neglected fast dynamics or small delays may have little effect at ordinary frequencies but a substantial effect at arbitrarily high frequencies.</p>
+<p>For a proper rational loop gain, <span class="math notranslate nohighlight">\(G(j\omega)\to G(\infty)\)</span> as <span class="math notranslate nohighlight">\(|\omega|\to\infty\)</span>. Thus <span class="math notranslate nohighlight">\(|G(\infty)|&lt;1\)</span> guarantees that there is a frequency beyond which the entire frequency response stays strictly inside the unit circle. More precisely, there exist <span class="math notranslate nohighlight">\(\Omega&gt;0\)</span> and <span class="math notranslate nohighlight">\(\varepsilon&gt;0\)</span> such that</p>
+<div class="math notranslate nohighlight">
+\[
+|G(j\omega)|\leq 1-\varepsilon,\qquad |\omega|\geq\Omega.
+\]</div>
+<p>Consequently, a perturbation that changes the phase significantly at high frequencies, or changes the magnitude by less than this margin, cannot move the high-frequency response to the critical point <span class="math notranslate nohighlight">\(-1\)</span>. The strict limit condition therefore rules out this mechanism of instability at arbitrarily high frequencies. A small delay, for example, becomes negligible at each fixed frequency as the delay tends to zero, but not uniformly over all frequencies.</p>
+<p>This is a high-frequency robustness condition, not a substitute for internal stability or adequate finite-frequency robustness margins.</p>
+<div class="important admonition">
+<p class="admonition-title">Proposition</p>
+<p>If the open-loop transfer function <span class="math notranslate nohighlight">\(G=\frac{n}{d}\)</span> is <strong>strictly proper</strong>, that is, <span class="math notranslate nohighlight">\(\deg(d)&gt;\deg(n)\)</span>, then the closed-loop system is <span class="math notranslate nohighlight">\(w\)</span>-stable.</p>
+<div class="math notranslate nohighlight">
+\[
+\deg(d)&gt;\deg(n)\quad\Rightarrow\quad G(\infty)=0\quad\Rightarrow\quad |G(\infty)|&lt;1.
+\]</div>
+</div>
+</section>
+<section id="steady-state-error">
+<span id="ics-steady-state"></span><h3>Steady-State Error<a class="headerlink" href="#steady-state-error" title="Link to this heading">#</a></h3>
+<p>In control, our goal is that</p>
+<div class="math notranslate nohighlight">
+\[
+y(t)-r(t)\xrightarrow{t\to\infty}0.
+\]</div>
+<p>Since <span class="math notranslate nohighlight">\(e(t):=r(t)-y(t)\)</span>, this implies <span class="math notranslate nohighlight">\(e(t)\to 0\)</span>. Define the <strong>steady-state error</strong> by</p>
+<div class="math notranslate nohighlight">
+\[
+e_{ss}=\lim_{t\to\infty}e(t).
+\]</div>
+<p>Our goal is therefore <span class="math notranslate nohighlight">\(e_{ss}=0\)</span>.</p>
+<div class="note admonition">
+<p class="admonition-title">Remark · Final value theorem</p>
+<p>Consider a transfer function <span class="math notranslate nohighlight">\(Y=\hat v/\hat w\)</span>. The final value theorem gives</p>
+<div class="math notranslate nohighlight">
+\[
+\lim_{t\to\infty}v(t)=\lim_{s\to0}s\hat v(s)=\lim_{s\to0}sY(s)\hat w(s),
+\]</div>
+<p>provided all poles of <span class="math notranslate nohighlight">\(s\hat v(s)\)</span> are in the open LHP.</p>
+</div>
+<p>From Equation <a class="reference internal" href="#equation-ics-feedback-matrix">(34)</a>,</p>
+<div class="math notranslate nohighlight">
+\[
+\hat e(s)=-P(s)S(s)\hat d(s)+S(s)\hat r(s).
+\]</div>
+<p>When <span class="math notranslate nohighlight">\(d=0\)</span> we have <span class="math notranslate nohighlight">\(S=\hat e/\hat r\)</span>. In general, when the reference and disturbance settle to constants <span class="math notranslate nohighlight">\(r_{ss}\)</span> and <span class="math notranslate nohighlight">\(d_{ss}\)</span>, and the closed loop is internally stable, the final value theorem yields</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}e_{ss}&amp;=\lim_{t\to\infty}e(t)\\&amp;=\lim_{s\to0}s\hat e(s)\\&amp;=\lim_{s\to0}s\big(-P(s)S(s)\hat d(s)+S(s)\hat r(s)\big)\\&amp;=-\lim_{s\to0}P(s)S(s)\lim_{s\to0}s\hat d(s)+\lim_{s\to0}S(s)\lim_{s\to0}s\hat r(s).\end{aligned}
+\end{split}\]</div>
+<div class="math notranslate nohighlight">
+\[
+e_{ss}=S(0)r_{ss}-(PS)(0)d_{ss}.
+\]</div>
+<p>When <span class="math notranslate nohighlight">\(P(0)\)</span> is finite, <span class="math notranslate nohighlight">\((PS)(0)=P(0)S(0)\)</span>, recovering the familiar expression</p>
+<div class="math notranslate nohighlight">
+\[
+e_{ss}=S(0)r_{ss}-P(0)S(0)d_{ss}.
+\]</div>
+<p>For zero steady-state error for every constant reference and disturbance independently, we need</p>
+<div class="math notranslate nohighlight">
+\[
+S(0)=0,\qquad (PS)(0)=0.
+\]</div>
+<p>Recall that <span class="math notranslate nohighlight">\(S(s)=\frac{1}{1+P(s)C(s)}=\frac{d(s)}{d(s)+n(s)}\)</span>. Since the closed loop is stable,</p>
+<div class="math notranslate nohighlight">
+\[
+S(0)=0\quad\Longrightarrow\quad d(0)=0.
+\]</div>
+<p>Equivalently, from <span class="math notranslate nohighlight">\(S=1/(1+G)\)</span>, the open-loop transfer function <span class="math notranslate nohighlight">\(G=\frac{n}{d}\)</span> must have a <strong>pole at the origin</strong> for perfect tracking of constant references. If the plant has a finite DC gain, this also ensures rejection of a constant plant-input disturbance.</p>
+<div class="tip admonition">
+<p class="admonition-title">Important distinction · Plant integrator vs controller integrator</p>
+<p>If <span class="math notranslate nohighlight">\(P(s)=1/s\)</span> and <span class="math notranslate nohighlight">\(C(s)=k&gt;0\)</span>, then <span class="math notranslate nohighlight">\(S=s/(s+k)\)</span> and <span class="math notranslate nohighlight">\(PS=1/(s+k)\)</span>. Thus <span class="math notranslate nohighlight">\(S(0)=0\)</span> but <span class="math notranslate nohighlight">\((PS)(0)=1/k\)</span>. A constant reference is tracked perfectly, but a constant disturbance gives <span class="math notranslate nohighlight">\(e_{ss}=-d_{ss}/k\)</span>.</p>
+<p>In contrast, a controller integrator can enforce plant-input disturbance rejection as well (provided the closed loop is stable). For instance, <span class="math notranslate nohighlight">\(P(s)=1/(s+1)\)</span> and <span class="math notranslate nohighlight">\(C(s)=k/s\)</span> give <span class="math notranslate nohighlight">\(S=s(s+1)/(s^2+s+k)\)</span> and <span class="math notranslate nohighlight">\(PS=s/(s^2+s+k)\)</span>: both DC gains are zero.</p>
+</div>
+</section>
+</section>
+<section id="the-root-locus-plot">
+<span id="ics-root-locus"></span><h2>The Root-Locus Plot<a class="headerlink" href="#the-root-locus-plot" title="Link to this heading">#</a></h2>
+<p>Consider the open-loop transfer function of the following form:</p>
+<div class="math notranslate nohighlight">
+\[
+G(s)=k\frac{n(s)}{d(s)}.
+\]</div>
+<p>In this case</p>
+<div class="math notranslate nohighlight">
+\[
+T(s)=\frac{G}{1+G}=\frac{k n(s)}{d(s)+k n(s)}.
+\]</div>
+<p>Clearly, varying <span class="math notranslate nohighlight">\(k\)</span> changes the characteristic polynomial, and thus the closed-loop poles. The <strong>root-locus plot</strong> is the locus of the roots of <span class="math notranslate nohighlight">\(d(s)+kn(s)=0\)</span> as <span class="math notranslate nohighlight">\(k\)</span> ranges from zero to infinity. At <span class="math notranslate nohighlight">\(k=0\)</span>, the starting points are the open-loop poles (the limiting characteristic roots).</p>
+<div class="tip admonition">
+<p class="admonition-title">Example 2</p>
+<p>Consider the closed-loop system with controller <span class="math notranslate nohighlight">\(C(s)=k\)</span> and plant transfer function</p>
+<div class="math notranslate nohighlight">
+\[
+P(s)=\frac{1}{s(s^2+4s+8)}.
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+T(s)=\frac{k}{s^3+4s^2+8s+k}.
+\]</div>
+<p>The open-loop poles are <span class="math notranslate nohighlight">\(0,-2\pm2j\)</span>; there are no finite zeros. The locus has three branches and asymptote angles <span class="math notranslate nohighlight">\(60^\circ,180^\circ,300^\circ\)</span>, with centroid <span class="math notranslate nohighlight">\(-4/3\)</span>.</p>
+</div>
+<p><a href="_static/control_summary/root_locus.html" target="_blank" rel="noopener">Open this interactive demonstration in a full browser tab</a></p>
+<iframe src="_static/control_summary/root_locus.html" title="Follow the three closed-loop poles as k increases" width="100%" height="1100" style="width:100%;border:0;display:block;" loading="lazy" onload="try{const el=this;const d=el.contentDocument;const lab=d.querySelector('.lab');const resize=()=>{el.style.height=Math.ceil(lab.getBoundingClientRect().height+4)+'px';};resize();new ResizeObserver(resize).observe(lab);}catch(e){}"></iframe><div class="important admonition">
+<p class="admonition-title">Stability range</p>
+<p>The characteristic polynomial is <span class="math notranslate nohighlight">\(s^3+4s^2+8s+k\)</span>. Routh–Hurwitz yields</p>
+<div class="math notranslate nohighlight">
+\[
+k&gt;0,\quad 4\cdot 8&gt;k\qquad\Longrightarrow\qquad \boxed{0&lt;k&lt;32}.
+\]</div>
+<p>At <span class="math notranslate nohighlight">\(k=32\)</span>, <span class="math notranslate nohighlight">\((s+4)(s^2+8)=0\)</span>, so the poles are <span class="math notranslate nohighlight">\(-4,\ \pm j\sqrt{8}\)</span>. Increasing the gain beyond 32 moves two poles into the RHP.</p>
+</div>
+<section id="what-can-we-do-with-the-root-locus">
+<h3>What can we do with the root locus?<a class="headerlink" href="#what-can-we-do-with-the-root-locus" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Question</p></th>
+<th class="head"><p>What the plot tells us</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Stability</p></td>
+<td><p>Which gain values place every characteristic root in the LHP.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Relative stability</p></td>
+<td><p>The distance of the rightmost pole from the imaginary axis; how much gain can change before crossing.</p></td>
+</tr>
+<tr class="row-even"><td><p>Transient response</p></td>
+<td><p>Decay rates, oscillation frequencies, and dominant poles. For a dominant complex pair, damping ratio and settling behavior can be estimated from its location.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Controller design</p></td>
+<td><p>Choose gain to meet pole-location specifications; adding poles and zeros reshapes the root locus.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>For this specific example, from a nominal <span class="math notranslate nohighlight">\(k_0\in(0,32)\)</span> the gain can be increased by a factor approaching <span class="math notranslate nohighlight">\(32/k_0\)</span> before the pair reaches the imaginary axis. Classical frequency-domain gain and phase margins will also be studied via Nyquist.</p>
+</section>
+</section>
+<section id="the-nyquist-curve">
+<span id="ics-nyquist"></span><h2>The Nyquist Curve<a class="headerlink" href="#the-nyquist-curve" title="Link to this heading">#</a></h2>
+<p>We learned that the Nyquist criterion connects the unstable poles of the open loop to the unstable poles of the closed loop, without explicitly solving the characteristic equation.</p>
+<p>Let <span class="math notranslate nohighlight">\(\Gamma_N\)</span> denote the clockwise Nyquist contour enclosing the right-half plane. It consists of the following three parts (the semicircle is understood as the limit of a contour of radius <span class="math notranslate nohighlight">\(R\)</span> as <span class="math notranslate nohighlight">\(R\to\infty\)</span>):</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}\Gamma_N={}&amp;\{s=j\omega\mid\omega\in[0,\infty)\}\\&amp;{}\cup\{s=j\omega\mid\omega\in(-\infty,0]\}\\&amp;{}\cup\{s=Re^{j\theta}\mid R\to\infty,\ \theta:\pi/2\to-\pi/2\}.\end{aligned}
+\end{split}\]</div>
+<p>Traverse the imaginary axis upwards, from <span class="math notranslate nohighlight">\(-jR\)</span> to <span class="math notranslate nohighlight">\(jR\)</span>, and the right semicircle clockwise, with <span class="math notranslate nohighlight">\(\theta\)</span> decreasing from <span class="math notranslate nohighlight">\(\pi/2\)</span> to <span class="math notranslate nohighlight">\(-\pi/2\)</span>. Assume there are no poles on the contour (imaginary-axis poles require suitable indentations). Define:</p>
+<ul class="simple">
+<li><p><strong>P</strong> — number of RHP poles of <span class="math notranslate nohighlight">\(G\)</span>, counted with multiplicity.</p></li>
+<li><p><strong>Z</strong> — number of RHP zeros of <span class="math notranslate nohighlight">\(1+G\)</span>, i.e. RHP closed-loop characteristic roots (assuming no hidden unstable cancellations).</p></li>
+<li><p><strong>N</strong> — net <strong>counterclockwise</strong> encirclements of the critical point <span class="math notranslate nohighlight">\(-1\)</span> by the mapped curve <span class="math notranslate nohighlight">\(G(\Gamma_N)\)</span>.</p></li>
+</ul>
+<div class="math notranslate nohighlight">
+\[
+N=P-Z
+\]</div>
+<p>Thus, for closed-loop stability we require <span class="math notranslate nohighlight">\(Z=0\)</span>, or <span class="math notranslate nohighlight">\(N=P\)</span>, with no zeros of <span class="math notranslate nohighlight">\(1+G\)</span> on the imaginary axis and no unstable cancellations.</p>
+<p><a href="_static/control_summary/nyquist.html" target="_blank" rel="noopener">Open this interactive demonstration in a full browser tab</a></p>
+<iframe src="_static/control_summary/nyquist.html" title="From the s-plane to the G-plane" width="100%" height="1100" style="width:100%;border:0;display:block;" loading="lazy" onload="try{const el=this;const d=el.contentDocument;const lab=d.querySelector('.lab');const resize=()=>{el.style.height=Math.ceil(lab.getBoundingClientRect().height+4)+'px';};resize();new ResizeObserver(resize).observe(lab);}catch(e){}"></iframe><div class="dropdown admonition">
+<p class="admonition-title">Why does the Nyquist criterion work?</p>
+<p>The argument principle relates the change in argument of <span class="math notranslate nohighlight">\(1+G(s)\)</span> around a clockwise contour to the number of its poles minus the number of its zeros inside. Translating the image by −1 changes the reference point from zero to −1. Consequently the net counterclockwise winding of <span class="math notranslate nohighlight">\(G(\Gamma_N)\)</span> about −1 is <span class="math notranslate nohighlight">\(P-Z\)</span>.</p>
+<p>For strictly proper rational <span class="math notranslate nohighlight">\(G\)</span>, the large semicircle maps toward zero as its radius increases. With real coefficients, the negative-frequency response is the complex conjugate of the positive-frequency response.</p>
+</div>
+</section>
+<section id="gain-and-phase-margins">
+<span id="ics-gain-phase-margins"></span><h2>Gain and Phase Margins<a class="headerlink" href="#gain-and-phase-margins" title="Link to this heading">#</a></h2>
+<p>Gain and phase margins quantify <strong>relative stability</strong>: how much additional gain or phase lag can be introduced in the loop before its frequency response reaches the critical point <span class="math notranslate nohighlight">\(-1\)</span>. For the internally stable, single-crossover example below, this corresponds to the stability boundary.</p>
+<div class="note admonition">
+<p class="admonition-title">Gain Margin (GM)</p>
+<p>The <strong>phase crossover frequency</strong> <span class="math notranslate nohighlight">\(\omega_c\)</span> satisfies</p>
+<div class="math notranslate nohighlight">
+\[
+\angle G(j\omega_c)=-180^\circ.
+\]</div>
+<p>At this frequency, the additional gain factor needed to reach <span class="math notranslate nohighlight">\(-1\)</span> is</p>
+<div class="math notranslate nohighlight">
+\[
+\boxed{GM=\frac{1}{|G(j\omega_c)|}}
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+GM_{\mathrm{dB}}=-20\log_{10}|G(j\omega_c)|.
+\]</div>
+</div>
+<div class="note admonition">
+<p class="admonition-title">Phase Margin (PM)</p>
+<p>The <strong>gain crossover frequency</strong> <span class="math notranslate nohighlight">\(\omega_g\)</span> satisfies</p>
+<div class="math notranslate nohighlight">
+\[
+|G(j\omega_g)|=1.
+\]</div>
+<p>At this frequency, the additional phase lag needed to reach <span class="math notranslate nohighlight">\(-1\)</span> is</p>
+<div class="math notranslate nohighlight">
+\[
+\boxed{PM=180^\circ+\angle G(j\omega_g)}
+\]</div>
+<p>The phase is taken continuously (unwrapped).</p>
+</div>
+<p>On the Nyquist plot, the gain margin is a radial scaling from the negative real-axis crossing to <span class="math notranslate nohighlight">\(-1\)</span>; the phase margin is the angle between the gain-crossover point on the unit circle and <span class="math notranslate nohighlight">\(-1\)</span>. On the Bode plot, these are the distances to the 0 dB and −180° lines, respectively.</p>
+<p><a href="_static/control_summary/gain_phase_margins.html" target="_blank" rel="noopener">Open this interactive demonstration in a full browser tab</a></p>
+<iframe src="_static/control_summary/gain_phase_margins.html" title="Explore gain and phase margins" width="100%" height="1500" style="width:100%;border:0;display:block;" loading="lazy" onload="try{const el=this;const d=el.contentDocument;const lab=d.querySelector('.lab');const resize=()=>{el.style.height=Math.ceil(lab.getBoundingClientRect().height+4)+'px';};resize();new ResizeObserver(resize).observe(lab);}catch(e){}"></iframe><p>In general, margins must be interpreted together with the Nyquist criterion, particularly when there are unstable open-loop poles or multiple crossover frequencies.</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "executablebooks/jupyter-book",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="rec7.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Introduction to Control – Recitation 7</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="rec8.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Introduction to Control – Recitation 8</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-closed-loop-system">The Closed-Loop System</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#closed-loop-system-stability">Closed-Loop System Stability</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#w-stability">w-Stability</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#steady-state-error">Steady-State Error</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-root-locus-plot">The Root-Locus Plot</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-can-we-do-with-the-root-locus">What can we do with the root locus?</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-nyquist-curve">The Nyquist Curve</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gain-and-phase-margins">Gain and Phase Margins</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Omri Dalin
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

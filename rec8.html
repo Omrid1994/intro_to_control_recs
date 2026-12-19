@@ -80,7 +80,7 @@
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="Introduction to Control – Recitation 9" href="rec9.html" />
-    <link rel="prev" title="Introduction to Control – Recitation 7" href="rec7.html" />
+    <link rel="prev" title="Introduction to Control — Course Half Point Summary" href="InteractiveSummary.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
@@ -193,6 +193,7 @@
 <li class="toctree-l1"><a class="reference internal" href="rec5.html">Introduction to Control – Recitation 5</a></li>
 <li class="toctree-l1"><a class="reference internal" href="rec6.html">Introduction to Control – Recitation 6</a></li>
 <li class="toctree-l1"><a class="reference internal" href="rec7.html">Introduction to Control – Recitation 7</a></li>
+<li class="toctree-l1"><a class="reference internal" href="InteractiveSummary.html">Introduction to Control — Course Half Point Summary</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">Introduction to Control – Recitation 8</a></li>
 <li class="toctree-l1"><a class="reference internal" href="rec9.html">Introduction to Control – Recitation 9</a></li>
 </ul>
@@ -420,7 +421,7 @@
 <h2>LTI Systems<a class="headerlink" href="#lti-systems" title="Link to this heading">#</a></h2>
 <p>Consider the system</p>
 <div class="math notranslate nohighlight" id="equation-eq-state-space">
-<span class="eqno">(34)<a class="headerlink" href="#equation-eq-state-space" title="Link to this equation">#</a></span>\[\begin{split}  \dot x(t)&amp;=Ax(t)+B u(t),\\
+<span class="eqno">(35)<a class="headerlink" href="#equation-eq-state-space" title="Link to this equation">#</a></span>\[\begin{split}  \dot x(t)&amp;=Ax(t)+B u(t),\\
 y(t)&amp;=C x(t)+D u(t).\end{split}\]</div>
 <p>Here, <span class="math notranslate nohighlight">\(x:[0,\infty)\to \mathbb{R}^n\)</span>
 is the state vector that describes the internal state of the system, <span class="math notranslate nohighlight">\(u:[0,\infty)\to\mathbb{R}^m\)</span>
@@ -438,7 +439,7 @@ D\in \mathbb{R}^{p\times m}.
     x(t)&amp;= e^{At}x(0)+\int_0^t e^{A(t-s)}Bu(s)ds,\\
     y(t)&amp;= C \left  (e^{At}x(0)+\int_0^t e^{A(t-s)}Bu(s)ds \right )+Du(t),\nonumber
 \end{split}\]</div>
-<p>where <span class="math notranslate nohighlight">\(e^A\)</span> is the matrix exponential of <span class="math notranslate nohighlight">\(A\)</span>. The Laplace representation of <a class="reference internal" href="#equation-eq-state-space">(34)</a> is</p>
+<p>where <span class="math notranslate nohighlight">\(e^A\)</span> is the matrix exponential of <span class="math notranslate nohighlight">\(A\)</span>. The Laplace representation of <a class="reference internal" href="#equation-eq-state-space">(35)</a> is</p>
 <div class="math notranslate nohighlight">
 \[
 \boxed{\frac{\hat y(s)}{\hat u(s)}  = C (sI_n-A)^{-1} B+D}
@@ -558,19 +559,19 @@ D\in \mathbb{R}^{p\times m}.
 </section>
 <section id="observability">
 <h2>Observability<a class="headerlink" href="#observability" title="Link to this heading">#</a></h2>
-<p>Consider the system <a class="reference internal" href="#equation-eq-state-space">(34)</a> is called observable on the time interval <span class="math notranslate nohighlight">\([0,T]\)</span> if it is possible to uniquely determine <span class="math notranslate nohighlight">\(x(0)\)</span> from observing <span class="math notranslate nohighlight">\(u(t),y(t)\)</span> for <span class="math notranslate nohighlight">\(t\in[0,T]\)</span>. Since we assume that the input is known, it is enough to consider the system:</p>
+<p>Consider the system <a class="reference internal" href="#equation-eq-state-space">(35)</a> is called observable on the time interval <span class="math notranslate nohighlight">\([0,T]\)</span> if it is possible to uniquely determine <span class="math notranslate nohighlight">\(x(0)\)</span> from observing <span class="math notranslate nohighlight">\(u(t),y(t)\)</span> for <span class="math notranslate nohighlight">\(t\in[0,T]\)</span>. Since we assume that the input is known, it is enough to consider the system:</p>
 <div class="math notranslate nohighlight" id="equation-eq-system-obsvr">
-<span class="eqno">(35)<a class="headerlink" href="#equation-eq-system-obsvr" title="Link to this equation">#</a></span>\[\begin{split}        \dot{x}(t)&amp;=Ax(t),\\
+<span class="eqno">(36)<a class="headerlink" href="#equation-eq-system-obsvr" title="Link to this equation">#</a></span>\[\begin{split}        \dot{x}(t)&amp;=Ax(t),\\
         y(t)&amp;=Cx(t).\end{split}\]</div>
 <p>Note that this implies that</p>
 <div class="math notranslate nohighlight" id="equation-eq-yt-obser">
-<span class="eqno">(36)<a class="headerlink" href="#equation-eq-yt-obser" title="Link to this equation">#</a></span>\[  y(t)=Ce^{At}x(0)\neq0 \text{ for all } t\geq0.   \]</div>
+<span class="eqno">(37)<a class="headerlink" href="#equation-eq-yt-obser" title="Link to this equation">#</a></span>\[  y(t)=Ce^{At}x(0)\neq0 \text{ for all } t\geq0.   \]</div>
 <div class="proof definition admonition" id="definition-1">
 <p class="admonition-title"><span class="caption-number">Definition 7 </span></p>
 <section class="definition-content" id="proof-content">
-<p>The system <a class="reference internal" href="#equation-eq-system-obsvr">(35)</a> is called observable on the time interval <span class="math notranslate nohighlight">\([0,T]\)</span> if it is possible to uniquely determine <span class="math notranslate nohighlight">\(x(0)\)</span> from   observing <span class="math notranslate nohighlight">\( y(t)\)</span> for <span class="math notranslate nohighlight">\(t\in[0,T]\)</span>.</p>
+<p>The system <a class="reference internal" href="#equation-eq-system-obsvr">(36)</a> is called observable on the time interval <span class="math notranslate nohighlight">\([0,T]\)</span> if it is possible to uniquely determine <span class="math notranslate nohighlight">\(x(0)\)</span> from   observing <span class="math notranslate nohighlight">\( y(t)\)</span> for <span class="math notranslate nohighlight">\(t\in[0,T]\)</span>.</p>
 </section>
-</div><p>Since the system is defined by the pair of matrices <span class="math notranslate nohighlight">\((A,C)\)</span>,  we will sometimes use the terminology <span class="math notranslate nohighlight">\((A,C)\)</span> is observable rather than <a class="reference internal" href="#equation-eq-system-obsvr">(35)</a> is observable.</p>
+</div><p>Since the system is defined by the pair of matrices <span class="math notranslate nohighlight">\((A,C)\)</span>,  we will sometimes use the terminology <span class="math notranslate nohighlight">\((A,C)\)</span> is observable rather than <a class="reference internal" href="#equation-eq-system-obsvr">(36)</a> is observable.</p>
 <p>Define the <span class="math notranslate nohighlight">\(L_2\)</span> norm of the vector <span class="math notranslate nohighlight">\(y(t)\in\mathbb{R}^p\)</span> by</p>
 <div class="math notranslate nohighlight">
 \[
@@ -579,13 +580,13 @@ D\in \mathbb{R}^{p\times m}.
 <div class="proof proposition admonition" id="prop:obser_y2">
 <p class="admonition-title"><span class="caption-number">Proposition 2 </span></p>
 <section class="proposition-content" id="proof-content">
-<p>The system <a class="reference internal" href="#equation-eq-system-obsvr">(35)</a> is  observable on <span class="math notranslate nohighlight">\([0,T]\)</span> if and only if for every <span class="math notranslate nohighlight">\(x(0)\in\mathbb{R}^n\)</span>, <span class="math notranslate nohighlight">\(x(0)\neq0\)</span>, the output <span class="math notranslate nohighlight">\(y\)</span> that corresponds to the initial state <span class="math notranslate nohighlight">\(x(0)\)</span> satisfies
+<p>The system <a class="reference internal" href="#equation-eq-system-obsvr">(36)</a> is  observable on <span class="math notranslate nohighlight">\([0,T]\)</span> if and only if for every <span class="math notranslate nohighlight">\(x(0)\in\mathbb{R}^n\)</span>, <span class="math notranslate nohighlight">\(x(0)\neq0\)</span>, the output <span class="math notranslate nohighlight">\(y\)</span> that corresponds to the initial state <span class="math notranslate nohighlight">\(x(0)\)</span> satisfies
 <span class="math notranslate nohighlight">\(\int_0^T | y(t) |_2^2 dt&gt;0\)</span>.</p>
 </section>
 </div><p>In other words, <span class="math notranslate nohighlight">\(y(t)\)</span> is not zero on   the entire time   interval <span class="math notranslate nohighlight">\(t\in[0,T]\)</span>.</p>
 <section id="kalman-rank-condition-for-observability">
 <h3>Kalman Rank Condition for Observability<a class="headerlink" href="#kalman-rank-condition-for-observability" title="Link to this heading">#</a></h3>
-<p>We define the observability matrix of <a class="reference internal" href="#equation-eq-system-obsvr">(35)</a> as</p>
+<p>We define the observability matrix of <a class="reference internal" href="#equation-eq-system-obsvr">(36)</a> as</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}
 \mathcal O(A,C):= \begin{bmatrix} 
@@ -596,7 +597,7 @@ C\\CA\\CA^2\\ \vdots\\CA^{n-1}
 <div class="proof theorem admonition" id="theorem-3">
 <p class="admonition-title"><span class="caption-number">Theorem 1 </span></p>
 <section class="theorem-content" id="proof-content">
-<p>The system <a class="reference internal" href="#equation-eq-system-obsvr">(35)</a> is observable if and only if</p>
+<p>The system <a class="reference internal" href="#equation-eq-system-obsvr">(36)</a> is observable if and only if</p>
 <div class="math notranslate nohighlight">
 \[
    \text{rank}( \mathcal{O} (A,C))=n. 
@@ -609,11 +610,11 @@ C\\CA\\CA^2\\ \vdots\\CA^{n-1}
 <div class="proof theorem admonition" id="theorem-4">
 <p class="admonition-title"><span class="caption-number">Theorem 2 </span></p>
 <section class="theorem-content" id="proof-content">
-<p>(PBH Test for Observability) Consider the system <a class="reference internal" href="#equation-eq-system-obsvr">(35)</a>.
+<p>(PBH Test for Observability) Consider the system <a class="reference internal" href="#equation-eq-system-obsvr">(36)</a>.
 Let <span class="math notranslate nohighlight">\(\sigma(A)\)</span> denote the set of eigenvalues of <span class="math notranslate nohighlight">\(A\)</span>.
 Then <span class="math notranslate nohighlight">\((A,C)\)</span> is observable if and only if</p>
 <div class="math notranslate nohighlight" id="equation-eq-pbh-test">
-<span class="eqno">(37)<a class="headerlink" href="#equation-eq-pbh-test" title="Link to this equation">#</a></span>\[\begin{split}        rank\begin{bmatrix}
+<span class="eqno">(38)<a class="headerlink" href="#equation-eq-pbh-test" title="Link to this equation">#</a></span>\[\begin{split}        rank\begin{bmatrix}
             \lambda I_n-A\\
             C
         \end{bmatrix}=n,\text{ for any }\lambda\in\sigma(A).\end{split}\]</div>
@@ -630,10 +631,10 @@ Then <span class="math notranslate nohighlight">\((A,C)\)</span> is observable i
 <figure class="align-default" id="fig-r8-ex1-fig">
 <a class="reference internal image-reference" href="_images/ex1fig.png"><img alt="_images/ex1fig.png" src="_images/ex1fig.png" style="width: 85%;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 37 </span><span class="caption-text">Water Level Control System.</span><a class="headerlink" href="#fig-r8-ex1-fig" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 39 </span><span class="caption-text">Water Level Control System.</span><a class="headerlink" href="#fig-r8-ex1-fig" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
-<p>Here <a class="reference internal" href="#fig-r8-ex1-fig"><span class="std std-numref">Fig. 37</span></a> describes a water level control system for two water tanks using inlet flow rates. The water levels are <span class="math notranslate nohighlight">\(h_1\)</span> and <span class="math notranslate nohighlight">\(h_2\)</span>. The inlet flow rates are <span class="math notranslate nohighlight">\(q_1\)</span> and <span class="math notranslate nohighlight">\(q_2\)</span>. We know that:
+<p>Here <a class="reference internal" href="#fig-r8-ex1-fig"><span class="std std-numref">Fig. 39</span></a> describes a water level control system for two water tanks using inlet flow rates. The water levels are <span class="math notranslate nohighlight">\(h_1\)</span> and <span class="math notranslate nohighlight">\(h_2\)</span>. The inlet flow rates are <span class="math notranslate nohighlight">\(q_1\)</span> and <span class="math notranslate nohighlight">\(q_2\)</span>. We know that:
 Cross-sectional areas of the tanks:</p>
 <div class="math notranslate nohighlight">
 \[
@@ -957,20 +958,20 @@ y(t) &amp;= C e^{At} \vec{x}(0)\\
 \end{split}\]</div>
 <p>To check observability, we compute:</p>
 <div class="math notranslate nohighlight" id="equation-eq-ex2-observability">
-<span class="eqno">(38)<a class="headerlink" href="#equation-eq-ex2-observability" title="Link to this equation">#</a></span>\[\int_{t_0}^{t_f} y^T(t) y(t) dt.\]</div>
+<span class="eqno">(39)<a class="headerlink" href="#equation-eq-ex2-observability" title="Link to this equation">#</a></span>\[\int_{t_0}^{t_f} y^T(t) y(t) dt.\]</div>
 <p>The system is observable if this expression is poisitive.
 By direct computation</p>
 <div class="math notranslate nohighlight">
 \[
     y^T(t)y(t)=c_1^2(x_1^0)^2e^{-2t}+2c_1c_2x_1^0x_2^0e^{-3t}+c_2^2(x_2^0)^2e^{-4t}.
 \]</div>
-<p>Since the integrand is positive, <a class="reference internal" href="#equation-eq-ex2-observability">(38)</a> is zero only if the integrand is equal to zero for all <span class="math notranslate nohighlight">\(t\in[t_0,t_f]\)</span>.</p>
+<p>Since the integrand is positive, <a class="reference internal" href="#equation-eq-ex2-observability">(39)</a> is zero only if the integrand is equal to zero for all <span class="math notranslate nohighlight">\(t\in[t_0,t_f]\)</span>.</p>
 <p>We analyze when this condition holds. For <span class="math notranslate nohighlight">\(c_1=0\)</span>,</p>
 <div class="math notranslate nohighlight">
 \[
     y^T(t)y(t)=c_2^2(x_2^0)^2e^{-4t}.
 \]</div>
-<p>We emphasize that <a class="reference internal" href="#equation-eq-ex2-observability">(38)</a> must be positive for any non-zero initial condition. Take <span class="math notranslate nohighlight">\(\vec{x}(0)=\begin{bmatrix}
+<p>We emphasize that <a class="reference internal" href="#equation-eq-ex2-observability">(39)</a> must be positive for any non-zero initial condition. Take <span class="math notranslate nohighlight">\(\vec{x}(0)=\begin{bmatrix}
     1\\0
 \end{bmatrix},\)</span></p>
 <p>then <span class="math notranslate nohighlight">\(\vec{x}(0)\neq\vec{0}\)</span>, but <span class="math notranslate nohighlight">\(y^T(t)y(t)=0\)</span> for all <span class="math notranslate nohighlight">\(t\in[t_0,t_f]\)</span>.
@@ -979,7 +980,7 @@ If <span class="math notranslate nohighlight">\(c_2=0\)</span>, then</p>
 \[
     y^T(t)y(t)=c_1^2(x_1^0)^2e^{-2t}.
 \]</div>
-<p>Again, <a class="reference internal" href="#equation-eq-ex2-observability">(38)</a> must be positive for any non-zero initial condition. Take <span class="math notranslate nohighlight">\(\vec{x}(0)=\begin{bmatrix}
+<p>Again, <a class="reference internal" href="#equation-eq-ex2-observability">(39)</a> must be positive for any non-zero initial condition. Take <span class="math notranslate nohighlight">\(\vec{x}(0)=\begin{bmatrix}
     0\\1
 \end{bmatrix},\)</span></p>
 <p>then <span class="math notranslate nohighlight">\(\vec{x}(0)\neq\vec{0}\)</span>, but <span class="math notranslate nohighlight">\(y^T(t)y(t)=0\)</span> for all <span class="math notranslate nohighlight">\(t\in[t_0,t_f]\)</span>. So if <span class="math notranslate nohighlight">\(c_1=0\)</span> or <span class="math notranslate nohighlight">\(c_2=0\)</span> the system is not observable. Exponents of different powers are linearly independent, so it is enough that</p>
@@ -1050,12 +1051,12 @@ If <span class="math notranslate nohighlight">\(c_2=0\)</span>, then</p>
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="rec7.html"
+       href="InteractiveSummary.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Introduction to Control – Recitation 7</p>
+        <p class="prev-next-title">Introduction to Control — Course Half Point Summary</p>
       </div>
     </a>
     <a class="right-next"
