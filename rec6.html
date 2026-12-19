@@ -389,29 +389,31 @@
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#nyquist-plot">Nyquist Plot</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reminder-cauchys-principle">Reminder – Cauchy’s Principle</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reminder-cauchys-argument-principle">Reminder – Cauchy’s Argument Principle</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example">Example</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-nyquist-contour">The Nyquist contour</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#why-is-it-sufficient-to-plot-g-j-omega-for-omega-in-0-infty">Why is it sufficient to plot <span class="math notranslate nohighlight">\(G(j\omega)\)</span> for <span class="math notranslate nohighlight">\(\omega\in[0,\infty)\)</span>?</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#magnitude-function-of-a-transfer-function">Magnitude Function of a Transfer Function</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#phase-function-of-a-transform-function">Phase Function of a Transform Function</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#phase-function-of-a-transfer-function">Phase Function of a Transfer Function</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#nyquist-plot-drawing-rules">Nyquist Plot Drawing Rules</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#stability-condition">Stability Condition</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-1">Exercise 1</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#solution">Solution</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#affect-of-gain-on-the-nyquist-plot">Affect of Gain on the Nyquist Plot</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#effect-of-gain-on-the-nyquist-plot">Effect of Gain on the Nyquist Plot</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Example</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-2">Exercise 2</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Solution</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Solution</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#nyquist-plot-of-a-transfer-function-with-imaginary-poles">Nyquist Plot of a Transfer Function with Imaginary Poles</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#nyquist-plot-of-a-transfer-function-with-imaginary-axis-poles">Nyquist Plot of a Transfer Function with Imaginary-Axis Poles</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-3">Exercise 3</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">Solution</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-4">Exercise 4</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">Solution</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-4">Exercise - 4</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">Solution</a></li>
 </ul>
 </li>
 </ul>
@@ -429,43 +431,78 @@
 <h1>Introduction to Control – Recitation 6<a class="headerlink" href="#introduction-to-control-recitation-6" title="Link to this heading">#</a></h1>
 <section id="nyquist-plot">
 <h2>Nyquist Plot<a class="headerlink" href="#nyquist-plot" title="Link to this heading">#</a></h2>
-<p>The denominator of a closed-loop system is of the form:</p>
+<p>For a unity negative-feedback system with open-loop transfer function <span class="math notranslate nohighlight">\(G(s)\)</span>, the closed-loop characteristic equation is</p>
 <div class="math notranslate nohighlight">
 \[
-1 + G(s).
+    1+G(s)=0.
 \]</div>
-<p>The idea behind the Nyquist plot is to study this expression as a function of frequency <span class="math notranslate nohighlight">\(\omega\)</span> to determine at whether the system is unstable.</p>
+<p>The idea behind the Nyquist criterion is to study the frequency response of <span class="math notranslate nohighlight">\(G(s)\)</span> to determine whether the closed-loop system is stable, without explicitly solving its characteristic equation.</p>
 </section>
-<section id="reminder-cauchys-principle">
-<h2>Reminder – Cauchy’s Principle<a class="headerlink" href="#reminder-cauchys-principle" title="Link to this heading">#</a></h2>
-<p>If we map a contour <span class="math notranslate nohighlight">\(\Gamma_s\)</span> in the <span class="math notranslate nohighlight">\(s\)</span>-plane to the <span class="math notranslate nohighlight">\(\omega\)</span>-plane, we obtain a contour <span class="math notranslate nohighlight">\(\Gamma_\omega\)</span> that encircles the origin <span class="math notranslate nohighlight">\(N\)</span> times in the counter-clockwise direction, then:</p>
+<section id="reminder-cauchys-argument-principle">
+<h2>Reminder – Cauchy’s Argument Principle<a class="headerlink" href="#reminder-cauchys-argument-principle" title="Link to this heading">#</a></h2>
+<p>If we map a <strong>clockwise-oriented</strong> contour <span class="math notranslate nohighlight">\(\Gamma_s\)</span> in the <span class="math notranslate nohighlight">\(s\)</span>-plane through <span class="math notranslate nohighlight">\(G(s)\)</span>, we obtain a contour <span class="math notranslate nohighlight">\(\Gamma_\omega=G(\Gamma_s)\)</span>. If this contour makes <span class="math notranslate nohighlight">\(N\)</span> net counter-clockwise encirclements of the origin, then:</p>
 <div class="math notranslate nohighlight">
 \[
 N = P-Z.
 \]</div>
-<p>Where <span class="math notranslate nohighlight">\(P\)</span> is the number of poles of <span class="math notranslate nohighlight">\(G(s)\)</span> enclosed by <span class="math notranslate nohighlight">\(\Gamma_s\)</span> in the original plane, and <span class="math notranslate nohighlight">\(Z\)</span> is the number of zeros of <span class="math notranslate nohighlight">\(G(s)\)</span> enclosed by <span class="math notranslate nohighlight">\(\Gamma_s\)</span>. Essentially, there are <span class="math notranslate nohighlight">\(N\)</span> more zeros than poles.</p>
+<p>Here, <span class="math notranslate nohighlight">\(P\)</span> is the number of poles of <span class="math notranslate nohighlight">\(G(s)\)</span> enclosed by <span class="math notranslate nohighlight">\(\Gamma_s\)</span> in the original plane, and <span class="math notranslate nohighlight">\(Z\)</span> is the number of zeros of <span class="math notranslate nohighlight">\(G(s)\)</span> enclosed by <span class="math notranslate nohighlight">\(\Gamma_s\)</span>. Both are counted with multiplicity, and we assume that there are no poles or zeros on the contour. Thus, <span class="math notranslate nohighlight">\(N\)</span> is the number of poles minus the number of zeros.</p>
 <section id="example">
 <h3>Example<a class="headerlink" href="#example" title="Link to this heading">#</a></h3>
-<p>For a given transfer function:</p>
+<p>Consider the transfer function</p>
 <div class="math notranslate nohighlight">
 \[
 G(s) = \frac{(s-1)(s-2)}{s-3}.
 \]</div>
-<p>There are two zeros in the right half-plane, <span class="math notranslate nohighlight">\(s=1,2\)</span> and one pole in the right half-plane, <span class="math notranslate nohighlight">\(s=3\)</span>, so:</p>
+<p>There are two zeros in the right half-plane, <span class="math notranslate nohighlight">\(s=1,2\)</span>, and one pole in the right half-plane, <span class="math notranslate nohighlight">\(s=3\)</span>.</p>
 <figure class="align-default" id="fig-ex4">
 <a class="reference internal image-reference" href="_images/rec61.png"><img alt="_images/rec61.png" src="_images/rec61.png" style="width: 70%;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 22 </span><span class="caption-text">Contour <span class="math notranslate nohighlight">\(\Gamma_s\)</span> in the <span class="math notranslate nohighlight">\(s\)</span>-plane and <span class="math notranslate nohighlight">\(\Gamma_\omega\)</span> in the <span class="math notranslate nohighlight">\(\omega\)</span>-plane.</span><a class="headerlink" href="#fig-ex4" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 22 </span><span class="caption-text">Contour <span class="math notranslate nohighlight">\(\Gamma_s\)</span> in the <span class="math notranslate nohighlight">\(s\)</span>-plane and its mapped contour <span class="math notranslate nohighlight">\(\Gamma_\omega=G(\Gamma_s)\)</span> in the <span class="math notranslate nohighlight">\(G\)</span>-plane.</span><a class="headerlink" href="#fig-ex4" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <div class="math notranslate nohighlight">
 \[
-N = 2 - 1 = 1.
+N = P-Z = 1 - 2 = -1.
 \]</div>
-<p>This means there is one encirclement of the origin. The number of encirclements around the origin indicates how many more zeros exist than poles. However, we prefer to have no zeros at all (since a zero in <span class="math notranslate nohighlight">\(1+G(s)\)</span> corresponds to a pole in the closed-loop system). Hence, we want to know the number of poles in advance.</p>
-<p>To determine if there are zeros in the right half-plane of <span class="math notranslate nohighlight">\(1 + G(s) \)</span>, we choose a contour <span class="math notranslate nohighlight">\(\Gamma_N\)</span> that encloses the entire right half-plane. This means it extends from <span class="math notranslate nohighlight">\(-j\infty\)</span> to <span class="math notranslate nohighlight">\(+j\infty\)</span>, encloses the right half-plane, and returns to the origin.</p>
-<p>The Nyquist plot is the contour in the <span class="math notranslate nohighlight">\(\omega\)</span>-plane, <span class="math notranslate nohighlight">\(\Gamma_\omega=G(\Gamma_N)\)</span> corresponding to the contour <span class="math notranslate nohighlight">\(\Gamma_N\)</span> in the <span class="math notranslate nohighlight">\(s\)</span>-plane that encloses the right half-plane.</p>
-<p>Instead of plotting <span class="math notranslate nohighlight">\(1+G(s)\)</span>, we directly plot the Nyquist plot of <span class="math notranslate nohighlight">\(G(s)\)</span> and analyze encirclements around <span class="math notranslate nohighlight">\(-1\)</span>. By symmetry, we can calculate only the upper half-plane and mirror it downwards.</p>
+<p>This means there is one <strong>clockwise</strong> encirclement of the origin.</p>
+<p>Recall that for a unity negative-feedback system, the closed-loop transfer function is</p>
+<div class="math notranslate nohighlight">
+\[
+    T(s)=\frac{G(s)}{1+G(s)}=1-\frac{1}{1+G(s)}.
+\]</div>
+<p>Thus, the zeros of <span class="math notranslate nohighlight">\(1+G(s)\)</span> are exactly the poles of <span class="math notranslate nohighlight">\(T(s)\)</span>, with the same multiplicities. In particular, if <span class="math notranslate nohighlight">\(1+G(s_0)=0\)</span>, then <span class="math notranslate nohighlight">\(G(s_0)=-1\)</span>, so the numerator of <span class="math notranslate nohighlight">\(T(s)\)</span> is nonzero and the denominator is zero.</p>
+<p>Therefore, determining the number of right-half-plane zeros of <span class="math notranslate nohighlight">\(1+G(s)\)</span> is equivalent to determining the number of right-half-plane poles of <span class="math notranslate nohighlight">\(T(s)\)</span>. Moreover, the poles of <span class="math notranslate nohighlight">\(1+G(s)\)</span> are exactly the poles of <span class="math notranslate nohighlight">\(G(s)\)</span>. Applying Cauchy’s argument principle to <span class="math notranslate nohighlight">\(1+G(s)\)</span> will thus allow us to determine the number of unstable closed-loop poles from the number of unstable open-loop poles and the Nyquist plot.</p>
+</section>
+<section id="the-nyquist-contour">
+<h3>The Nyquist contour<a class="headerlink" href="#the-nyquist-contour" title="Link to this heading">#</a></h3>
+<p>To determine whether there are zeros of <span class="math notranslate nohighlight">\(1+G(s)\)</span> in the right half-plane, we choose a contour <span class="math notranslate nohighlight">\(\Gamma_N\)</span> that encloses the entire right half-plane in the clockwise direction. Assuming that <span class="math notranslate nohighlight">\(G(s)\)</span> has no poles on the imaginary axis, the contour consists of an imaginary-axis segment and a semicircle of radius <span class="math notranslate nohighlight">\(R\)</span>, with <span class="math notranslate nohighlight">\(R\rightarrow\infty\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+    \begin{aligned}
+        \Gamma_N={}&amp;\big\{s=j\omega\mid \omega\in(-\infty,0]\big\}\\
+        &amp;\cup\big\{s=j\omega\mid \omega\in[0,\infty)\big\}\\
+        &amp;\cup\big\{s=Re^{j\theta}\mid R\rightarrow\infty,\;\theta:\frac{\pi}{2}\rightarrow-\frac{\pi}{2}\big\}.
+    \end{aligned}
+\end{split}\]</div>
+<p>We first move upwards along the imaginary axis, from <span class="math notranslate nohighlight">\(-jR\)</span> through the origin to <span class="math notranslate nohighlight">\(+jR\)</span>. We then return from <span class="math notranslate nohighlight">\(+jR\)</span> to <span class="math notranslate nohighlight">\(-jR\)</span> along the right semicircle, with <span class="math notranslate nohighlight">\(\theta\)</span> decreasing from <span class="math notranslate nohighlight">\(90^\circ\)</span> to <span class="math notranslate nohighlight">\(-90^\circ\)</span>.</p>
+<p>The Nyquist plot is the image of this contour under <span class="math notranslate nohighlight">\(G(s)\)</span>, i.e., <span class="math notranslate nohighlight">\(\Gamma_\omega=G(\Gamma_N)\)</span>. Instead of plotting <span class="math notranslate nohighlight">\(1+G(s)\)</span> and analyzing encirclements of the origin, we directly plot <span class="math notranslate nohighlight">\(G(s)\)</span> and analyze encirclements of <span class="math notranslate nohighlight">\(-1\)</span>.</p>
+</section>
+<section id="why-is-it-sufficient-to-plot-g-j-omega-for-omega-in-0-infty">
+<h3>Why is it sufficient to plot <span class="math notranslate nohighlight">\(G(j\omega)\)</span> for <span class="math notranslate nohighlight">\(\omega\in[0,\infty)\)</span>?<a class="headerlink" href="#why-is-it-sufficient-to-plot-g-j-omega-for-omega-in-0-infty" title="Link to this heading">#</a></h3>
+<p>Although <span class="math notranslate nohighlight">\(\Gamma_N\)</span> consists of three parts, for a proper rational transfer function with real coefficients and no imaginary-axis poles, we only need to plot its positive-frequency response.</p>
+<p><strong>1. Negative frequencies:</strong> Since the coefficients of <span class="math notranslate nohighlight">\(G(s)\)</span> are real, we have</p>
+<div class="math notranslate nohighlight">
+\[
+    G(\bar{s})=\overline{G(s)}.
+\]</div>
+<p>In particular, for <span class="math notranslate nohighlight">\(s=j\omega\)</span>, we obtain</p>
+<div class="math notranslate nohighlight">
+\[
+    \boxed{G(-j\omega)=\overline{G(j\omega)}}.
+\]</div>
+<p>Taking the complex conjugate of a complex number corresponds to reflecting it with respect to the real axis. Thus, the part of the Nyquist plot corresponding to <span class="math notranslate nohighlight">\(\omega\in(-\infty,0]\)</span> is obtained by reflecting the plot for <span class="math notranslate nohighlight">\(\omega\in[0,\infty)\)</span> with respect to the real axis. The negative-frequency branch is traversed from <span class="math notranslate nohighlight">\(\omega=-\infty\)</span> to <span class="math notranslate nohighlight">\(\omega=0\)</span>.</p>
+<p><strong>2. The infinite semicircle:</strong> For <span class="math notranslate nohighlight">\(s=Re^{j\theta}\)</span> with <span class="math notranslate nohighlight">\(R\rightarrow\infty\)</span>, the image of the entire semicircle under a proper rational transfer function collapses to the single point <span class="math notranslate nohighlight">\(G(\infty)=\lim_{\omega\rightarrow\infty}G(j\omega)\)</span>. The highest powers of <span class="math notranslate nohighlight">\(s\)</span> in the numerator and denominator determine this limit, independently of the direction of approach to infinity. This point is the origin if <span class="math notranslate nohighlight">\(G(s)\)</span> is strictly proper. We will demonstrate this using asymptotic analysis in Exercise 1.</p>
+<p>Thus, once we plot <span class="math notranslate nohighlight">\(G(j\omega)\)</span> for <span class="math notranslate nohighlight">\(\omega\in[0,\infty)\)</span>, we can reconstruct the entire limiting Nyquist plot without separately plotting the other two parts of the contour. If <span class="math notranslate nohighlight">\(G(s)\)</span> has poles on the imaginary axis, we must additionally account for the small semicircles around those poles, as discussed later in this recitation. If <span class="math notranslate nohighlight">\(G(\infty)=-1\)</span>, the limiting contour passes through the critical point, so the usual encirclement test requires additional care.</p>
 </section>
 </section>
 <section id="magnitude-function-of-a-transfer-function">
@@ -475,7 +512,7 @@ N = 2 - 1 = 1.
 \[
     H(j\omega)=\frac{j\omega(j\omega+a)(j\omega-d)}{(j\omega+b)(j\omega-c)j\omega},\quad a,b,c,d&gt;0.
 \]</div>
-<p>Then the magnitude function of <span class="math notranslate nohighlight">\(H(j\omega)\)</span> is:</p>
+<p>For <span class="math notranslate nohighlight">\(\omega&gt;0\)</span>, the magnitude function of <span class="math notranslate nohighlight">\(H(j\omega)\)</span> is</p>
 <div class="math notranslate nohighlight">
 \[
     \big|H(j\omega)\big|=\frac{\omega\sqrt{\omega^2+a^2}\sqrt{\omega^2+d^2}}{\omega\sqrt{\omega^2+b^2}\sqrt{\omega^2+c^2}}.
@@ -486,7 +523,7 @@ N = 2 - 1 = 1.
 <p>If we write</p>
 <div class="math notranslate nohighlight">
 \[
-     H(j\omega)=\frac{a+jb}{c+jd},\quad a,b,c,d\in\mathbb{R},
+     H(j\omega)=\frac{a+jb}{c+jd},\quad a,b,c,d\in\mathbb{R},\quad c+jd\ne0,
 \]</div>
 <p>then</p>
 <div class="math notranslate nohighlight">
@@ -495,43 +532,42 @@ N = 2 - 1 = 1.
 \]</div>
 </section>
 </div></section>
-<section id="phase-function-of-a-transform-function">
-<h2>Phase Function of a Transform Function<a class="headerlink" href="#phase-function-of-a-transform-function" title="Link to this heading">#</a></h2>
+<section id="phase-function-of-a-transfer-function">
+<h2>Phase Function of a Transfer Function<a class="headerlink" href="#phase-function-of-a-transfer-function" title="Link to this heading">#</a></h2>
 <p>Consider the transfer function:</p>
 <div class="math notranslate nohighlight">
 \[
     H(j\omega)=\frac{j\omega(j\omega+a)(j\omega-d)}{(j\omega+b)(j\omega-c)j\omega},\quad a,b,c,d&gt;0.
 \]</div>
-<p>Elements in the numerator will contribute <span class="math notranslate nohighlight">\(\tan^{-1}(\cdot)\)</span>, elements in the denominator will contribute <span class="math notranslate nohighlight">\(-\tan^{-1}(\cdot)\)</span>, a zero [pole] will contribute <span class="math notranslate nohighlight">\(90^\circ\)</span> [<span class="math notranslate nohighlight">\(-90^\circ\)</span>].</p>
+<p>For <span class="math notranslate nohighlight">\(\omega&gt;0\)</span>, the phase is the sum of the phases of the numerator factors minus the sum of the phases of the denominator factors. For a factor <span class="math notranslate nohighlight">\(a+j\omega\)</span> with <span class="math notranslate nohighlight">\(a&gt;0\)</span>, the phase is <span class="math notranslate nohighlight">\(\tan^{-1}(\omega/a)\)</span>. A zero at the origin contributes <span class="math notranslate nohighlight">\(90^\circ\)</span>, whereas a pole at the origin contributes <span class="math notranslate nohighlight">\(-90^\circ\)</span>.</p>
 <div class="proof remark admonition" id="remark-1">
 <p class="admonition-title"><span class="caption-number">Remark 8 </span></p>
 <section class="remark-content" id="proof-content">
-<p>Since <span class="math notranslate nohighlight">\(-90^\circ\leq\tan^{-1}(x)\leq90^\circ\)</span>, if a complex number is in the left-hand plane, we will add <span class="math notranslate nohighlight">\(180^\circ\)</span>. In our case, since <span class="math notranslate nohighlight">\(\omega&gt;0\)</span> if we have a right-handed pole/zero we will add <span class="math notranslate nohighlight">\(180^\circ\)</span>.</p>
+<p>The principal value of <span class="math notranslate nohighlight">\(\tan^{-1}(x)\)</span> lies between <span class="math notranslate nohighlight">\(-90^\circ\)</span> and <span class="math notranslate nohighlight">\(90^\circ\)</span>. Therefore, for <span class="math notranslate nohighlight">\(\omega&gt;0\)</span>, a factor <span class="math notranslate nohighlight">\(-a+j\omega\)</span> with <span class="math notranslate nohighlight">\(a&gt;0\)</span> lies in the upper-left quadrant, and its phase is <span class="math notranslate nohighlight">\(180^\circ+\tan^{-1}(\omega/(-a))\)</span>. This correction is needed for factors associated with right-half-plane poles or zeros. Remember to subtract the entire phase of a denominator factor.</p>
 </section>
 </div><p>We obtain</p>
 <div class="math notranslate nohighlight">
 \[
     \angle H(j\omega)=90^\circ+\tan^{-1}\big(\frac{\omega}{a}\big)+\tan^{-1}\big(\frac{\omega}{-d}\big)+180^\circ-\tan^{-1}\big(\frac{\omega}{b}\big)-\tan^{-1}\big(\frac{\omega}{-c}\big)-180^\circ-90^\circ.
 \]</div>
-<p>We also remind that</p>
+<p>Recall that</p>
 <div class="math notranslate nohighlight">
 \[
-    \lim_{\theta\rightarrow\infty}\tan^{-1}(\theta)=90^\circ,\;\lim_{\theta\rightarrow-\theta}\tan^{-1}(\theta)=-90^\circ,\;\lim_{\theta\rightarrow0}\tan^{-1}(\theta)=0.
+    \lim_{\theta\rightarrow\infty}\tan^{-1}(\theta)=90^\circ,\;\lim_{\theta\rightarrow-\infty}\tan^{-1}(\theta)=-90^\circ,\;\lim_{\theta\rightarrow0}\tan^{-1}(\theta)=0.
 \]</div>
-<p>We also note that for <span class="math notranslate nohighlight">\(|\theta|\ll1\)</span>, then <span class="math notranslate nohighlight">\(\tan^{-1}(\theta)\approx\theta\)</span>. Finally we give the following formula which we will use later on:</p>
+<p>When angles are expressed in radians, <span class="math notranslate nohighlight">\(\tan^{-1}(\theta)\approx\theta\)</span> for <span class="math notranslate nohighlight">\(|\theta|\ll1\)</span>. Finally, we use the following identity:</p>
 <div class="math notranslate nohighlight" id="equation-eq-arctan-formula">
-<span class="eqno">(22)<a class="headerlink" href="#equation-eq-arctan-formula" title="Link to this equation">#</a></span>\[    \tan^{-1}(\alpha)\pm\tan^{-1}(\beta)=\tan^{-1}\Big(\frac{\alpha\pm\beta}{1\mp \alpha\beta}\Big).\]</div>
+<span class="eqno">(22)<a class="headerlink" href="#equation-eq-arctan-formula" title="Link to this equation">#</a></span>\[    \tan^{-1}(\alpha)\pm\tan^{-1}(\beta)\equiv\tan^{-1}\Big(\frac{\alpha\pm\beta}{1\mp \alpha\beta}\Big)\pmod{180^\circ}.\]</div>
+<p>This identity is valid modulo <span class="math notranslate nohighlight">\(180^\circ\)</span> (when the denominator is nonzero), so we must keep track of the correct phase quadrant.</p>
 <div class="proof remark admonition" id="remark-2">
 <p class="admonition-title"><span class="caption-number">Remark 9 </span></p>
 <section class="remark-content" id="proof-content">
-<p>Note that every complex number <span class="math notranslate nohighlight">\(z=x+jy\)</span> can be written in terms of magnitude and phase: <span class="math notranslate nohighlight">\(z=re^{j\theta}\)</span>, where <span class="math notranslate nohighlight">\(r\)</span>, the magnitude, is the distance of the complex number from the origin, and <span class="math notranslate nohighlight">\(\theta\)</span>, the phase, is the angle with respect to the positive real axis, where positive angle trend is in the counter-clockwise direction.</p>
-<center>
-<a href="https://mybinder.org/v2/gh/Omrid1994/intro_to_control_recs/main?urlpath=voila/render/complex_number.ipynb" target="_blank">
-    <button style="font-size:18px; padding:10px 20px; background-color:#0078D4; color:white; border:none; border-radius:5px; cursor:pointer;">
-        💡 Click to Open Interactive Complex Number Plot
-    </button>
+<p>Every nonzero complex number <span class="math notranslate nohighlight">\(z=x+jy\)</span> can be written in terms of its magnitude and phase: <span class="math notranslate nohighlight">\(z=re^{j\theta}\)</span>, where <span class="math notranslate nohighlight">\(r=|z|\)</span> is its distance from the origin and <span class="math notranslate nohighlight">\(\theta\)</span> is its angle with respect to the positive real axis. Positive angles are measured in the counter-clockwise direction. The phase of <span class="math notranslate nohighlight">\(z=0\)</span> is undefined.</p>
+<div style="text-align:center;">
+<a href="https://mybinder.org/v2/gh/Omrid1994/intro_to_control_recs/main?urlpath=voila/render/complex_number.ipynb" target="_blank" rel="noopener noreferrer" style="display:inline-block; font-size:18px; padding:10px 20px; background-color:#0078D4; color:white; border:none; border-radius:5px; text-decoration:none; cursor:pointer;">
+    💡 Click to Open Interactive Complex Number Plot
 </a>
-</center>
+</div>
 </section>
 </div></section>
 <section id="nyquist-plot-drawing-rules">
@@ -541,14 +577,14 @@ N = 2 - 1 = 1.
 <li><p>Compute <span class="math notranslate nohighlight">\(\big|G(j\omega)\big|\)</span> and <span class="math notranslate nohighlight">\(\angle G(j\omega)\)</span>.</p></li>
 <li><p>Evaluate <span class="math notranslate nohighlight">\(\big|G(j\omega)\big|\)</span> and <span class="math notranslate nohighlight">\(\angle G(j\omega)\)</span> at <span class="math notranslate nohighlight">\(\omega\rightarrow0\)</span> and <span class="math notranslate nohighlight">\(\omega\rightarrow\infty\)</span>.</p></li>
 <li><p>Evaluate the trend of the curve.</p></li>
-<li><p>Find intersections with the real and imaginary axis.</p></li>
+<li><p>Find intersections with the real and imaginary axes.</p></li>
 <li><p>Draw the curve for <span class="math notranslate nohighlight">\(\omega\in[0,\infty)\)</span>.</p></li>
-<li><p>Reflect with respect to the real axis.</p></li>
+<li><p>Reflect with respect to the real axis to obtain the negative-frequency branch, traversed from <span class="math notranslate nohighlight">\(\omega=-\infty\)</span> to <span class="math notranslate nohighlight">\(\omega=0\)</span>. If needed, include the images of any indentations around imaginary-axis poles.</p></li>
 </ol>
 <div class="proof remark admonition" id="remark-3">
 <p class="admonition-title"><span class="caption-number">Remark 10 </span></p>
 <section class="remark-content" id="proof-content">
-<p>Note that the Nyquist plot is the plot of the complex function <span class="math notranslate nohighlight">\(G(j\omega):\mathbb{R}\rightarrow\mathbb{C}\)</span> for all values of <span class="math notranslate nohighlight">\(\omega\in\mathbb{R}\)</span>.</p>
+<p>For a proper rational transfer function with real coefficients and no imaginary-axis poles, the full Nyquist plot is obtained from the frequency response <span class="math notranslate nohighlight">\(G(j\omega)\)</span> for all <span class="math notranslate nohighlight">\(\omega\in\mathbb{R}\)</span>, together with its limiting point at infinity. If there are poles on the imaginary axis, the images of the corresponding indentations must also be included.</p>
 </section>
 </div><div class="proof remark admonition" id="remark-4">
 <p class="admonition-title"><span class="caption-number">Remark 11 </span></p>
@@ -556,12 +592,12 @@ N = 2 - 1 = 1.
 <p>The intersection with the real axis can be obtained by finding the values of <span class="math notranslate nohighlight">\(\omega\geq0\)</span> such that</p>
 <div class="math notranslate nohighlight">
 \[
-    \text{Img}\big(G(j\omega)\big)=0.
+    \operatorname{Im}\big(G(j\omega)\big)=0.
 \]</div>
-<p>After finding the relevant values of <span class="math notranslate nohighlight">\(\omega\)</span>, we substitute into <span class="math notranslate nohighlight">\(\big|G(j\omega)\big|\)</span> and <span class="math notranslate nohighlight">\(\angle G(j\omega)\)</span> to find the exact location of the intersection on the real axis. Alternatively, we can find the values of <span class="math notranslate nohighlight">\(\omega\)</span> using</p>
+<p>After finding the relevant frequencies, we evaluate <span class="math notranslate nohighlight">\(G(j\omega)\)</span> to locate the real-axis intersections. At points where <span class="math notranslate nohighlight">\(G(j\omega)\neq0\)</span>, we can alternatively find the frequencies using</p>
 <div class="math notranslate nohighlight">
 \[
-    \angle G(j\omega)=\pm180^\circ,0,360^\circ.
+    \angle G(j\omega)=180^\circ\ell,\qquad \ell\in\mathbb{Z}.
 \]</div>
 </section>
 </div><div class="proof remark admonition" id="remark-5">
@@ -570,32 +606,33 @@ N = 2 - 1 = 1.
 <p>The intersection with the imaginary axis can be obtained by finding the values of <span class="math notranslate nohighlight">\(\omega\geq0\)</span> such that</p>
 <div class="math notranslate nohighlight">
 \[
-    \text{Re}\big(G(j\omega)\big)=0.
+    \operatorname{Re}\big(G(j\omega)\big)=0.
 \]</div>
-<p>After finding the relevant values of <span class="math notranslate nohighlight">\(\omega\)</span>, we substitute into <span class="math notranslate nohighlight">\(\big|G(j\omega)\big|\)</span> and <span class="math notranslate nohighlight">\(\angle G(j\omega)\)</span> to find the exact location of the intersection on the imaginary axis. Alternatively, we can find the values of <span class="math notranslate nohighlight">\(\omega\)</span> using</p>
+<p>After finding the relevant frequencies, we evaluate <span class="math notranslate nohighlight">\(G(j\omega)\)</span> to locate the imaginary-axis intersections. At points where <span class="math notranslate nohighlight">\(G(j\omega)\neq0\)</span>, we can alternatively find the frequencies using</p>
 <div class="math notranslate nohighlight">
 \[
-    \angle G(j\omega)=\pm90^\circ,\pm270^\circ.
+    \angle G(j\omega)=90^\circ+180^\circ\ell,\qquad \ell\in\mathbb{Z}.
 \]</div>
 </section>
 </div><div class="proof remark admonition" id="remark-6">
 <p class="admonition-title"><span class="caption-number">Remark 13 </span></p>
 <section class="remark-content" id="proof-content">
-<p>We can find the trend of the curve in many ways. First note that the Nyquist plot is one uniform continuous curve, so if we find the trend of the curve in one place, we know the trend of the plot throughout. One way is to examine the phase for <span class="math notranslate nohighlight">\(\omega\ll1\)</span>. If the phase increases, the curve goes counter-clockwise, if the phase decreases, the curve goes clockwise. If we have the Bode plot of <span class="math notranslate nohighlight">\(G(j\omega)\)</span> we can examine it and see if the phase increases or decreases around <span class="math notranslate nohighlight">\(\omega=0\)</span>.</p>
+<p>One way to find the direction of the curve is to examine the phase as <span class="math notranslate nohighlight">\(\omega\)</span> increases. An increasing phase corresponds to counter-clockwise angular motion around the origin, whereas a decreasing phase corresponds to clockwise angular motion. The Bode phase plot can help determine this direction. However, the phase need not be monotonic: the direction can change with frequency. Moreover, rotation around the origin is not the same as an encirclement of the critical point <span class="math notranslate nohighlight">\(-1\)</span>. Track the curve as <span class="math notranslate nohighlight">\(\omega\)</span> increases and mark arrows to indicate its direction.</p>
 </section>
 </div></section>
 <section id="stability-condition">
 <h2>Stability Condition<a class="headerlink" href="#stability-condition" title="Link to this heading">#</a></h2>
 <ul class="simple">
-<li><p><span class="math notranslate nohighlight">\(P\)</span> is the number of right-handed poles of <span class="math notranslate nohighlight">\(G(s)\)</span>.</p></li>
-<li><p><span class="math notranslate nohighlight">\(N\)</span> is the number of \underline{counter-clockwise} encirclements around <span class="math notranslate nohighlight">\(-1\)</span>.</p></li>
-<li><p><span class="math notranslate nohighlight">\(Z\)</span> is the number of unstable poles of the closed-loop transfer function.</p></li>
+<li><p><span class="math notranslate nohighlight">\(P\)</span> is the number of right-half-plane poles of <span class="math notranslate nohighlight">\(G(s)\)</span>, counted with multiplicity.</p></li>
+<li><p><span class="math notranslate nohighlight">\(N\)</span> is the net number of <strong>counter-clockwise</strong> encirclements around <span class="math notranslate nohighlight">\(-1\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(Z\)</span> is the number of right-half-plane poles of <span class="math notranslate nohighlight">\(T(s)\)</span>, counted with multiplicity.</p></li>
 </ul>
-<p>We want to have <span class="math notranslate nohighlight">\(Z=0\)</span>, when the following always holds:</p>
+<p>By the Nyquist criterion,</p>
 <div class="math notranslate nohighlight">
 \[
     N=P-Z.
 \]</div>
+<p>For internal stability of a well-posed feedback interconnection, we require <span class="math notranslate nohighlight">\(Z=0\)</span>, i.e., <span class="math notranslate nohighlight">\(N=P\)</span>, no poles of <span class="math notranslate nohighlight">\(T(s)\)</span> on the imaginary axis, and no hidden unstable pole-zero cancellations.</p>
 <div class="proof remark admonition" id="remark-7">
 <p class="admonition-title"><span class="caption-number">Remark 14 </span></p>
 <section class="remark-content" id="proof-content">
@@ -603,7 +640,7 @@ N = 2 - 1 = 1.
 </section>
 </div><section id="exercise-1">
 <h3>Exercise 1<a class="headerlink" href="#exercise-1" title="Link to this heading">#</a></h3>
-<p>Consider the unit feedback system with</p>
+<p>Consider the unity negative-feedback system with</p>
 <div class="math notranslate nohighlight">
 \[
 C(s)=1,\quad P(s)=\frac{150}{(s+2)(s+5)(s+10)}.
@@ -620,7 +657,7 @@ C(s)=1,\quad P(s)=\frac{150}{(s+2)(s+5)(s+10)}.
 <ol class="arabic simple">
 <li><p><strong>Substitute <span class="math notranslate nohighlight">\(s=j\omega\)</span></strong>:</p></li>
 </ol>
-<p>Substituting <span class="math notranslate nohighlight">\(s=j\omega\)</span> we have</p>
+<p>Substituting <span class="math notranslate nohighlight">\(s=j\omega\)</span>, we have</p>
 <div class="math notranslate nohighlight">
 \[
     G(j\omega)=\frac{150}{(j\omega+2)(j\omega+5)(j\omega+10)}.
@@ -628,7 +665,7 @@ C(s)=1,\quad P(s)=\frac{150}{(s+2)(s+5)(s+10)}.
 <ol class="arabic simple" start="2">
 <li><p><strong>Compute the Argument and Magnitude of <span class="math notranslate nohighlight">\(G(j\omega)\)</span></strong>:</p></li>
 </ol>
-<p>In this case we have</p>
+<p>In this case, we have</p>
 <div class="math notranslate nohighlight">
 \[
     \big|G(j\omega)\big|=\frac{150}{\sqrt{\omega^2+4}\sqrt{\omega^2+25}\sqrt{\omega^2+100}}.
@@ -650,98 +687,119 @@ C(s)=1,\quad P(s)=\frac{150}{(s+2)(s+5)(s+10)}.
 \[
     \angle G(j\cdot0)=-\tan^{-1}(0)-\tan^{-1}(0)-\tan^{-1}(0)=0^\circ.
 \]</div>
-<p>This implies that for <span class="math notranslate nohighlight">\(\omega=0\)</span> we have the real number <span class="math notranslate nohighlight">\(1.5\)</span>. Continuing:</p>
+<p>Thus, the curve starts at <span class="math notranslate nohighlight">\(G(0)=1.5\)</span> on the positive real axis. At high frequencies,</p>
 <div class="math notranslate nohighlight">
 \[
-    \big|G(j\omega\rightarrow\infty)\big|=\frac{150}{&quot;\infty&quot;}=0.
+    \lim_{\omega\rightarrow\infty}\big|G(j\omega)\big|=0.
 \]</div>
 <div class="math notranslate nohighlight">
 \[
-    \angle G(j\omega\rightarrow\infty)=-90^\circ-90^\circ-90^\circ=-270^\circ.
+    \lim_{\omega\rightarrow\infty}\angle G(j\omega)=-90^\circ-90^\circ-90^\circ=-270^\circ.
 \]</div>
-<p>This implies that for <span class="math notranslate nohighlight">\(\omega\rightarrow\infty\)</span> we converge to the origin, from above.</p>
+<p>Thus, as <span class="math notranslate nohighlight">\(\omega\rightarrow\infty\)</span>, the curve approaches the origin from above.</p>
+<p><strong>Analysis of the semicircle at infinity:</strong></p>
+<p>Recall that the semicircle of the Nyquist contour is parametrized by</p>
+<div class="math notranslate nohighlight">
+\[
+    s=Re^{j\theta},\qquad
+    R\to\infty,\qquad
+    \theta:\frac{\pi}{2}\to-\frac{\pi}{2}.
+\]</div>
+<p>Substituting into the transfer function,</p>
+<div class="math notranslate nohighlight">
+\[
+    G(Re^{j\theta})=
+    \frac{150}{
+    (Re^{j\theta}+2)
+    (Re^{j\theta}+5)
+    (Re^{j\theta}+10)
+    }.
+\]</div>
+<p>Extracting <span class="math notranslate nohighlight">\(R\)</span> from each factor yields</p>
+<div class="math notranslate nohighlight">
+\[
+    G(Re^{j\theta})=
+    \frac{\dfrac{150}{R^3}}{
+    \left(e^{j\theta}+\frac{2}{R}\right)
+    \left(e^{j\theta}+\frac{5}{R}\right)
+    \left(e^{j\theta}+\frac{10}{R}\right)
+    }.
+\]</div>
+<p>Taking the limit as <span class="math notranslate nohighlight">\(R\to\infty\)</span>, we obtain</p>
+<div class="math notranslate nohighlight">
+\[
+    \boxed{
+        \lim_{R\to\infty}G(Re^{j\theta})
+        =\frac{0}{e^{3j\theta}}=0
+    }
+\]</div>
+<p>independently of <span class="math notranslate nohighlight">\(\theta\)</span>.</p>
 <ol class="arabic simple" start="4">
 <li><p><strong>Trend of the Nyquist Curve</strong>:</p></li>
 </ol>
-<p>It is evident that the  phase decrease as <span class="math notranslate nohighlight">\(\omega\)</span> increases. Thus, we start at <span class="math notranslate nohighlight">\(|G(j0)|\)</span> with zero phase and end at <span class="math notranslate nohighlight">\(|G(j\infty)|\)</span> with phase <span class="math notranslate nohighlight">\(-180^\circ\)</span>. Since the phase decreases, the trend will be clockwise.</p>
+<p>It is evident that the phase decreases as <span class="math notranslate nohighlight">\(\omega\)</span> increases. Thus, we start at <span class="math notranslate nohighlight">\(|G(j0)|\)</span> with zero phase and approach the origin with limiting phase <span class="math notranslate nohighlight">\(-270^\circ\)</span>. Since the phase decreases, the trend will be clockwise.</p>
 <ol class="arabic simple" start="5">
 <li><p><strong>Intersection with the Real Axis</strong>:</p></li>
 </ol>
 <p>We compare the argument of <span class="math notranslate nohighlight">\(G(j\omega)\)</span> to <span class="math notranslate nohighlight">\(-180^\circ\)</span> to find the values of <span class="math notranslate nohighlight">\(\omega\)</span> for which we cross the real axis:</p>
 <div class="math notranslate nohighlight" id="equation-eq-phase-real">
 <span class="eqno">(23)<a class="headerlink" href="#equation-eq-phase-real" title="Link to this equation">#</a></span>\[    -\Big(\tan^{-1}\big(\frac{\omega}{2}\big)+\tan^{-1}\big(\frac{\omega}{5}\big)+\tan^{-1}\big(\frac{\omega}{10}\big)\Big)=-180^\circ.\]</div>
-<p>We use <a class="reference internal" href="#equation-eq-arctan-formula">(22)</a> twice to unify the left hand term into one single <span class="math notranslate nohighlight">\(tan^{-1}\)</span>:</p>
+<p>We use <a class="reference internal" href="#equation-eq-arctan-formula">(22)</a> twice, keeping track of the phase modulo <span class="math notranslate nohighlight">\(180^\circ\)</span>:</p>
 <div class="seealso dropdown admonition">
-<p class="admonition-title">Click here for the derivation of the table elements</p>
+<p class="admonition-title">Click here for the derivation</p>
+<p>For the sum of the first two terms, we have</p>
 <div class="math notranslate nohighlight">
 \[
-    \tan^{-1}\big(\frac{\omega}{2}\big)+\tan^{-1}\big(\frac{\omega}{5}\big)=tan^{-1}\Big(\frac{7\omega}{10-\omega^2}\Big).
+    \tan\left(\tan^{-1}\big(\frac{\omega}{2}\big)+\tan^{-1}\big(\frac{\omega}{5}\big)\right)
+    =\frac{\frac{\omega}{2}+\frac{\omega}{5}}{1-\frac{\omega}{2}\frac{\omega}{5}}
+    =\frac{7\omega}{10-\omega^2}.
 \]</div>
-<p>Derivation:</p>
+<p>Applying the tangent addition formula a second time, we obtain</p>
 <div class="math notranslate nohighlight">
-\[
-    \tan^{-1}\big(\frac{\omega}{2}\big)+\tan^{-1}\big(\frac{\omega}{5}\big)=\tan^{-1}\Big(\frac{\frac{\omega}{2}+\frac{\omega}{5}}{1-\frac{\omega}{2}\frac{\omega}{5}}\Big).
-\]</div>
-<p>Simplifying the expression in the brackets we have:</p>
-<div class="math notranslate nohighlight">
-\[
-    \frac{\frac{\omega}{2}+\frac{\omega}{5}}{1-\frac{\omega}{2}\frac{\omega}{5}}=\frac{\frac{5\omega+2\omega}{10}}{\frac{10-\omega^2}{10}}=\frac{7\omega}{10-\omega^2}.
-\]</div>
-<p>Finally we have</p>
-<div class="math notranslate nohighlight">
-\[
-    tan^{-1}\Big(\frac{7\omega}{10-\omega^2}\Big)+\tan^{-1}\big(\frac{\omega}{10}\big)=\tan^{-1}\Big(\frac{\omega(80-\omega^2)}{100-17\omega^2}\Big).
-\]</div>
-<p>Derivation:</p>
-<div class="math notranslate nohighlight">
-\[
-    tan^{-1}\Big(\frac{7\omega}{10-\omega^2}\Big)+\tan^{-1}\big(\frac{\omega}{10}\big)=\tan^{-1}\Big(\frac{\omega(80-\omega^2)}{100-17\omega^2}\Big)=\tan^{-1}\Bigg(\frac{\frac{7\omega}{10-\omega^2}+\frac{\omega}{10}}{1-\frac{7\omega}{10-\omega^2}\frac{\omega}{10}}\Bigg).
-\]</div>
-<p>Simplifying the expression in the brackets we have:</p>
-<div class="math notranslate nohighlight">
-\[
-    \frac{\frac{7\omega}{10-\omega^2}+\frac{\omega}{10}}{1-\frac{7\omega}{10-\omega^2}\frac{\omega}{10}}=\frac{\frac{70\omega+\omega(10-\omega^2)}{10(10-\omega^2)}}{\frac{10(10-\omega^2)-4\omega^2}{10(10-\omega^2)}}=\frac{\omega(80-\omega^2)}{100-17\omega^2}.
-\]</div>
-<p>Substituting back in <a class="reference internal" href="#equation-eq-phase-real">(23)</a> we have:</p>
+\[\begin{split}
+    \begin{aligned}
+        &amp;\tan\left(\tan^{-1}\big(\frac{\omega}{2}\big)+\tan^{-1}\big(\frac{\omega}{5}\big)+\tan^{-1}\big(\frac{\omega}{10}\big)\right)\\
+        &amp;\qquad=\frac{\frac{7\omega}{10-\omega^2}+\frac{\omega}{10}}{1-\frac{7\omega}{10-\omega^2}\frac{\omega}{10}}\\
+        &amp;\qquad=\frac{70\omega+\omega(10-\omega^2)}{10(10-\omega^2)-7\omega^2}\\
+        &amp;\qquad=\frac{\omega(80-\omega^2)}{100-17\omega^2}.
+    \end{aligned}
+\end{split}\]</div>
 </div>
+<p>Taking <span class="math notranslate nohighlight">\(\tan(\cdot)\)</span> on both sides of <a class="reference internal" href="#equation-eq-phase-real">(23)</a> gives (where the tangent is defined)</p>
 <div class="math notranslate nohighlight">
 \[
-    \tan^{-1}\Big(\frac{\omega(80-\omega^2)}{100-17\omega^2}\Big)=180^\circ.
+    \frac{\omega(80-\omega^2)}{100-17\omega^2}=\tan(180^\circ)=0.
 \]</div>
-<p>Taking <span class="math notranslate nohighlight">\(tan(\cdot)\)</span> on both sides we have:</p>
-<div class="math notranslate nohighlight">
-\[
-    \frac{\omega(80-\omega^2)}{100-17\omega^2}=0.
-\]</div>
+<p>Since the tangent is periodic, we must check that the solution also has the desired phase of <span class="math notranslate nohighlight">\(-180^\circ\)</span>.</p>
 <p>The solutions for the numerator are</p>
 <div class="math notranslate nohighlight">
 \[
     \omega=0,\sqrt{80}.
 \]</div>
-<p>We know that <span class="math notranslate nohighlight">\(\omega=0\)</span> is an intersection. We need to substitute <span class="math notranslate nohighlight">\(\omega=\sqrt{80}\)</span> to see where the plot intersects for this value of <span class="math notranslate nohighlight">\(\omega\)</span>:</p>
+<p>We already know that <span class="math notranslate nohighlight">\(\omega=0\)</span> gives the starting point on the positive real axis. The other solution, <span class="math notranslate nohighlight">\(\omega=\sqrt{80}\)</span>, gives the intersection with the negative real axis:</p>
 <div class="math notranslate nohighlight">
 \[
-    \big|G(j\sqrt{80})\big|\approx0.12,\quad \angle G(j\sqrt{80})=-180^\circ.
+    \big|G(j\sqrt{80})\big|=\frac{150}{1260}=\frac{5}{42}\approx0.12,\quad \angle G(j\sqrt{80})=-180^\circ.
 \]</div>
-<p>To the intersection is of the negative real axis. Here we skip the intersection of the imaginary axis. Try finding it as a homework exercise.</p>
+<p>Thus, the intersection is at <span class="math notranslate nohighlight">\(-5/42\)</span> on the negative real axis. We leave the intersection with the imaginary axis as a homework exercise.</p>
 <p>We can now plot the Nyquist curve:</p>
 <figure class="align-default" id="fig-r6-ex1">
 <a class="reference internal image-reference" href="_images/r6_ex1_nyquist.png"><img alt="_images/r6_ex1_nyquist.png" src="_images/r6_ex1_nyquist.png" style="width: 70%;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 23 </span><span class="caption-text">Nyquist Plot of <span class="math notranslate nohighlight">\(G(s)=\frac{150}{(s+2)(s+5)(s+10)}\)</span>.</span><a class="headerlink" href="#fig-r6-ex1" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 23 </span><span class="caption-text">Nyquist plot of <span class="math notranslate nohighlight">\(G(s)=\frac{150}{(s+2)(s+5)(s+10)}\)</span>.</span><a class="headerlink" href="#fig-r6-ex1" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
-<p>We move on to stability. <span class="math notranslate nohighlight">\(G(s)\)</span> has no right-handed poles, so <span class="math notranslate nohighlight">\(P=0\)</span>. We have no encirclements of <span class="math notranslate nohighlight">\(-1\)</span> in <a class="reference internal" href="#fig-r6-ex1"><span class="std std-numref">Fig. 23</span></a>, so <span class="math notranslate nohighlight">\(N=0\)</span>. We thus have</p>
+<p>We move on to stability. <span class="math notranslate nohighlight">\(G(s)\)</span> has no right-half-plane poles, so <span class="math notranslate nohighlight">\(P=0\)</span>. We have no encirclements of <span class="math notranslate nohighlight">\(-1\)</span> in <a class="reference internal" href="#fig-r6-ex1"><span class="std std-numref">Fig. 23</span></a>, so <span class="math notranslate nohighlight">\(N=0\)</span>. We thus have</p>
 <div class="math notranslate nohighlight">
 \[
     N=P-Z\rightarrow 0=0-Z\rightarrow Z=0.
 \]</div>
-<p>We obtained that the closed-loop transfer function is stable.</p>
+<p>The Nyquist plot does not pass through <span class="math notranslate nohighlight">\(-1\)</span>, so there are no closed-loop characteristic roots on the imaginary axis. The closed-loop system is stable.</p>
 </section>
 </section>
-<section id="affect-of-gain-on-the-nyquist-plot">
-<h2>Affect of Gain on the Nyquist Plot<a class="headerlink" href="#affect-of-gain-on-the-nyquist-plot" title="Link to this heading">#</a></h2>
-<p>One of the factors determining stability is the intersection of the Nyquist curve with the negative real axis. The location of this intersection can be found by substituting the relevant frequency into the magnitude expression. Multiplying a transfer function by a constant gain simply scales the magnitude of the transfer function by that gain, thereby shifting the Nyquist curve accordingly.</p>
+<section id="effect-of-gain-on-the-nyquist-plot">
+<h2>Effect of Gain on the Nyquist Plot<a class="headerlink" href="#effect-of-gain-on-the-nyquist-plot" title="Link to this heading">#</a></h2>
+<p>One of the factors determining stability is the intersection of the Nyquist curve with the negative real axis. The location of this intersection can be found by substituting the relevant frequency into the magnitude expression. Multiplying a transfer function by a constant gain scales the magnitude by the absolute value of that gain, thereby scaling the Nyquist curve radially about the origin.</p>
 <p>More precisely, for a given transfer function <span class="math notranslate nohighlight">\(G(s)\)</span> and a real constant <span class="math notranslate nohighlight">\(k\)</span>, we have:</p>
 <div class="math notranslate nohighlight">
 \[
@@ -750,11 +808,12 @@ C(s)=1,\quad P(s)=\frac{150}{(s+2)(s+5)(s+10)}.
 <ol class="arabic simple">
 <li><p>If <span class="math notranslate nohighlight">\(k &gt; 1\)</span>, the Nyquist curve expands.</p></li>
 <li><p>If <span class="math notranslate nohighlight">\(0 &lt; k &lt; 1\)</span>, the Nyquist curve contracts.</p></li>
-<li><p>If <span class="math notranslate nohighlight">\(k &lt; 0\)</span>, the Nyquist curve rotates by <span class="math notranslate nohighlight">\(180^\circ\)</span> and undergoes expansion or contraction as per rules 1. and 2. <strong>The trend of the curves remains unchanged!</strong></p></li>
+<li><p>If <span class="math notranslate nohighlight">\(k&lt;0\)</span>, the Nyquist curve rotates by <span class="math notranslate nohighlight">\(180^\circ\)</span> around the origin and expands if <span class="math notranslate nohighlight">\(|k|&gt;1\)</span>, or contracts if <span class="math notranslate nohighlight">\(0&lt;|k|&lt;1\)</span>. The direction of traversal is unchanged.</p></li>
+<li><p>If <span class="math notranslate nohighlight">\(k=0\)</span>, the entire curve collapses to the origin.</p></li>
 </ol>
 <section id="id1">
 <h3>Example<a class="headerlink" href="#id1" title="Link to this heading">#</a></h3>
-<p>The following is the the Nyquist plot of the transfer function:</p>
+<p>The following figure shows the Nyquist plots of the transfer function</p>
 <div class="math notranslate nohighlight">
 \[
 G(s) = \frac{k}{s+2},\quad k=-1,0.5,1,2.
@@ -762,7 +821,7 @@ G(s) = \frac{k}{s+2},\quad k=-1,0.5,1,2.
 <figure class="align-default" id="fig-r6-different-k">
 <a class="reference internal image-reference" href="_images/r6_nyquist_different_k.png"><img alt="_images/r6_nyquist_different_k.png" src="_images/r6_nyquist_different_k.png" style="width: 70%;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 24 </span><span class="caption-text">Nyquist Plot of <span class="math notranslate nohighlight">\(G(s)=\frac{k}{s+2}\)</span> for <span class="math notranslate nohighlight">\(k=-1,0.5,1,2\)</span>.</span><a class="headerlink" href="#fig-r6-different-k" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 24 </span><span class="caption-text">Nyquist plot of <span class="math notranslate nohighlight">\(G(s)=\frac{k}{s+2}\)</span> for <span class="math notranslate nohighlight">\(k=-1,0.5,1,2\)</span>.</span><a class="headerlink" href="#fig-r6-different-k" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <div class="proof remark admonition" id="remark-8">
@@ -773,7 +832,7 @@ G(s) = \frac{k}{s+2},\quad k=-1,0.5,1,2.
 </div><div class="proof remark admonition" id="remark-9">
 <p class="admonition-title"><span class="caption-number">Remark 16 </span></p>
 <section class="remark-content" id="proof-content">
-<p>Note that for negative <span class="math notranslate nohighlight">\(k\)</span>, the trend of the Nyquist plot remains the same.</p>
+<p>For negative <span class="math notranslate nohighlight">\(k\)</span>, multiplying the curve by <span class="math notranslate nohighlight">\(k\)</span> preserves the order in which its points are traversed. The resulting rotation by <span class="math notranslate nohighlight">\(180^\circ\)</span> is about the origin, not a reflection across either axis.</p>
 </section>
 </div></section>
 <section id="exercise-2">
@@ -784,9 +843,8 @@ G(s) = \frac{k}{s+2},\quad k=-1,0.5,1,2.
     G(s)=\frac{k}{(s+1)(s-1)},\quad k&gt;0.
 \]</div>
 </section>
-</section>
 <section id="id2">
-<h2>Solution<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<h3>Solution<a class="headerlink" href="#id2" title="Link to this heading">#</a></h3>
 <ol class="arabic simple">
 <li><p><strong>Substitute <span class="math notranslate nohighlight">\(s=j\omega\)</span></strong>:</p></li>
 </ol>
@@ -795,23 +853,27 @@ G(s) = \frac{k}{s+2},\quad k=-1,0.5,1,2.
 \[
     G(j\omega)=\frac{k}{(j\omega+1)(j\omega-1)}=-\frac{k}{\omega^2+1}.
 \]</div>
-<p>Note that for every <span class="math notranslate nohighlight">\(\omega\geq0\)</span>, <span class="math notranslate nohighlight">\(k&gt;0\)</span>, <span class="math notranslate nohighlight">\(G(j\omega)\in\mathbb{R}_-\)</span>. We will always get a negative real number so there is no need to calculate the expression for the magnitude and phase. The phase is always <span class="math notranslate nohighlight">\(-180^\circ\)</span>. The magnitude is the value for any given <span class="math notranslate nohighlight">\(\omega\)</span>.</p>
+<p>For every finite <span class="math notranslate nohighlight">\(\omega\geq0\)</span> and <span class="math notranslate nohighlight">\(k&gt;0\)</span>, <span class="math notranslate nohighlight">\(G(j\omega)\)</span> is a negative real number. Therefore, the phase is <span class="math notranslate nohighlight">\(-180^\circ\)</span> (equivalently, <span class="math notranslate nohighlight">\(180^\circ\)</span>), and its magnitude is</p>
+<div class="math notranslate nohighlight">
+\[
+    |G(j\omega)|=\frac{k}{\omega^2+1}.
+\]</div>
 <ol class="arabic simple" start="2">
 <li><p><strong>Value at <span class="math notranslate nohighlight">\(\omega\rightarrow0\)</span> and <span class="math notranslate nohighlight">\(\omega\rightarrow\infty\)</span></strong>:</p></li>
 </ol>
-<p>Calculating explicitly we have:</p>
+<p>Evaluating the limits, we obtain</p>
 <div class="math notranslate nohighlight">
 \[
 \lim_{\omega \to 0} G(j\omega) = -k, \quad \lim_{\omega \to \infty} G(j\omega) = 0.
 \]</div>
-<p>Observing that the magnitude decreases as <span class="math notranslate nohighlight">\(\omega\)</span> increases, the Nyquist plot starts at <span class="math notranslate nohighlight">\(-k\)</span>, moves along the real axis to zero, and completes a clockwise encirclement:</p>
+<p>As <span class="math notranslate nohighlight">\(\omega\)</span> increases from zero to infinity, the magnitude decreases and the curve moves along the real axis from <span class="math notranslate nohighlight">\(-k\)</span> towards the origin. The negative-frequency branch traverses the same segment in the opposite direction. The limiting semicircle maps to the origin, so the full Nyquist plot traces the same real-axis segment twice, without enclosing any area.</p>
 <figure class="align-default" id="fig-r6-ex2">
 <a class="reference internal image-reference" href="_images/download(2).png"><img alt="_images/download%282%29.png" src="_images/download%282%29.png" style="width: 70%;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 25 </span><span class="caption-text">Nyquist Plot of <span class="math notranslate nohighlight">\(G(s)=\frac{2}{(s+1)(s-1)}\)</span>.</span><a class="headerlink" href="#fig-r6-ex2" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 25 </span><span class="caption-text">Nyquist plot of <span class="math notranslate nohighlight">\(G(s)=\frac{2}{(s+1)(s-1)}\)</span>.</span><a class="headerlink" href="#fig-r6-ex2" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
-<p><span class="math notranslate nohighlight">\(G(s)\)</span> has one right-hand pole, meaning:</p>
+<p><span class="math notranslate nohighlight">\(G(s)\)</span> has one right-half-plane pole, meaning:</p>
 <div class="math notranslate nohighlight">
 \[
 P = 1.
@@ -821,35 +883,40 @@ P = 1.
 \[
 N=P-Z\rightarrow N=1-Z\rightarrow Z=1-N.
 \]</div>
-<p>For stability, we need to have one counter-clockwise encirclement around <span class="math notranslate nohighlight">\(-1\)</span>. It is important to emphasize that here we only pass through <span class="math notranslate nohighlight">\(-1\)</span>, and we never encircle it. So in this case, the system is no stable for any value of <span class="math notranslate nohighlight">\(k\)</span>.</p>
-<center>
-<a href="https://mybinder.org/v2/gh/Omrid1994/intro_to_control_recs/main?urlpath=voila/render/Nyquist_ex2.ipynb" target="_blank">
-    <button style="font-size:18px; padding:10px 20px; background-color:#0078D4; color:white; border:none; border-radius:5px; cursor:pointer;">
-        📊 Click to Open Interactive Nyquist of Exercise 2
-    </button>
+<p>For stability, we need one counter-clockwise encirclement of <span class="math notranslate nohighlight">\(-1\)</span>, and the curve must not pass through <span class="math notranslate nohighlight">\(-1\)</span>.</p>
+<ul class="simple">
+<li><p>If <span class="math notranslate nohighlight">\(0&lt;k&lt;1\)</span>, the segment lies strictly to the right of <span class="math notranslate nohighlight">\(-1\)</span>. Hence <span class="math notranslate nohighlight">\(N=0\)</span> and <span class="math notranslate nohighlight">\(Z=1\)</span>: the closed-loop system is unstable.</p></li>
+<li><p>If <span class="math notranslate nohighlight">\(k=1\)</span>, the plot passes through <span class="math notranslate nohighlight">\(-1\)</span> at <span class="math notranslate nohighlight">\(\omega=0\)</span>, so the closed-loop system has a pole at the origin.</p></li>
+<li><p>If <span class="math notranslate nohighlight">\(k&gt;1\)</span>, the plot passes through <span class="math notranslate nohighlight">\(-1\)</span> at <span class="math notranslate nohighlight">\(\omega=\pm\sqrt{k-1}\)</span>. The closed-loop system has purely imaginary poles.</p></li>
+</ul>
+<p>For the latter two cases, the usual encirclement count about <span class="math notranslate nohighlight">\(-1\)</span> is not defined because the curve passes through that point. The system is therefore not asymptotically stable for any <span class="math notranslate nohighlight">\(k&gt;0\)</span>.</p>
+<div style="text-align:center;">
+<a href="https://mybinder.org/v2/gh/Omrid1994/intro_to_control_recs/main?urlpath=voila/render/Nyquist_ex2.ipynb" target="_blank" rel="noopener noreferrer" style="display:inline-block; font-size:18px; padding:10px 20px; background-color:#0078D4; color:white; border:none; border-radius:5px; text-decoration:none; cursor:pointer;">
+    📊 Click to Open Interactive Nyquist of Exercise 2
 </a>
-</center>
+</div>
 <div class="proof remark admonition" id="remark-10">
 <p class="admonition-title"><span class="caption-number">Remark 17 </span></p>
 <section class="remark-content" id="proof-content">
-<p>It is important to emphasize that if the Nyquist plot of <span class="math notranslate nohighlight">\(G(s)\)</span> passes through <span class="math notranslate nohighlight">\(-1\)</span>, we will not have stability. This case corresponds to being on the verge if stability, that is, the closed-loop transfer function will have purely imaginary poles.</p>
+<p>If the Nyquist plot of <span class="math notranslate nohighlight">\(G(s)\)</span> passes through <span class="math notranslate nohighlight">\(-1\)</span> at a finite frequency <span class="math notranslate nohighlight">\(\omega\)</span>, then <span class="math notranslate nohighlight">\(1+G(j\omega)=0\)</span>. Consequently, the closed-loop system has a characteristic root on the imaginary axis (including possibly the origin) and is not asymptotically stable. This can correspond to a stability boundary; other unstable roots may also be present.</p>
 </section>
 </div></section>
-<section id="nyquist-plot-of-a-transfer-function-with-imaginary-poles">
-<h2>Nyquist Plot of a Transfer Function with Imaginary Poles<a class="headerlink" href="#nyquist-plot-of-a-transfer-function-with-imaginary-poles" title="Link to this heading">#</a></h2>
-<p><span class="math notranslate nohighlight">\(\Gamma_s\)</span> encircles all right-handed poles and zeros. If we have a pole on the imaginary axis, they will not be encircled by <span class="math notranslate nohighlight">\(\Gamma_s\)</span>. In order to make up for this, we encircle the pole itself and take the radius go to zero.</p>
-<figure class="align-default" id="id3">
+</section>
+<section id="nyquist-plot-of-a-transfer-function-with-imaginary-axis-poles">
+<h2>Nyquist Plot of a Transfer Function with Imaginary-Axis Poles<a class="headerlink" href="#nyquist-plot-of-a-transfer-function-with-imaginary-axis-poles" title="Link to this heading">#</a></h2>
+<p>The argument principle requires that no pole lie on the contour. If <span class="math notranslate nohighlight">\(G(s)\)</span> has a pole on the imaginary axis, we make a small semicircular indentation to the right of the imaginary axis, excluding the pole from the enclosed region. We then take the radius of the indentation to zero.</p>
+<figure class="align-default" id="fig-r6-pole-at-origin">
 <a class="reference internal image-reference" href="_images/r6_pole_at_Zero.png"><img alt="_images/r6_pole_at_Zero.png" src="_images/r6_pole_at_Zero.png" style="width: 70%;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 26 </span><span class="caption-text">Nyquist Plot of <span class="math notranslate nohighlight">\(G(s)=\frac{k}{s+2}\)</span> for <span class="math notranslate nohighlight">\(k=-1,0.5,1,2\)</span>.</span><a class="headerlink" href="#id3" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 26 </span><span class="caption-text">Nyquist contour with a small right-half-plane indentation around the pole at the origin.</span><a class="headerlink" href="#fig-r6-pole-at-origin" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
-<p>We draw the Nyquist plot per usual, and for the pole at the origin, we take</p>
+<p>We draw the imaginary-axis branches as usual, and parametrize the indentation around the origin by</p>
 <div class="math notranslate nohighlight">
 \[
-    s=\varepsilon e^{j\theta},\; \varepsilon\rightarrow0,\;\theta\in[-90^\circ,90^\circ].
+    s=\varepsilon e^{j\theta},\qquad \varepsilon\rightarrow0,\qquad\theta:-90^\circ\rightarrow90^\circ.
 \]</div>
-<p>We obtain that <span class="math notranslate nohighlight">\(\angle G(s=\varepsilon e^{j\theta},\;\varepsilon\rightarrow0)\)</span> is in some range of angles. The trend of the angles will imply clock-wise or counter-clockwise rotation around the right or left handed plane.</p>
+<p>Because the imaginary axis is traversed upwards, the indentation is traversed counter-clockwise in the <span class="math notranslate nohighlight">\(s\)</span>-plane, from <span class="math notranslate nohighlight">\(-j\varepsilon\)</span> to <span class="math notranslate nohighlight">\(+j\varepsilon\)</span>. Evaluating the magnitude and phase of <span class="math notranslate nohighlight">\(G(\varepsilon e^{j\theta})\)</span> as <span class="math notranslate nohighlight">\(\varepsilon\rightarrow0\)</span> determines the direction and location of its image in the <span class="math notranslate nohighlight">\(G\)</span>-plane.</p>
 <section id="exercise-3">
 <h3>Exercise 3<a class="headerlink" href="#exercise-3" title="Link to this heading">#</a></h3>
 <p>Draw the Nyquist plot of</p>
@@ -857,10 +924,10 @@ N=P-Z\rightarrow N=1-Z\rightarrow Z=1-N.
 \[
     G(s)=\frac{s+1}{s(s+3)(s+10)}.
 \]</div>
-<p>For what values of <span class="math notranslate nohighlight">\(k\in\mathbb{R}\)</span> is the closed-loop system stable?</p>
+<p>For what values of the real gain <span class="math notranslate nohighlight">\(k\)</span> is the unity negative-feedback system with open-loop transfer function <span class="math notranslate nohighlight">\(kG(s)\)</span> internally stable?</p>
 </section>
-<section id="id4">
-<h3>Solution<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
+<section id="id3">
+<h3>Solution<a class="headerlink" href="#id3" title="Link to this heading">#</a></h3>
 <ol class="arabic simple">
 <li><p><strong>Substituting <span class="math notranslate nohighlight">\(s = j\omega\)</span></strong>:</p></li>
 </ol>
@@ -888,49 +955,51 @@ G(j\omega) = \frac{j\omega+1}{j\omega (j\omega + 3)(j\omega+10)}.
 <p>Checking the limits:</p>
 <div class="math notranslate nohighlight">
 \[
-    \big|G(j\cdot0)\big|=\sqrt{\frac{1}{0\cdot9\cdot100}}\rightarrow\infty.
+    \lim_{\omega\to0^+}|G(j\omega)|=\infty.
 \]</div>
 <div class="math notranslate nohighlight">
 \[
-    \angle G(j\cdot0)=-90^\circ.
+    \lim_{\omega\to0^+}\angle G(j\omega)=-90^\circ.
 \]</div>
-<p>The Nyquist plot begins at infinity along the negative imaginary axis.</p>
+<p>The positive-frequency branch starts at infinity in the direction of the negative imaginary axis.</p>
 <div class="math notranslate nohighlight">
 \[
-    \big|G(j\omega\rightarrow\infty)\big|\rightarrow0,
+    \lim_{\omega\to\infty}|G(j\omega)|=0,
 \]</div>
 <p>since the denominator is dominant.</p>
 <div class="math notranslate nohighlight">
 \[
-    \angle G(j\omega\rightarrow\infty)=-90^\circ+90^\circ-90^\circ-90^\circ=-180^\circ.
+    \lim_{\omega\to\infty}\angle G(j\omega)=-90^\circ+90^\circ-90^\circ-90^\circ=-180^\circ.
 \]</div>
-<p>We converge to the origin along the negative real axis.</p>
-<p>As <span class="math notranslate nohighlight">\(\omega\)</span> increases, the magnitude decreases, meaning the curve follows the imaginary axis from negative infinity up to the origin, where it approaches from the left. Since the curve starts from an infinite value, we examine the asymptotic behavior along the real axis.</p>
+<p>The curve approaches the origin in the direction of the negative real axis.</p>
+<p>Since the positive-frequency branch starts at infinity, we examine its real part as <span class="math notranslate nohighlight">\(\omega\to0^+\)</span> to determine whether there is a vertical asymptote. We also examine the real and imaginary parts to determine how the curve approaches the origin.</p>
 <p>We explicitly write the real and imaginary parts of the transfer function:</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}
+    \begin{aligned}
     G(j\omega) &amp;= \frac{j\omega+1}{j\omega (j\omega + 3)(j\omega+10)}\\
      &amp;=\frac{j\omega+1}{-13\omega^2+j\omega(30-\omega^2)}\\
      &amp;=\frac{j\omega+1}{-13\omega^2+j\omega(30-\omega^2)}\cdot\frac{-13\omega^2-j\omega(30-\omega^2)}{-13\omega^2-j\omega(30-\omega^2)}.
+    \end{aligned}
 \end{split}\]</div>
-<p>After simplifying the expression and separating real and imaginary parts we obtain</p>
+<p>After simplifying the expression and separating the real and imaginary parts, we obtain</p>
 <div class="math notranslate nohighlight" id="equation-eq-g-real-img">
 <span class="eqno">(24)<a class="headerlink" href="#equation-eq-g-real-img" title="Link to this equation">#</a></span>\[    G(j\omega)=\frac{17-\omega^2}{(30-\omega^2)^2+169\omega^2}-j\frac{12\omega^2+30}{\omega\big((30-\omega^2)^2+169\omega^2\big)}.\]</div>
-<p>We are interested in the real part when <span class="math notranslate nohighlight">\(\omega \to 0\)</span>:</p>
+<p>We are interested in the real part as <span class="math notranslate nohighlight">\(\omega\to0^+\)</span>:</p>
 <div class="math notranslate nohighlight">
 \[
-    \frac{17-0^2}{(30-0^2)^2}=\frac{17}{30^2}\approx0.02.
+    \lim_{\omega\to0^+}\operatorname{Re}G(j\omega)=\frac{17}{30^2}\approx0.02.
 \]</div>
-<p>The curve begins at negative infinity along the imaginary axis, and raises upwards along the vertical asymptote “x=0.02”.</p>
+<p>The curve begins at negative imaginary infinity and initially moves upwards along the vertical asymptote <span class="math notranslate nohighlight">\(x=17/900\approx0.02\)</span>, to the right of the imaginary axis.</p>
 <ol class="arabic simple" start="4">
-<li><p><strong>Intersection with the Imaginary Axes</strong>:</p></li>
+<li><p><strong>Intersection with the Imaginary Axis</strong>:</p></li>
 </ol>
 <p>To find intersections with the imaginary axis, we set the real part to zero:</p>
 <div class="math notranslate nohighlight">
 \[
-\text{Re}\big(G(j\omega)\big)=\frac{17-\omega^2}{(30-\omega^2)^2+169\omega^2}=0.
+\operatorname{Re}\big(G(j\omega)\big)=\frac{17-\omega^2}{(30-\omega^2)^2+169\omega^2}=0.
 \]</div>
-<p>This holds for <span class="math notranslate nohighlight">\(\omega\rightarrow0\)</span>, which we already know corresponds to an intersection with the origin (the imaginary axis). Nullifying the numerator we have:</p>
+<p>The origin is already obtained in the limit <span class="math notranslate nohighlight">\(\omega\to\infty\)</span>. To find a finite-frequency intersection with the imaginary axis, we set the numerator to zero:</p>
 <div class="math notranslate nohighlight">
 \[
     17-\omega^2=0\rightarrow \omega=\sqrt{17}.
@@ -938,13 +1007,13 @@ G(j\omega) = \frac{j\omega+1}{j\omega (j\omega + 3)(j\omega+10)}.
 <p>Substituting this value in the imaginary part, we determine the intersection point:</p>
 <div class="math notranslate nohighlight">
 \[
-\text{Im}(G(j\cdot\sqrt{17})) = -\frac{12\cdot17+30}{\sqrt{17}\big((30-17)^2+169\cdot17\big)}\approx-0.02.
+\operatorname{Im}(G(j\sqrt{17})) = -\frac{12\cdot17+30}{\sqrt{17}\big((30-17)^2+169\cdot17\big)}\approx-0.02.
 \]</div>
-<p>It is evident that there are no intersections with the real axis since setting the imaginary part to zero yields a complex frequency. So far, we obtain:</p>
-<figure class="align-default" id="id5">
+<p>For every finite <span class="math notranslate nohighlight">\(\omega&gt;0\)</span>, the imaginary part is strictly negative, so there are no finite-frequency intersections with the real axis. As <span class="math notranslate nohighlight">\(\omega\to\infty\)</span>, both the real and imaginary parts are negative and approach zero; the curve approaches the origin from the lower-left quadrant. We obtain the following positive-frequency branch:</p>
+<figure class="align-default" id="fig-r6-ex3-positive-frequency">
 <a class="reference internal image-reference" href="_images/r6_ex3_half.png"><img alt="_images/r6_ex3_half.png" src="_images/r6_ex3_half.png" style="width: 70%;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 27 </span><span class="caption-text">Nyquist Plot of <span class="math notranslate nohighlight">\(G(s)=\frac{k}{s+2}\)</span> for <span class="math notranslate nohighlight">\(k=-1,0.5,1,2\)</span>.</span><a class="headerlink" href="#id5" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 27 </span><span class="caption-text">Positive-frequency branch of the Nyquist plot of <span class="math notranslate nohighlight">\(G(s)=\frac{s+1}{s(s+3)(s+10)}\)</span>.</span><a class="headerlink" href="#fig-r6-ex3-positive-frequency" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <ol class="arabic simple" start="5">
@@ -958,16 +1027,18 @@ G(s=\varepsilon e^{j\theta}) = \frac{\varepsilon e^{j\theta}+1}{\varepsilon e^{j
 <p>We evaluate each expression in brackets separately for <span class="math notranslate nohighlight">\(\varepsilon\rightarrow0\)</span>:</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}
-    \varepsilon e^{j\theta}+1\approx1,\\
-    \varepsilon e^{j\theta}+3\approx3,\\
-    \varepsilon e^{j\theta}+10\approx10.
+    \begin{aligned}
+    \varepsilon e^{j\theta}+1&amp;\approx1,\\
+    \varepsilon e^{j\theta}+3&amp;\approx3,\\
+    \varepsilon e^{j\theta}+10&amp;\approx10.
+    \end{aligned}
 \end{split}\]</div>
 <p>We thus have</p>
 <div class="math notranslate nohighlight">
 \[
     G(s=\varepsilon e^{j\theta})\underbrace{\approx}_{\varepsilon\rightarrow0}\frac{1}{30\varepsilon}e^{-j\theta}.
 \]</div>
-<p>Clearly, as <span class="math notranslate nohighlight">\(\varepsilon\rightarrow0\)</span>,</p>
+<p>As <span class="math notranslate nohighlight">\(\varepsilon\rightarrow0\)</span>,</p>
 <div class="math notranslate nohighlight">
 \[
     \Big|\frac{1}{30\varepsilon}e^{-j\theta}\Big|\rightarrow\infty.
@@ -977,45 +1048,48 @@ G(s=\varepsilon e^{j\theta}) = \frac{\varepsilon e^{j\theta}+1}{\varepsilon e^{j
 \[
     \angle \frac{1}{30\varepsilon}e^{-j\theta}=-\theta.
 \]</div>
-<p>Since <span class="math notranslate nohighlight">\(\theta\in[-90^\circ,90^\circ]\)</span>, <span class="math notranslate nohighlight">\(-\theta\in[90^\circ,-90^\circ]\)</span>, so we encircle starting from <span class="math notranslate nohighlight">\(\infty\)</span> along the positive imaginary axis, all the way to <span class="math notranslate nohighlight">\(-\infty\)</span> along the negative imaginary axis.</p>
+<p>As <span class="math notranslate nohighlight">\(\theta\)</span> increases from <span class="math notranslate nohighlight">\(-90^\circ\)</span> to <span class="math notranslate nohighlight">\(90^\circ\)</span>, the phase <span class="math notranslate nohighlight">\(-\theta\)</span> decreases from <span class="math notranslate nohighlight">\(90^\circ\)</span> to <span class="math notranslate nohighlight">\(-90^\circ\)</span>. Thus, in the <span class="math notranslate nohighlight">\(G\)</span>-plane, the indentation maps asymptotically to a clockwise semicircle of radius <span class="math notranslate nohighlight">\(1/(30\varepsilon)\to\infty\)</span> in the right half-plane, starting at positive imaginary infinity and ending at negative imaginary infinity.</p>
 <p>Altogether, the Nyquist plot is:</p>
 <figure class="align-default" id="fig-r6-ex3">
 <a class="reference internal image-reference" href="_images/r6_ex3.png"><img alt="_images/r6_ex3.png" src="_images/r6_ex3.png" style="width: 70%;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 28 </span><span class="caption-text">Nyquist Plot of <span class="math notranslate nohighlight">\(G(s)=\frac{s+1}{s(s+3)(s+10)}\)</span>.</span><a class="headerlink" href="#fig-r6-ex3" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 28 </span><span class="caption-text">Nyquist plot of <span class="math notranslate nohighlight">\(G(s)=\frac{s+1}{s(s+3)(s+10)}\)</span>.</span><a class="headerlink" href="#fig-r6-ex3" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
-<p>Note that here the encirclement is around the entire right-half plane, not as depicted in the figure.</p>
-<p>Regarding stability, <span class="math notranslate nohighlight">\(G(s)\)</span> has no right-handed poles, so <span class="math notranslate nohighlight">\(P=0\)</span>. We have</p>
+<p>The image of the indentation extends arbitrarily far into the right half of the <span class="math notranslate nohighlight">\(G\)</span>-plane as <span class="math notranslate nohighlight">\(\varepsilon\to0\)</span>. Any finite semicircle shown in the figure is therefore schematic.</p>
+<p>Regarding stability, <span class="math notranslate nohighlight">\(G(s)\)</span> has no right-half-plane poles, so <span class="math notranslate nohighlight">\(P=0\)</span>. We have</p>
 <div class="math notranslate nohighlight">
 \[
     N=P-Z\rightarrow Z=P-N\rightarrow Z=-N.
 \]</div>
-<p>We want there to be no encirclements around <span class="math notranslate nohighlight">\(-1\)</span>. This holds as long as <span class="math notranslate nohighlight">\(k&gt;0\)</span> since the only intersection of the real axis is at <span class="math notranslate nohighlight">\(\infty\)</span>. For <span class="math notranslate nohighlight">\(k=-1\)</span>, we have:</p>
-<figure class="align-default" id="id6">
+<p>For <span class="math notranslate nohighlight">\(k&gt;0\)</span>, the finite-frequency branches do not cross the real axis and the image of the indentation closes through the right half of the <span class="math notranslate nohighlight">\(G\)</span>-plane. Hence the curve does not encircle <span class="math notranslate nohighlight">\(-1\)</span>, and <span class="math notranslate nohighlight">\(N=0\)</span>. There are no closed-loop roots on the imaginary axis, so the system is internally stable for every <span class="math notranslate nohighlight">\(k&gt;0\)</span>.</p>
+<p>For <span class="math notranslate nohighlight">\(k=-1\)</span>, the curve is rotated by <span class="math notranslate nohighlight">\(180^\circ\)</span> about the origin:</p>
+<figure class="align-default" id="fig-r6-ex3-negative">
 <a class="reference internal image-reference" href="_images/r6_ex3_negative.png"><img alt="_images/r6_ex3_negative.png" src="_images/r6_ex3_negative.png" style="width: 70%;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 29 </span><span class="caption-text">Nyquist Plot of <span class="math notranslate nohighlight">\(G(s)=-\frac{s+1}{s(s+3)(s+10)}\)</span>.</span><a class="headerlink" href="#id6" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 29 </span><span class="caption-text">Nyquist plot of <span class="math notranslate nohighlight">\(-G(s)=-\frac{s+1}{s(s+3)(s+10)}\)</span>.</span><a class="headerlink" href="#fig-r6-ex3-negative" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
-<p>This will be the Nyquist for any value of <span class="math notranslate nohighlight">\(k&lt;0\)</span>. In this case there is one clockwise encirclement around <span class="math notranslate nohighlight">\(-1\)</span>, so <span class="math notranslate nohighlight">\(-N=1\)</span>, in this case</p>
+<p>For every <span class="math notranslate nohighlight">\(k&lt;0\)</span>, this rotated curve is scaled radially by <span class="math notranslate nohighlight">\(|k|\)</span>. Its infinite semicircle closes through the left half of the <span class="math notranslate nohighlight">\(G\)</span>-plane, and it makes one clockwise encirclement of <span class="math notranslate nohighlight">\(-1\)</span>. Thus, <span class="math notranslate nohighlight">\(N=-1\)</span> and</p>
 <div class="math notranslate nohighlight">
 \[
     Z=-N=1.
 \]</div>
-<p>The closed-loop system is not stable. To summarize, the closed-loop system is stable for any <span class="math notranslate nohighlight">\(k&gt;0\)</span> and unstable for any <span class="math notranslate nohighlight">\(k&lt;0\)</span>.</p>
+<p>The closed-loop system is therefore unstable for every <span class="math notranslate nohighlight">\(k&lt;0\)</span>.</p>
+<p>For <span class="math notranslate nohighlight">\(k=0\)</span>, there is no feedback action and the plant’s pole at the origin remains an internal characteristic root. Although the loop transfer function collapses to zero, this does not imply internal stability.</p>
+<p>To summarize, the closed-loop system is internally stable if and only if <span class="math notranslate nohighlight">\(k&gt;0\)</span>.</p>
 </section>
 <section id="exercise-4">
-<h3>Exercise - 4<a class="headerlink" href="#exercise-4" title="Link to this heading">#</a></h3>
+<h3>Exercise 4<a class="headerlink" href="#exercise-4" title="Link to this heading">#</a></h3>
 <p>Draw the Nyquist plot of</p>
 <div class="math notranslate nohighlight">
 \[
     G(s)=\frac{8(s-25)}{s^2+4s+70}.
 \]</div>
-<p>For which values of <span class="math notranslate nohighlight">\(k\in\mathbb{R}\)</span> is the closed-loop system stable?</p>
+<p>For which values of the real gain <span class="math notranslate nohighlight">\(k\)</span> is the unity negative-feedback system with open-loop transfer function <span class="math notranslate nohighlight">\(kG(s)\)</span> internally stable?</p>
 </section>
-<section id="id7">
-<h3>Solution<a class="headerlink" href="#id7" title="Link to this heading">#</a></h3>
+<section id="id4">
+<h3>Solution<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
 <ol class="arabic simple">
 <li><p><strong>Substitute <span class="math notranslate nohighlight">\(s=j\omega\)</span></strong>:</p></li>
 </ol>
@@ -1032,24 +1106,24 @@ G(s=\varepsilon e^{j\theta}) = \frac{\varepsilon e^{j\theta}+1}{\varepsilon e^{j
 \[
     \big|G(j\omega)\big|=\frac{\sqrt{64\omega^2+(200)^2}}{\sqrt{\big(70-\omega^2\big)^2+16\omega^2}}.
 \]</div>
-<p>Computing for <span class="math notranslate nohighlight">\(\omega\rightarrow0\)</span> and <span class="math notranslate nohighlight">\(\omega\rightarrow\infty\)</span> we have</p>
+<p>Evaluating the limits at <span class="math notranslate nohighlight">\(\omega=0\)</span> and <span class="math notranslate nohighlight">\(\omega\to\infty\)</span>, we obtain</p>
 <div class="math notranslate nohighlight">
 \[
-    \big|G(j\cdot0)\big|=\frac{\sqrt{200^2}}{\sqrt{70^2}}=2.85,\quad \big|G(j\cdot\omega\rightarrow\infty)\big|\rightarrow0.
+    \big|G(0)\big|=\frac{200}{70}=\frac{20}{7}\approx2.86,\qquad \lim_{\omega\to\infty}|G(j\omega)|=0.
 \]</div>
-<p>The last result holds since the denominator is dominant.</p>
-<p>Note that the roots of the denominator are complex, we cannot write the denominator in the form:</p>
+<p>The last result follows because the degree of the denominator exceeds that of the numerator.</p>
+<p>The denominator has complex-conjugate roots, so it cannot be factored over <span class="math notranslate nohighlight">\(\mathbb{R}\)</span> into the form</p>
 <div class="math notranslate nohighlight">
 \[
 (s + a)(s + b)
 \]</div>
-<p>which is a problem when expressing the phase of the transfer function, since a denominator of this form contributes specific phase shifts.</p>
-<p>Instead of computing a closed-form expression for the phase, we compute <span class="math notranslate nohighlight">\(G(j\omega)\)</span> as <span class="math notranslate nohighlight">\(s\rightarrow0\)</span> and <span class="math notranslate nohighlight">\(s\rightarrow\infty\)</span> and figure the phase.</p>
+<p>with real <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span>. We can instead compute the phase of the quadratic factor directly, taking its quadrant into account.</p>
+<p>Rather than deriving a complete phase expression at this stage, we evaluate <span class="math notranslate nohighlight">\(G(j\omega)\)</span> at <span class="math notranslate nohighlight">\(\omega=0\)</span> and as <span class="math notranslate nohighlight">\(\omega\to\infty\)</span> to determine its limiting directions.</p>
 <div class="math notranslate nohighlight">
 \[
     G(0)=-\frac{8\cdot25}{70}.
 \]</div>
-<p>This is a negative real number. The phase which corresponds to such a number is <span class="math notranslate nohighlight">\(-180^\circ\)</span>. for <span class="math notranslate nohighlight">\(s\rightarrow\infty\)</span> we do an asymptotic analysis, we only keep the dominant terms in the denominator and numerator:</p>
+<p>This is a negative real number, so we choose the initial phase <span class="math notranslate nohighlight">\(-180^\circ\)</span>. As <span class="math notranslate nohighlight">\(s\to\infty\)</span>, we carry out an asymptotic analysis by keeping only the dominant terms in the numerator and denominator:</p>
 <div class="math notranslate nohighlight">
 \[
     G(s)\underbrace{\approx}_{s\rightarrow\infty}\frac{8s}{s^2}=\frac{8}{s}.
@@ -1057,31 +1131,35 @@ G(s=\varepsilon e^{j\theta}) = \frac{\varepsilon e^{j\theta}+1}{\varepsilon e^{j
 <p>Clearly,</p>
 <div class="math notranslate nohighlight">
 \[
-    \angle \frac{8}{s}=-90^\circ,
+    \angle\frac{8}{j\omega}=-90^\circ,\qquad \omega&gt;0,
 \]</div>
 <p>so,</p>
 <div class="math notranslate nohighlight">
 \[
-    \angle G(j\omega\rightarrow\infty)=-90^\circ.
+    \lim_{\omega\to\infty}\angle G(j\omega)\equiv-90^\circ\pmod{360^\circ}.
 \]</div>
-<p>To summarize,</p>
+<p>With a continuous (unwrapped) phase starting at <span class="math notranslate nohighlight">\(-180^\circ\)</span>, the limiting phase is <span class="math notranslate nohighlight">\(-450^\circ\)</span>, equivalently <span class="math notranslate nohighlight">\(-90^\circ\)</span>. To summarize,</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}
-    \big|G(j\cdot0)\big|=2.85,\quad \angle G(j\cdot0)=-180^\circ,\\
-    \big|G(j\omega\rightarrow\infty)\big|=0,\quad \angle G(j\omega\rightarrow\infty)=-90^\circ.
+    \begin{aligned}
+        |G(0)|&amp;=\frac{20}{7}, &amp; \angle G(0)&amp;=-180^\circ,\\
+        \lim_{\omega\to\infty}|G(j\omega)|&amp;=0, &amp; \lim_{\omega\to\infty}\angle G(j\omega)&amp;=-450^\circ.
+    \end{aligned}
 \end{split}\]</div>
 <ol class="arabic simple" start="3">
 <li><p><strong>Curve Trend</strong>:</p></li>
 </ol>
-<p>We know that complex poles in the denominator contribute to a decrease in phase. The numerator will contribute an increase, but for <span class="math notranslate nohighlight">\(\omega\ll1\)</span>, the phase will decrease, so the phase decreases and the trend is clockwise.</p>
+<p>For positive frequencies, the numerator <span class="math notranslate nohighlight">\(8(-25+j\omega)\)</span> has continuous phase <span class="math notranslate nohighlight">\(-180^\circ-\tan^{-1}(\omega/25)\)</span>, which decreases from <span class="math notranslate nohighlight">\(-180^\circ\)</span> to <span class="math notranslate nohighlight">\(-270^\circ\)</span>. The denominator <span class="math notranslate nohighlight">\(70-\omega^2+4j\omega\)</span> has a phase that increases continuously from <span class="math notranslate nohighlight">\(0^\circ\)</span> to <span class="math notranslate nohighlight">\(180^\circ\)</span>. Since the denominator phase is subtracted, the total phase decreases continuously from <span class="math notranslate nohighlight">\(-180^\circ\)</span> to <span class="math notranslate nohighlight">\(-450^\circ\)</span>. Thus, the positive-frequency branch moves clockwise around the origin.</p>
 <ol class="arabic simple" start="4">
 <li><p><strong>Intersections with the Real Axis</strong>:</p></li>
 </ol>
-<p>Since computing <span class="math notranslate nohighlight">\(G(j\omega)\)</span> explicitly is complex, we decompose it into real and imaginary parts. The intersection with the real axis occurs where the imaginary part is zero:</p>
+<p>To find the intersections with the real axis, we decompose <span class="math notranslate nohighlight">\(G(j\omega)\)</span> into its real and imaginary parts. The intersection with the real axis occurs where the imaginary part is zero:</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}
+    \begin{aligned}
     G(j\omega)&amp;=\frac{8(j\omega-25)}{70-\omega^2+4j\omega}\cdot\frac{70-\omega^2-4j\omega}{70-\omega^2-4j\omega}\\
     &amp;=\frac{32\omega^2-200(70-\omega^2)}{(70-\omega^2)^2+16\omega^2}+j\frac{8\omega(70-\omega^2)+800\omega}{(70-\omega^2)^2+16\omega^2}.
+    \end{aligned}
 \end{split}\]</div>
 <p>Setting the imaginary part to zero:</p>
 <div class="math notranslate nohighlight">
@@ -1093,17 +1171,17 @@ G(s=\varepsilon e^{j\theta}) = \frac{\varepsilon e^{j\theta}+1}{\varepsilon e^{j
 \[
 \omega=0,\quad\omega=\pm\sqrt{170}.
 \]</div>
-<p>For <span class="math notranslate nohighlight">\(\omega = 0\)</span>, we already found the intersection where the Nyquist curve begins. The valid solution corresponds to the positive root (no such thing as a negative frequency), yielding an intersection on the positive real axis:</p>
+<p>For <span class="math notranslate nohighlight">\(\omega=0\)</span>, we already found the starting point on the negative real axis. Since we are constructing the positive-frequency branch, we now use <span class="math notranslate nohighlight">\(\omega=\sqrt{170}\)</span>. The negative-frequency point follows from conjugate symmetry. Substitution yields an intersection on the positive real axis:</p>
 <div class="math notranslate nohighlight">
 \[
 G(j\sqrt{170})=\frac{32\cdot(\sqrt{170})^2-200\big(70-(\sqrt{170})^2\big)}{\big(70-(\sqrt{170})^2\big)^2+16\cdot(\sqrt{170})^2}=2.
 \]</div>
-<p>That is, <span class="math notranslate nohighlight">\(\big|G(j\sqrt{170})\big|=2\)</span>, <span class="math notranslate nohighlight">\(\angle G(j\sqrt{170})=0^\circ\)</span>.</p>
+<p>That is, <span class="math notranslate nohighlight">\(|G(j\sqrt{170})|=2\)</span>, with unwrapped phase <span class="math notranslate nohighlight">\(-360^\circ\)</span> (equivalently, <span class="math notranslate nohighlight">\(0^\circ\)</span>).</p>
 <p>We can now draw the Nyquist plot:</p>
-<figure class="align-default" id="id8">
+<figure class="align-default" id="fig-r6-ex4-nominal">
 <a class="reference internal image-reference" href="_images/r6_ex4_nyquist1.png"><img alt="_images/r6_ex4_nyquist1.png" src="_images/r6_ex4_nyquist1.png" style="width: 70%;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 30 </span><span class="caption-text">Nyquist Plot of <span class="math notranslate nohighlight">\(G(s)=\frac{8(s-25)}{s^2+4s+70}\)</span>.</span><a class="headerlink" href="#id8" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 30 </span><span class="caption-text">Nyquist plot of <span class="math notranslate nohighlight">\(G(s)=\frac{8(s-25)}{s^2+4s+70}\)</span>.</span><a class="headerlink" href="#fig-r6-ex4-nominal" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>We now move on to stability. The poles of <span class="math notranslate nohighlight">\(G(s)\)</span> are</p>
@@ -1111,65 +1189,73 @@ G(j\sqrt{170})=\frac{32\cdot(\sqrt{170})^2-200\big(70-(\sqrt{170})^2\big)}{\big(
 \[
     s^2+4s+70=0\rightarrow s=-2\pm j\sqrt{66}.
 \]</div>
-<p>There are no poles in the right half plane, so <span class="math notranslate nohighlight">\(P=0\)</span>. We have</p>
+<p>There are no poles in the right half-plane, so <span class="math notranslate nohighlight">\(P=0\)</span>. We have</p>
 <div class="math notranslate nohighlight">
 \[
     N=P-Z\rightarrow Z=P-N=-N.
 \]</div>
-<p>We have one clockwise rotation around <span class="math notranslate nohighlight">\(-1\)</span>, so <span class="math notranslate nohighlight">\(-N=1\)</span>, and we have</p>
+<p>The curve has one clockwise encirclement of <span class="math notranslate nohighlight">\(-1\)</span>, so <span class="math notranslate nohighlight">\(N=-1\)</span>. Therefore,</p>
 <div class="math notranslate nohighlight">
 \[
     Z=1,
 \]</div>
-<p>and the system is not stable. Now, assume we add gain <span class="math notranslate nohighlight">\(k&gt;0\)</span>. The Nyquist plot will be:</p>
-<figure class="align-default" id="id9">
+<p>and the system is unstable for <span class="math notranslate nohighlight">\(k=1\)</span>. Now suppose we multiply the open-loop transfer function by a positive gain <span class="math notranslate nohighlight">\(k\)</span>:</p>
+<figure class="align-default" id="fig-r6-ex4-positive-gain">
 <a class="reference internal image-reference" href="_images/r6_ex4_nyquistk.png"><img alt="_images/r6_ex4_nyquistk.png" src="_images/r6_ex4_nyquistk.png" style="width: 70%;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 31 </span><span class="caption-text">Nyquist Plot of <span class="math notranslate nohighlight">\(kG(s)=k\frac{8(s-25)}{s^2+4s+70}\)</span>.</span><a class="headerlink" href="#id9" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 31 </span><span class="caption-text">Nyquist plot of <span class="math notranslate nohighlight">\(kG(s)=k\frac{8(s-25)}{s^2+4s+70}\)</span>.</span><a class="headerlink" href="#fig-r6-ex4-positive-gain" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
-<p>If <span class="math notranslate nohighlight">\(k&gt;1\)</span>, the gain <span class="math notranslate nohighlight">\(k\)</span> will increase the distance of the intersection points from the origin. If <span class="math notranslate nohighlight">\(0&lt;k&lt;1\)</span>, the gain will decrease the intersection points to the origin. We want no rotation around <span class="math notranslate nohighlight">\(-1\)</span>. For <span class="math notranslate nohighlight">\(k=\frac{1}{2.85}\)</span>, we obtain:</p>
-<figure class="align-default" id="id10">
+<p>The negative real-axis intersection of <span class="math notranslate nohighlight">\(kG(s)\)</span> is <span class="math notranslate nohighlight">\(-20k/7\)</span>. If <span class="math notranslate nohighlight">\(k&gt;1\)</span>, the curve expands away from the origin; if <span class="math notranslate nohighlight">\(0&lt;k&lt;1\)</span>, it contracts towards the origin. We want no encirclements of <span class="math notranslate nohighlight">\(-1\)</span>. The exact positive-gain stability boundary is determined by</p>
+<div class="math notranslate nohighlight">
+\[
+    -\frac{20k}{7}=-1\quad\Longrightarrow\quad k=\frac{7}{20}.
+\]</div>
+<p>The following figure illustrates the curve near this boundary:</p>
+<figure class="align-default" id="fig-r6-ex4-positive-boundary">
 <a class="reference internal image-reference" href="_images/r6_ex4_nyquist_verge.png"><img alt="_images/r6_ex4_nyquist_verge.png" src="_images/r6_ex4_nyquist_verge.png" style="width: 70%;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 32 </span><span class="caption-text">Nyquist Plot of <span class="math notranslate nohighlight">\(\frac{1}{2.85}\cdot G(s)=\frac{1}{2.85}\cdot\frac{8(s-25)}{s^2+4s+70}\)</span>.</span><a class="headerlink" href="#id10" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 32 </span><span class="caption-text">Nyquist plot near the positive-gain stability boundary <span class="math notranslate nohighlight">\(k=7/20\)</span> (the original figure uses the rounded approximation <span class="math notranslate nohighlight">\(k=1/2.85\)</span>).</span><a class="headerlink" href="#fig-r6-ex4-positive-boundary" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
-<p>Note that in this case, the Nyquist plot crosses the point <span class="math notranslate nohighlight">\(-1\)</span>. This implies the closed-loop system is on the verge of stability (but is not stable). As we decrease <span class="math notranslate nohighlight">\(k\)</span>, the intersection point will go towards the origin, and there will be no rotation around <span class="math notranslate nohighlight">\(-1\)</span>. This implies that if <span class="math notranslate nohighlight">\(k&gt;0\)</span>, the closed-loop system is stable for</p>
+<p>At the exact boundary <span class="math notranslate nohighlight">\(k=7/20\)</span>, the Nyquist plot passes through <span class="math notranslate nohighlight">\(-1\)</span> at <span class="math notranslate nohighlight">\(\omega=0\)</span>, so the closed-loop system has a pole at the origin and is not asymptotically stable. For smaller positive gains, the curve contracts towards the origin and there are no encirclements of <span class="math notranslate nohighlight">\(-1\)</span>. For larger positive gains, there is one clockwise encirclement. Thus, among positive gains, the system is stable for</p>
 <div class="math notranslate nohighlight">
 \[
-    0&lt;k&lt;\frac{1}{2.85}.
+    0&lt;k&lt;\frac{7}{20}.
 \]</div>
-<p>If we take  <span class="math notranslate nohighlight">\(-k\)</span>, we obtain:</p>
-<figure class="align-default" id="id11">
+<p>For negative gains, the Nyquist curve is rotated by <span class="math notranslate nohighlight">\(180^\circ\)</span> around the origin and scaled by <span class="math notranslate nohighlight">\(|k|\)</span>. The negative-gain case is illustrated below:</p>
+<figure class="align-default" id="fig-r6-ex4-negative-gain">
 <a class="reference internal image-reference" href="_images/r6_ex4_nyquist_negative_k.png"><img alt="_images/r6_ex4_nyquist_negative_k.png" src="_images/r6_ex4_nyquist_negative_k.png" style="width: 70%;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 33 </span><span class="caption-text">Nyquist Plot of <span class="math notranslate nohighlight">\(-kG(s)=-k\frac{8(s-25)}{s^2+4s+70}\)</span>.</span><a class="headerlink" href="#id11" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 33 </span><span class="caption-text">Nyquist plot of <span class="math notranslate nohighlight">\(kG(s)\)</span> for a negative gain <span class="math notranslate nohighlight">\(k\)</span>.</span><a class="headerlink" href="#fig-r6-ex4-negative-gain" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
-<p>Note that the Nyquist is rotated with respect to the imaginary axis, but the phase tendency is the same. If we take <span class="math notranslate nohighlight">\(k=\frac{1}{2}\)</span>, we exactly cross the point <span class="math notranslate nohighlight">\(-1\)</span>:</p>
-<figure class="align-default" id="id12">
+<p>The direction of traversal is unchanged. Since the positive real-axis intersection of <span class="math notranslate nohighlight">\(G(s)\)</span> is <span class="math notranslate nohighlight">\(2\)</span>, the negative real-axis intersection of <span class="math notranslate nohighlight">\(kG(s)\)</span> for <span class="math notranslate nohighlight">\(k&lt;0\)</span> is <span class="math notranslate nohighlight">\(2k\)</span>. The negative-gain stability boundary is given by</p>
+<div class="math notranslate nohighlight">
+\[
+    2k=-1\quad\Longrightarrow\quad k=-\frac12.
+\]</div>
+<p>The following figure illustrates this boundary:</p>
+<figure class="align-default" id="fig-r6-ex4-negative-boundary">
 <a class="reference internal image-reference" href="_images/r6_ex4_nyquist_negative_k_half.png"><img alt="_images/r6_ex4_nyquist_negative_k_half.png" src="_images/r6_ex4_nyquist_negative_k_half.png" style="width: 70%;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 34 </span><span class="caption-text">Nyquist Plot of <span class="math notranslate nohighlight">\(-\frac{1}{2}\cdot G(s)=-\frac{1}{2}\cdot\frac{8(s-25)}{s^2+4s+70}\)</span>.</span><a class="headerlink" href="#id12" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 34 </span><span class="caption-text">Nyquist plot of <span class="math notranslate nohighlight">\(-\frac{1}{2}\cdot G(s)=-\frac{1}{2}\cdot\frac{8(s-25)}{s^2+4s+70}\)</span>.</span><a class="headerlink" href="#fig-r6-ex4-negative-boundary" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
-<center>
-<a href="https://mybinder.org/v2/gh/Omrid1994/intro_to_control_recs/main?urlpath=voila/render/nyquist_slider.ipynb" target="_blank">
-    <button style="font-size:18px; padding:10px 20px; background-color:#0078D4; color:white; border:none; border-radius:5px; cursor:pointer;">
-        🚀 Click to Open Interactive Nyquist Plot
-    </button>
+<div style="text-align:center;">
+<a href="https://mybinder.org/v2/gh/Omrid1994/intro_to_control_recs/main?urlpath=voila/render/nyquist_slider.ipynb" target="_blank" rel="noopener noreferrer" style="display:inline-block; font-size:18px; padding:10px 20px; background-color:#0078D4; color:white; border:none; border-radius:5px; text-decoration:none; cursor:pointer;">
+    🚀 Click to Open Interactive Nyquist Plot
 </a>
-</center>
-<p>Again, since the Nyquist crosses <span class="math notranslate nohighlight">\(-1\)</span> the closed-loop system will be on the verge of stability (but not stable). As we decrease <span class="math notranslate nohighlight">\(k\)</span> the intersection moves closer to the origin, so there will be no rotations around <span class="math notranslate nohighlight">\(-1\)</span> and the closed-loop system will be stable. So we have</p>
+</div>
+<p>At <span class="math notranslate nohighlight">\(k=-1/2\)</span>, the curve passes through <span class="math notranslate nohighlight">\(-1\)</span> at <span class="math notranslate nohighlight">\(\omega=\pm\sqrt{170}\)</span>, so the system has purely imaginary characteristic roots. For <span class="math notranslate nohighlight">\(-1/2&lt;k&lt;0\)</span>, the absolute gain is smaller, the curve contracts towards the origin, and there are no encirclements of <span class="math notranslate nohighlight">\(-1\)</span>. For <span class="math notranslate nohighlight">\(k&lt;-1/2\)</span>, the curve makes two clockwise encirclements of <span class="math notranslate nohighlight">\(-1\)</span>, so the closed-loop system is unstable. Hence the stable negative gains satisfy</p>
 <div class="math notranslate nohighlight">
 \[
-    -\frac{1}{2}&lt;k&lt;0.
+    -\frac12&lt;k&lt;0.
 \]</div>
-<p>Combining both cases, we have that the closed-loop system is stable for</p>
+<p>When <span class="math notranslate nohighlight">\(k=0\)</span>, the plant has only left-half-plane poles and the feedback interconnection remains internally stable. Combining all cases, the exact stability range is</p>
 <div class="math notranslate nohighlight">
 \[
-    -\frac{1}{2}&lt;k&lt;\frac{1}{2.85}.
+    \boxed{-\frac12&lt;k&lt;\frac7{20}.}
 \]</div>
 </section>
 </section>
@@ -1241,29 +1327,31 @@ G(j\sqrt{170})=\frac{32\cdot(\sqrt{170})^2-200\big(70-(\sqrt{170})^2\big)}{\big(
   <nav class="bd-toc-nav page-toc">
     <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#nyquist-plot">Nyquist Plot</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reminder-cauchys-principle">Reminder – Cauchy’s Principle</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reminder-cauchys-argument-principle">Reminder – Cauchy’s Argument Principle</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example">Example</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-nyquist-contour">The Nyquist contour</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#why-is-it-sufficient-to-plot-g-j-omega-for-omega-in-0-infty">Why is it sufficient to plot <span class="math notranslate nohighlight">\(G(j\omega)\)</span> for <span class="math notranslate nohighlight">\(\omega\in[0,\infty)\)</span>?</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#magnitude-function-of-a-transfer-function">Magnitude Function of a Transfer Function</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#phase-function-of-a-transform-function">Phase Function of a Transform Function</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#phase-function-of-a-transfer-function">Phase Function of a Transfer Function</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#nyquist-plot-drawing-rules">Nyquist Plot Drawing Rules</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#stability-condition">Stability Condition</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-1">Exercise 1</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#solution">Solution</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#affect-of-gain-on-the-nyquist-plot">Affect of Gain on the Nyquist Plot</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#effect-of-gain-on-the-nyquist-plot">Effect of Gain on the Nyquist Plot</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Example</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-2">Exercise 2</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Solution</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Solution</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#nyquist-plot-of-a-transfer-function-with-imaginary-poles">Nyquist Plot of a Transfer Function with Imaginary Poles</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#nyquist-plot-of-a-transfer-function-with-imaginary-axis-poles">Nyquist Plot of a Transfer Function with Imaginary-Axis Poles</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-3">Exercise 3</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">Solution</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-4">Exercise 4</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">Solution</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-4">Exercise - 4</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">Solution</a></li>
 </ul>
 </li>
 </ul>
