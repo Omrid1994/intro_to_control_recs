@@ -34,9 +34,9 @@
     <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=a3416100" />
     <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=13237357" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css?v=be8a1c11" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
-    <link rel="stylesheet" type="text/css" href="_static/proof.css" />
+    <link rel="stylesheet" type="text/css" href="_static/proof.css?v=b4b7a797" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
   
   <!-- So that users can add custom icons -->
@@ -551,7 +551,7 @@ D\in \mathbb{R}^{p\times m}.
 </a>
 </center>
 <div class="proof remark admonition" id="remark-0">
-<p class="admonition-title"><span class="caption-number">Remark 22 </span></p>
+<p class="admonition-title"><span class="caption-number">Remark 25 </span></p>
 <section class="remark-content" id="proof-content">
 <p>Note that <span class="math notranslate nohighlight">\(\vec{x}(t)\xrightarrow{t\rightarrow\infty}0\)</span> if and only if <span class="math notranslate nohighlight">\(a_{11}&lt;0\)</span> and <span class="math notranslate nohighlight">\(a_{22}&lt;0\)</span>. This implies that an LTI system is asymptotically stable if and only if <span class="math notranslate nohighlight">\(\text{Re}(\lambda)&lt;0\)</span> for all <span class="math notranslate nohighlight">\(\lambda\in\sigma(A)\)</span>.</p>
 </section>
@@ -620,7 +620,7 @@ Then <span class="math notranslate nohighlight">\((A,C)\)</span> is observable i
         \end{bmatrix}=n,\text{ for any }\lambda\in\sigma(A).\end{split}\]</div>
 </section>
 </div><div class="proof remark admonition" id="remark-5">
-<p class="admonition-title"><span class="caption-number">Remark 23 </span></p>
+<p class="admonition-title"><span class="caption-number">Remark 26 </span></p>
 <section class="remark-content" id="proof-content">
 <p>Notice that the above tests depend only on the matrices <span class="math notranslate nohighlight">\( A \)</span> and <span class="math notranslate nohighlight">\( C \)</span>. Therefore, controllability is a property of the pair <span class="math notranslate nohighlight">\( (A, C) \)</span>. Since <span class="math notranslate nohighlight">\( A \)</span> and <span class="math notranslate nohighlight">\( C \)</span> are constant matrices in time-invariant systems, the controllability property does not change over time. If a system is controllable at a certain time, it is controllable at all times.</p>
 </section>
@@ -631,10 +631,10 @@ Then <span class="math notranslate nohighlight">\((A,C)\)</span> is observable i
 <figure class="align-default" id="fig-r8-ex1-fig">
 <a class="reference internal image-reference" href="_images/ex1fig.png"><img alt="_images/ex1fig.png" src="_images/ex1fig.png" style="width: 85%;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 39 </span><span class="caption-text">Water Level Control System.</span><a class="headerlink" href="#fig-r8-ex1-fig" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 47 </span><span class="caption-text">Water Level Control System.</span><a class="headerlink" href="#fig-r8-ex1-fig" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
-<p>Here <a class="reference internal" href="#fig-r8-ex1-fig"><span class="std std-numref">Fig. 39</span></a> describes a water level control system for two water tanks using inlet flow rates. The water levels are <span class="math notranslate nohighlight">\(h_1\)</span> and <span class="math notranslate nohighlight">\(h_2\)</span>. The inlet flow rates are <span class="math notranslate nohighlight">\(q_1\)</span> and <span class="math notranslate nohighlight">\(q_2\)</span>. We know that:
+<p>Here <a class="reference internal" href="#fig-r8-ex1-fig"><span class="std std-numref">Fig. 47</span></a> describes a water level control system for two water tanks using inlet flow rates. The water levels are <span class="math notranslate nohighlight">\(h_1\)</span> and <span class="math notranslate nohighlight">\(h_2\)</span>. The inlet flow rates are <span class="math notranslate nohighlight">\(q_1\)</span> and <span class="math notranslate nohighlight">\(q_2\)</span>. We know that:
 Cross-sectional areas of the tanks:</p>
 <div class="math notranslate nohighlight">
 \[
@@ -1012,7 +1012,7 @@ If <span class="math notranslate nohighlight">\(c_2=0\)</span>, then</p>
 \]</div>
 <p>Clearly if <span class="math notranslate nohighlight">\(c_1=0\)</span> or <span class="math notranslate nohighlight">\(c_2=0\)</span>, then <span class="math notranslate nohighlight">\(\det(\mathcal{O})=0\)</span> and the system is not observable.</p>
 <div class="proof remark admonition" id="remark-6">
-<p class="admonition-title"><span class="caption-number">Remark 24 </span></p>
+<p class="admonition-title"><span class="caption-number">Remark 27 </span></p>
 <section class="remark-content" id="proof-content">
 <p>If <span class="math notranslate nohighlight">\(A\)</span> is an invertible diagonal matrix, <span class="math notranslate nohighlight">\(C\)</span> is a vector (the system is SISO/MIMO), we can know of the system is observable by observing <span class="math notranslate nohighlight">\(C\)</span>. If <span class="math notranslate nohighlight">\(C\)</span> has a zero element, then the system is not observable.</p>
 </section>

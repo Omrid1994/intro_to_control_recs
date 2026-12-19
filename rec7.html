@@ -34,9 +34,9 @@
     <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=a3416100" />
     <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=13237357" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css?v=be8a1c11" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
-    <link rel="stylesheet" type="text/css" href="_static/proof.css" />
+    <link rel="stylesheet" type="text/css" href="_static/proof.css?v=b4b7a797" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
   
   <!-- So that users can add custom icons -->
@@ -390,17 +390,19 @@
                 <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gain-and-phase-margins">Gain and Phase Margins</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#definitions">Definitions</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise">Exercise</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-1">Exercise 1</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#solution">Solution</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#phase-lead-controller">Phase Lead Controller</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">Exercise</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">Solution</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#designing-a-lead-controller">Designing a lead controller</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-2">Exercise 2</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Solution</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#drawing-nyquist-from-a-bode-plot">Drawing Nyquist from a Bode Plot</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">Exercise</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-3">Exercise 3</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Solution</a></li>
 </ul>
 </li>
 </ul>
@@ -418,195 +420,234 @@
 <h1>Introduction to Control – Recitation 7<a class="headerlink" href="#introduction-to-control-recitation-7" title="Link to this heading">#</a></h1>
 <section id="gain-and-phase-margins">
 <h2>Gain and Phase Margins<a class="headerlink" href="#gain-and-phase-margins" title="Link to this heading">#</a></h2>
-<p>Recall that the denominator of the closed-loop transfer function is:</p>
+<p>The gain margin and the phase margin are measures of <strong>relative stability</strong>. For a nominally stable unity negative-feedback system, they indicate how much the gain or phase of the open-loop transfer function <span class="math notranslate nohighlight">\(G(s)=C(s)P(s)\)</span> can change before the closed-loop system reaches a stability boundary.</p>
+<p>Recall that the closed-loop transfer function is</p>
 <div class="math notranslate nohighlight">
 \[
-    1 + G(j\omega).
+    T(s)=\frac{G(s)}{1+G(s)}.
 \]</div>
-<p>The system will be unstable if there exists a value of <span class="math notranslate nohighlight">\(\omega\)</span> such that <span class="math notranslate nohighlight">\(1+G(j\omega) = 0\)</span>. Therefore, the system is unstable for values <span class="math notranslate nohighlight">\(\omega\)</span> where:</p>
+<p>By the Nyquist criterion, the critical point in the <span class="math notranslate nohighlight">\(G\)</span>-plane is <span class="math notranslate nohighlight">\(-1\)</span>. If the Nyquist plot passes through this point at a frequency <span class="math notranslate nohighlight">\(\omega\)</span>, then</p>
 <div class="math notranslate nohighlight">
-\[
-G(j\omega) = -1.
-\]</div>
-<p>Since we are dealing with complex numbers, this means that both the magnitude and phase of <span class="math notranslate nohighlight">\(G(j\omega)\)</span> must satisfy:</p>
-<div class="math notranslate nohighlight">
-\[
-|G(j\omega)| = 1, \quad \angle G(j\omega) = -180^\circ.
-\]</div>
-<p>If there exists a frequency <span class="math notranslate nohighlight">\(\omega\)</span> where the system has this gain and phase, the system will be unstable at that frequency. How does this manifest in the Bode diagram?</p>
-</section>
-<section id="definitions">
-<h2>Definitions<a class="headerlink" href="#definitions" title="Link to this heading">#</a></h2>
-<div class="proof definition admonition" id="definition-0">
-<p class="admonition-title"><span class="caption-number">Definition 3 </span></p>
-<section class="definition-content" id="proof-content">
-<p>The <strong>gain crossover frequency</strong> is a number <span class="math notranslate nohighlight">\(\omega_g&gt;0\)</span> such that</p>
-<div class="math notranslate nohighlight" id="equation-eq-gain-crossover">
-<span class="eqno">(25)<a class="headerlink" href="#equation-eq-gain-crossover" title="Link to this equation">#</a></span>\[        |G(j\omega_g)|=1.\]</div>
-<p>Or equivocally, a number <span class="math notranslate nohighlight">\(\omega_g&gt;0\)</span> such that</p>
-<div class="math notranslate nohighlight">
-\[
-    |G(j\omega_g)|=0\;dB.
-\]</div>
-</section>
-</div><div class="proof definition admonition" id="definition-1">
-<p class="admonition-title"><span class="caption-number">Definition 4 </span></p>
-<section class="definition-content" id="proof-content">
-<p>If <span class="math notranslate nohighlight">\(\omega_g\)</span> is unique, then the <strong>phase margin</strong> is</p>
-<div class="math notranslate nohighlight" id="equation-eq-phase-margin">
-<span class="eqno">(26)<a class="headerlink" href="#equation-eq-phase-margin" title="Link to this equation">#</a></span>\[    \varphi_m=\arg\big(G(j\omega_g)\big)-(-180^\circ).\]</div>
-</section>
-</div><div class="proof remark admonition" id="remark-2">
+\[\begin{split}
+    G(j\omega)=-1
+    \quad\Longleftrightarrow\quad
+    \begin{cases}
+        |G(j\omega)|=1,\\
+        \angle G(j\omega)=-180^\circ\pmod{360^\circ}.
+    \end{cases}
+\end{split}\]</div>
+<p>In this case, <span class="math notranslate nohighlight">\(1+G(j\omega)=0\)</span>, so <span class="math notranslate nohighlight">\(T(s)\)</span> has a pole on the imaginary axis and is not asymptotically stable. The gain and phase margins measure how far the frequency response is from satisfying these two conditions simultaneously.</p>
+<p>A Nyquist plot need not pass through <span class="math notranslate nohighlight">\(-1\)</span> for the closed-loop system to be unstable. The complete stability test is the Nyquist criterion; the margins describe the proximity to a stability boundary under changes in gain or phase and are not, in general, a substitute for that criterion.</p>
+<div class="proof remark admonition" id="remark-0">
 <p class="admonition-title"><span class="caption-number">Remark 18 </span></p>
 <section class="remark-content" id="proof-content">
-<p>The phase margin is the distance in the phase plot of the Bode diagram, between the phase at <span class="math notranslate nohighlight">\(\omega_g\)</span> and the phase <span class="math notranslate nohighlight">\(-180^\circ\)</span>.</p>
+<p>The magnitude plot of the Bode diagram expresses the gain in decibels (dB):</p>
+<div class="math notranslate nohighlight">
+\[
+    \text{gain in dB}=20\log_{10}(\text{linear gain}).
+\]</div>
+<p>In particular, a unit gain corresponds to <span class="math notranslate nohighlight">\(0\,\mathrm{dB}\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[
+    20\log_{10}(1)=0.
+\]</div>
+<p>Thus, crossing the horizontal line at <span class="math notranslate nohighlight">\(0\,\mathrm{dB}\)</span> in the magnitude plot corresponds to crossing the unit circle in the Nyquist plot.</p>
 </section>
-</div><div class="proof definition admonition" id="definition-3">
-<p class="admonition-title"><span class="caption-number">Definition 5 </span></p>
+</div></section>
+<section id="definitions">
+<h2>Definitions<a class="headerlink" href="#definitions" title="Link to this heading">#</a></h2>
+<div class="proof definition admonition" id="definition-1">
+<p class="admonition-title"><span class="caption-number">Definition 3 </span></p>
 <section class="definition-content" id="proof-content">
-<p>The <strong>phase crossover frequency</strong> is a number <span class="math notranslate nohighlight">\(\omega_c&gt;0\)</span> such that</p>
-<div class="math notranslate nohighlight" id="equation-eq-phase-crossover">
-<span class="eqno">(27)<a class="headerlink" href="#equation-eq-phase-crossover" title="Link to this equation">#</a></span>\[        \angle G(j\omega_c)=-180^\circ.\]</div>
+<p>The <strong>gain crossover frequency</strong> is a frequency <span class="math notranslate nohighlight">\(\omega_g&gt;0\)</span> such that</p>
+<div class="math notranslate nohighlight" id="equation-eq-gain-crossover">
+<span class="eqno">(25)<a class="headerlink" href="#equation-eq-gain-crossover" title="Link to this equation">#</a></span>\[    |G(j\omega_g)|=1.\]</div>
+<p>Equivalently,</p>
+<div class="math notranslate nohighlight">
+\[
+    20\log_{10}|G(j\omega_g)|=0\,\mathrm{dB}.
+\]</div>
 </section>
-</div><div class="proof definition admonition" id="definition-4">
-<p class="admonition-title"><span class="caption-number">Definition 6 </span></p>
+</div><div class="proof definition admonition" id="definition-2">
+<p class="admonition-title"><span class="caption-number">Definition 4 </span></p>
 <section class="definition-content" id="proof-content">
-<p>If <span class="math notranslate nohighlight">\(\omega_c\)</span> is unique, then the <strong>gain margin</strong> (in dB) is</p>
-<div class="math notranslate nohighlight" id="equation-eq-gain-margin">
-<span class="eqno">(28)<a class="headerlink" href="#equation-eq-gain-margin" title="Link to this equation">#</a></span>\[    \text{GM}_{dB}=-20\log_{10}\big(|G(j\omega_c)|\big).\]</div>
+<p>If <span class="math notranslate nohighlight">\(\omega_g\)</span> is unique, then the <strong>phase margin</strong> (for the continuous phase branch measured relative to <span class="math notranslate nohighlight">\(-180^\circ\)</span>) is</p>
+<div class="math notranslate nohighlight" id="equation-eq-phase-margin">
+<span class="eqno">(26)<a class="headerlink" href="#equation-eq-phase-margin" title="Link to this equation">#</a></span>\[    \varphi_m=180^\circ+\angle G(j\omega_g).\]</div>
 </section>
-</div><div class="proof remark admonition" id="remark-5">
+</div><div class="proof remark admonition" id="remark-3">
 <p class="admonition-title"><span class="caption-number">Remark 19 </span></p>
 <section class="remark-content" id="proof-content">
-<p>The gain margin is the distance in the magnitude plot of the Bode diagram, between the gain <span class="math notranslate nohighlight">\(0\)</span> and the gain at <span class="math notranslate nohighlight">\(\omega_c\)</span>.</p>
+<p>The phase margin is the signed difference between the phase at <span class="math notranslate nohighlight">\(\omega_g\)</span> and <span class="math notranslate nohighlight">\(-180^\circ\)</span>. A positive phase margin is the amount of additional phase lag required to bring that point to <span class="math notranslate nohighlight">\(-1\)</span> without changing its magnitude. A negative value means that the phase is already below <span class="math notranslate nohighlight">\(-180^\circ\)</span> on the chosen phase branch.</p>
 </section>
-</div><p>Essentially, the gain margin tells us how much gain variation is allowed before instability occurs at the phase crossover frequency, and the phase margin tells us how much phase variation is allowed before instability occurs at the gain crossover frequency.</p>
-<figure class="align-default" id="fig-r6-ex3">
+</div><div class="proof definition admonition" id="definition-4">
+<p class="admonition-title"><span class="caption-number">Definition 5 </span></p>
+<section class="definition-content" id="proof-content">
+<p>A <strong>phase crossover frequency</strong> is a frequency <span class="math notranslate nohighlight">\(\omega_c&gt;0\)</span> such that</p>
+<div class="math notranslate nohighlight" id="equation-eq-phase-crossover">
+<span class="eqno">(27)<a class="headerlink" href="#equation-eq-phase-crossover" title="Link to this equation">#</a></span>\[    \angle G(j\omega_c)=-180^\circ\pmod{360^\circ}.\]</div>
+<p>In the following margin exercises, we consider the phase crossing at <span class="math notranslate nohighlight">\(-180^\circ\)</span>.</p>
+</section>
+</div><div class="proof definition admonition" id="definition-5">
+<p class="admonition-title"><span class="caption-number">Definition 6 </span></p>
+<section class="definition-content" id="proof-content">
+<p>If <span class="math notranslate nohighlight">\(\omega_c\)</span> is unique, then the <strong>gain margin</strong> is the factor by which the open-loop gain must be multiplied to move <span class="math notranslate nohighlight">\(G(j\omega_c)\)</span> to <span class="math notranslate nohighlight">\(-1\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[
+    \mathrm{GM}=\frac{1}{|G(j\omega_c)|}.
+\]</div>
+<p>The gain margin in dB is</p>
+<div class="math notranslate nohighlight" id="equation-eq-gain-margin">
+<span class="eqno">(28)<a class="headerlink" href="#equation-eq-gain-margin" title="Link to this equation">#</a></span>\[    \mathrm{GM}_{\mathrm{dB}}=-20\log_{10}|G(j\omega_c)|.\]</div>
+</section>
+</div><div class="proof remark admonition" id="remark-6">
+<p class="admonition-title"><span class="caption-number">Remark 20 </span></p>
+<section class="remark-content" id="proof-content">
+<p>The gain margin in dB is the signed difference between <span class="math notranslate nohighlight">\(0\,\mathrm{dB}\)</span> and the magnitude in dB at <span class="math notranslate nohighlight">\(\omega_c\)</span>. A positive value corresponds to a gain increase, and a negative value corresponds to a gain decrease to reach the critical point. If there is no phase crossover, there is no finite gain margin associated with such a crossing; in the usual stable case with no other gain-induced stability boundary, we say that the gain margin is infinite.</p>
+</section>
+</div><p>In the Nyquist plot, <span class="math notranslate nohighlight">\(G(j\omega_g)\)</span> lies on the unit circle, whereas <span class="math notranslate nohighlight">\(G(j\omega_c)\)</span> lies on the negative real axis. A pure gain change scales the Nyquist curve radially, and a phase change rotates the affected frequency-response points. The margins quantify the corresponding changes needed to reach <span class="math notranslate nohighlight">\(-1\)</span>. With multiple crossover frequencies, the relevant margins must be examined at all crossings, and the Nyquist criterion must be used to determine stability.</p>
+<figure class="align-default" id="fig-rec7-gain-phase-margin">
 <a class="reference internal image-reference" href="_images/gain_phase_margin.svg"><img alt="_images/gain_phase_margin.svg" src="_images/gain_phase_margin.svg" style="width: 80%;" /></a>
+<figcaption>
+<p><span class="caption-number">Fig. 35 </span><span class="caption-text">Gain and phase margins in the Bode diagram.</span><a class="headerlink" href="#fig-rec7-gain-phase-margin" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p><strong>Solution Steps</strong></p>
 <ol class="arabic simple">
-<li><p>Compute the magnitude function and phase function of <span class="math notranslate nohighlight">\(G(j\omega)\)</span>, <span class="math notranslate nohighlight">\(|G(j\omega)|\)</span>, <span class="math notranslate nohighlight">\(\angle G(j\omega)\)</span>.</p></li>
+<li><p>Compute the magnitude <span class="math notranslate nohighlight">\(|G(j\omega)|\)</span> and phase <span class="math notranslate nohighlight">\(\angle G(j\omega)\)</span> of the open-loop transfer function.</p></li>
 <li><p>Find the gain crossover frequency using <a class="reference internal" href="#equation-eq-gain-crossover">(25)</a>.</p></li>
-<li><p>Find phase margin using <a class="reference internal" href="#equation-eq-phase-margin">(26)</a>.</p></li>
-<li><p>Find phase crossover frequency using <a class="reference internal" href="#equation-eq-phase-crossover">(27)</a>.</p></li>
-<li><p>Find gain margin using <a class="reference internal" href="#equation-eq-gain-margin">(28)</a>.</p></li>
+<li><p>Find the phase margin using <a class="reference internal" href="#equation-eq-phase-margin">(26)</a>.</p></li>
+<li><p>Find the phase crossover frequency using <a class="reference internal" href="#equation-eq-phase-crossover">(27)</a>.</p></li>
+<li><p>Find the gain margin using <a class="reference internal" href="#equation-eq-gain-margin">(28)</a>.</p></li>
 </ol>
-<section id="exercise">
-<h3>Exercise<a class="headerlink" href="#exercise" title="Link to this heading">#</a></h3>
-<p>Given the controller:</p>
+<section id="exercise-1">
+<h3>Exercise 1<a class="headerlink" href="#exercise-1" title="Link to this heading">#</a></h3>
+<p>Given the controller</p>
 <div class="math notranslate nohighlight">
 \[
-C(s) = 40,
+    C(s)=40,
 \]</div>
 <p>and the plant</p>
 <div class="math notranslate nohighlight">
 \[
-    P(s)=\frac{1}{s(s+3)(s+1)}.
+    P(s)=\frac{1}{s(s+3)(s+1)},
 \]</div>
-<p>Find the gain and phase margins of the closed-loop system.</p>
+<p>find the gain and phase margins of the unity negative-feedback system.</p>
 </section>
 <section id="solution">
 <h3>Solution<a class="headerlink" href="#solution" title="Link to this heading">#</a></h3>
-<p>we need to determine the phase and gain margins of the system.</p>
-<ol class="arabic simple">
-<li><p><strong>Finding the Magnitude and Argument</strong>:</p></li>
-</ol>
-<p>In our case</p>
+<p><strong>1. Finding the magnitude and phase</strong></p>
+<p>In our case,</p>
 <div class="math notranslate nohighlight">
 \[
     G(j\omega)=C(j\omega)P(j\omega)=\frac{40}{j\omega(j\omega+3)(j\omega+1)}.
 \]</div>
-<p>We start by deriving the expressions for the magnitude and phase:</p>
+<p>We start by deriving the expressions for the magnitude and phase, for <span class="math notranslate nohighlight">\(\omega&gt;0\)</span>:</p>
 <div class="math notranslate nohighlight">
 \[
-	|G(j\omega)| = \frac{40}{\omega\sqrt{(\omega^2+9)(\omega^2+1)}}.
+    |G(j\omega)|=\frac{40}{\omega\sqrt{(\omega^2+9)(\omega^2+1)}}.
 \]</div>
 <div class="math notranslate nohighlight">
 \[
-    \angle G(j\omega)=-90^\circ-\tan^{-1}\big(\frac{\omega}{3}\big)-\tan^{-1}(\omega).
+    \angle G(j\omega)=-90^\circ-\tan^{-1}\left(\frac{\omega}{3}\right)-\tan^{-1}(\omega).
 \]</div>
-<ol class="arabic simple" start="2">
-<li><p><strong>Finding the Gain Crossover Frequency</strong>:</p></li>
-</ol>
-<p>The gain crossover frequency <span class="math notranslate nohighlight">\(\omega_{g}\)</span> is the frequency for which:</p>
+<p><strong>2. Finding the gain crossover frequency</strong></p>
+<p>The gain crossover frequency satisfies</p>
 <div class="math notranslate nohighlight">
 \[
-|G(j\omega_{g})| = 1\rightarrow \frac{40}{\omega\sqrt{(\omega^2+9)(\omega^2+1)}}=1.
+    |G(j\omega_g)|=1
+    \quad\Longrightarrow\quad
+    \frac{40}{\omega_g\sqrt{(\omega_g^2+9)(\omega_g^2+1)}}=1.
 \]</div>
-<p>We find the values of <span class="math notranslate nohighlight">\(\omega\)</span> for which:</p>
+<p>Squaring both sides,</p>
 <div class="math notranslate nohighlight">
 \[
-    40=\omega\sqrt{(\omega^2+9)(\omega^2+1)}.
+    40^2=\omega_g^2(\omega_g^2+9)(\omega_g^2+1).
 \]</div>
-<p>Squaring both sides:</p>
+<p>Defining <span class="math notranslate nohighlight">\(t=\omega_g^2\)</span>, we obtain</p>
 <div class="math notranslate nohighlight">
 \[
-40^2=\omega^2(\omega^2+9)(\omega^2+1).
+    40^2=t(t+9)(t+1)
+    \quad\Longrightarrow\quad
+    t^3+10t^2+9t-1600=0.
 \]</div>
-<p>Defining a new variable <span class="math notranslate nohighlight">\(t=\omega^2\)</span> we have:</p>
+<p>The roots are approximately</p>
 <div class="math notranslate nohighlight">
 \[
-40^2=t(t+9)(t+1)\rightarrow t^3+10t^2+9t-40^2=0.
+    t_1=8.954,\qquad t_{2,3}=-9.477\pm j9.428.
 \]</div>
-<p>Solving we have</p>
+<p>Since <span class="math notranslate nohighlight">\(t=\omega_g^2\)</span> must be real and positive, only <span class="math notranslate nohighlight">\(t_1\)</span> is relevant. Thus,</p>
 <div class="math notranslate nohighlight">
 \[
-t_1=8.95,\quad t_{2,3}=-9.47\pm j9.4.
+    \boxed{\omega_g\approx\sqrt{8.954}\approx2.992\,\mathrm{rad/s}}.
 \]</div>
-<p>There is no such thing as a complex frequency so only <span class="math notranslate nohighlight">\(t_1=8.95\)</span> is relevant.</p>
-<p>Thus:</p>
+<p><strong>3. Computing the phase margin</strong></p>
+<p>Substituting <span class="math notranslate nohighlight">\(\omega_g\)</span> into the phase expression,</p>
 <div class="math notranslate nohighlight">
 \[
-\omega_{g} = \sqrt{8.95}\approx3.
+    \angle G(j\omega_g)
+    =-90^\circ-\tan^{-1}\left(\frac{2.992}{3}\right)-\tan^{-1}(2.992)
+    \approx-206.45^\circ.
 \]</div>
-<ol class="arabic simple" start="3">
-<li><p><strong>Computing the Phase Margin</strong>:</p></li>
-</ol>
-<p>Substituting <span class="math notranslate nohighlight">\(\omega_{g}\)</span> into the phase expression:</p>
+<p>Using <a class="reference internal" href="#equation-eq-phase-margin">(26)</a>,</p>
 <div class="math notranslate nohighlight">
 \[
-\angle G(j\omega_g)=-90^\circ-\tan^{-1}(1)-\tan^{-1}(3)=-206.5^\circ.
+    \boxed{\varphi_m\approx180^\circ-206.45^\circ=-26.45^\circ}.
 \]</div>
-<p>The phase margin is then (using <a class="reference internal" href="#equation-eq-phase-margin">(26)</a>):</p>
-<div class="math notranslate nohighlight">
-\[
-\varphi_m = 180^\circ -|-206.5^\circ|=-27^\circ.
-\]</div>
-<ol class="arabic simple" start="3">
-<li><p><strong>Finding the Phase Crossover Frequency</strong>:</p></li>
-</ol>
+<p><strong>4. Finding the phase crossover frequency</strong></p>
 <p>We extract the real and imaginary parts of <span class="math notranslate nohighlight">\(G(j\omega)\)</span>:</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}
-    G(j\omega)&amp;=\frac{40}{j\omega(j\omega+3)(j\omega+1)}\\
-              &amp;=\frac{40}{-4\omega^2-j\omega^3+3j\omega}\\
-              &amp;=\frac{40}{-4\omega^2-j\omega^3+3j\omega}\cdot\frac{-j\omega(3-\omega^2)-4\omega^2}{-j\omega(3-\omega^2)-4\omega^2}\\
-              &amp;=\frac{-160\omega^2-j40(3-\omega^2)}{\omega\big(j(3-\omega^2-4\omega^2)\big(-j(3-\omega^24\omega^2)\big)\big)}.
+    \begin{aligned}
+        G(j\omega)
+        &amp;=\frac{40}{j\omega(j\omega+3)(j\omega+1)}\\
+        &amp;=\frac{40}{-4\omega^2+j\omega(3-\omega^2)}\\
+        &amp;=\frac{40[-4\omega^2-j\omega(3-\omega^2)]}
+        {16\omega^4+\omega^2(3-\omega^2)^2}\\
+        &amp;=\frac{-160\omega^2-j40\omega(3-\omega^2)}
+        {16\omega^4+\omega^2(3-\omega^2)^2}.
+    \end{aligned}
 \end{split}\]</div>
-<p>We can stop here since we only care about the numerator. The phase crossover frequency is the frequency that will nullify the imaginary part of <span class="math notranslate nohighlight">\(G(j\omega)\)</span> since it corresponds to the real axis. We have</p>
+<p>Since the denominator is real and strictly positive for <span class="math notranslate nohighlight">\(\omega&gt;0\)</span>, the imaginary part vanishes when</p>
 <div class="math notranslate nohighlight">
 \[
-    40(3-\omega^2)=0\rightarrow \omega_c=\sqrt{3}.
+    3-\omega^2=0
+    \quad\Longrightarrow\quad
+    \boxed{\omega_c=\sqrt{3}\,\mathrm{rad/s}}.
 \]</div>
-<p>We verify that indeed <span class="math notranslate nohighlight">\(\angle G(j\sqrt{3})=-180^\circ\)</span>:</p>
+<p>We also need to check that the intersection is with the <strong>negative</strong> real axis. Indeed,</p>
 <div class="math notranslate nohighlight">
 \[
-\angle G(j\sqrt{3})=-90^\circ-\tan^{-1}\big(\frac{\sqrt{3}}{3}\big)-\tan^{-1}\big(\sqrt{3}\big)=-180^\circ.
+    \angle G(j\sqrt{3})
+    =-90^\circ-\tan^{-1}\left(\frac{\sqrt{3}}{3}\right)
+     -\tan^{-1}(\sqrt{3})
+    =-180^\circ.
 \]</div>
-<ol class="arabic simple" start="4">
-<li><p><strong>Computing the Gain Margin</strong>:</p></li>
-</ol>
-<p>Using <a class="reference internal" href="#equation-eq-gain-margin">(28)</a> we have</p>
+<p><strong>5. Computing the gain margin</strong></p>
+<p>At <span class="math notranslate nohighlight">\(\omega_c=\sqrt{3}\)</span>,</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}
-    GM_{dB}&amp;=-20\log_{10}\big(|G(j\omega_c)|\big)\\
-    &amp;=-20\log_{10}\Big(\Big|\frac{40}{\sqrt{3}j\cdot(\sqrt{3}j+3)(\sqrt{3}j+1)}\Big|\Big)\\
-    &amp;=-20\log_{10}\Big(\frac{40}{\sqrt{3}\sqrt{(\sqrt{3}^2+9)(\sqrt{3}^2+1)}}\Big)
-    \approx-10.5\;\text{dB}.
-\end{split}\]</div>
-<figure class="align-default" id="id1">
+\[
+    |G(j\omega_c)|
+    =\frac{40}{\sqrt{3}\sqrt{(3+9)(3+1)}}
+    =\frac{40}{12}.
+\]</div>
+<p>Consequently,</p>
+<div class="math notranslate nohighlight">
+\[
+    \mathrm{GM}=\frac{12}{40}=0.3.
+\]</div>
+<p>Using <a class="reference internal" href="#equation-eq-gain-margin">(28)</a>,</p>
+<div class="math notranslate nohighlight">
+\[
+    \boxed{\mathrm{GM}_{\mathrm{dB}}
+        =20\log_{10}(0.3)\approx-10.46\,\mathrm{dB}}.
+\]</div>
+<p>The negative margins indicate that the gain and phase changes required to reach the critical point are in the opposite directions to the usual positive margins of a stable loop. Indeed, the closed-loop characteristic polynomial for a constant gain <span class="math notranslate nohighlight">\(K&gt;0\)</span> is <span class="math notranslate nohighlight">\(s^3+4s^2+3s+K\)</span>. By the Routh–Hurwitz criterion it is Hurwitz if and only if <span class="math notranslate nohighlight">\(0&lt;K&lt;12\)</span>. Thus, the system with <span class="math notranslate nohighlight">\(K=40\)</span> is unstable, and reducing <span class="math notranslate nohighlight">\(K\)</span> to <span class="math notranslate nohighlight">\(12\)</span> places the closed-loop poles on the stability boundary.</p>
+<figure class="align-default" id="fig-rec7-ex1-bode">
 <a class="reference internal image-reference" href="_images/r7_ex1_bodeplot.png"><img alt="_images/r7_ex1_bodeplot.png" src="_images/r7_ex1_bodeplot.png" style="width: 85%;" /></a>
+<figcaption>
+<p><span class="caption-number">Fig. 36 </span><span class="caption-text">Bode plot of the open-loop transfer function in Exercise 1.</span><a class="headerlink" href="#fig-rec7-ex1-bode" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 </section>
 </section>
@@ -614,260 +655,366 @@ t_1=8.95,\quad t_{2,3}=-9.47\pm j9.4.
 <h2>Phase Lead Controller<a class="headerlink" href="#phase-lead-controller" title="Link to this heading">#</a></h2>
 <p>The phase lead controller is a controller of the form</p>
 <div class="math notranslate nohighlight" id="equation-eq-lead-compensator">
-<span class="eqno">(29)<a class="headerlink" href="#equation-eq-lead-compensator" title="Link to this equation">#</a></span>\[    C(s)=\frac{1+\tau s}{1+\alpha\tau s},\quad 0&lt;\alpha&lt;1,\;\tau&gt;0.\]</div>
-<figure class="align-default" id="id2">
+<span class="eqno">(29)<a class="headerlink" href="#equation-eq-lead-compensator" title="Link to this equation">#</a></span>\[    C(s)=\frac{1+\tau s}{1+\alpha\tau s},
+    \qquad 0&lt;\alpha&lt;1,\quad\tau&gt;0.\]</div>
+<figure class="align-default" id="fig-rec7-lead-compensator">
 <a class="reference internal image-reference" href="_images/lead_compensator.png"><img alt="_images/lead_compensator.png" src="_images/lead_compensator.png" style="width: 85%;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 35 </span><span class="caption-text">Bode plot of <a class="reference internal" href="#equation-eq-lead-compensator">(29)</a>.</span><a class="headerlink" href="#id2" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 37 </span><span class="caption-text">Bode plot of the phase lead controller in <a class="reference internal" href="#equation-eq-lead-compensator">(29)</a>.</span><a class="headerlink" href="#fig-rec7-lead-compensator" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
-<p>There is no additional gain for low frequencies. The controller contributes phase which will increase the phase margin.</p>
-<p>The maximum phase in <span class="math notranslate nohighlight">\(C\)</span> is obtained for</p>
-<div class="math notranslate nohighlight" id="equation-eq-omega-m">
-<span class="eqno">(30)<a class="headerlink" href="#equation-eq-omega-m" title="Link to this equation">#</a></span>\[    \boxed{\omega_m=\frac{1}{\sqrt{\alpha}\tau}}\]</div>
-<p>The maximal phase value, <span class="math notranslate nohighlight">\(\phi_m\)</span> is given by</p>
-<div class="math notranslate nohighlight" id="equation-eq-phi-m">
-<span class="eqno">(31)<a class="headerlink" href="#equation-eq-phi-m" title="Link to this equation">#</a></span>\[    \boxed{\sin(\phi_m)=\frac{1-\alpha}{1+\alpha}}\]</div>
-<p>The magnitude at <span class="math notranslate nohighlight">\(\omega_m\)</span> is</p>
+<p>The controller has unit gain at zero frequency. It contributes positive phase at positive frequencies, while also increasing the magnitude at those frequencies. In particular,</p>
 <div class="math notranslate nohighlight">
 \[
-    |C(j\omega_m)|_{dB}=20\log_{10}(\frac{1}{\sqrt{\alpha}})\iff |C(j\omega_m)|=\frac{1}{\sqrt{\alpha}}.
+    C(0)=1,\qquad
+    \lim_{\omega\to\infty}|C(j\omega)|=\frac{1}{\alpha}.
 \]</div>
-<p>Designing a lead controller:</p>
-<ol class="arabic simple">
+<p>The maximum phase contribution of <span class="math notranslate nohighlight">\(C\)</span> occurs at</p>
+<div class="math notranslate nohighlight" id="equation-eq-omega-m">
+<span class="eqno">(30)<a class="headerlink" href="#equation-eq-omega-m" title="Link to this equation">#</a></span>\[    \boxed{\omega_m=\frac{1}{\sqrt{\alpha}\tau}}.\]</div>
+<p>The maximum phase contribution, denoted by <span class="math notranslate nohighlight">\(\phi_m\)</span>, is given by</p>
+<div class="math notranslate nohighlight" id="equation-eq-phi-m">
+<span class="eqno">(31)<a class="headerlink" href="#equation-eq-phi-m" title="Link to this equation">#</a></span>\[    \boxed{\sin(\phi_m)=\frac{1-\alpha}{1+\alpha}}.\]</div>
+<p>Rearranging,</p>
+<div class="math notranslate nohighlight">
+\[
+    \alpha=\frac{1-\sin(\phi_m)}{1+\sin(\phi_m)}.
+\]</div>
+<p>The magnitude of <span class="math notranslate nohighlight">\(C\)</span> at <span class="math notranslate nohighlight">\(\omega_m\)</span> is</p>
+<div class="math notranslate nohighlight">
+\[
+    |C(j\omega_m)|=\frac{1}{\sqrt{\alpha}}
+    \quad\Longleftrightarrow\quad
+    20\log_{10}|C(j\omega_m)|=-10\log_{10}(\alpha).
+\]</div>
+<section id="designing-a-lead-controller">
+<h3>Designing a lead controller<a class="headerlink" href="#designing-a-lead-controller" title="Link to this heading">#</a></h3>
+<ol class="arabic">
 <li><p>Draw the Bode plot of <span class="math notranslate nohighlight">\(P(j\omega)\)</span>.</p></li>
-<li><p>Find the gain and phase margins.</p></li>
-<li><p><span class="math notranslate nohighlight">\(\phi_m=PM_{requirement}-PM_{of\;P}\)</span>.</p></li>
-<li><p><span class="math notranslate nohighlight">\(\phi_m\)</span> gives the value for <span class="math notranslate nohighlight">\(\alpha\)</span> using <a class="reference internal" href="#equation-eq-phi-m">(31)</a>.</p></li>
-<li><p>Find <span class="math notranslate nohighlight">\(\omega_m\)</span> using:</p></li>
+<li><p>Find the gain and phase margins of the uncompensated plant.</p></li>
+<li><p>Calculate the desired phase contribution of the lead controller:</p>
+<div class="math notranslate nohighlight">
+\[
+       \phi_m=PM_{\mathrm{req}}-PM_P.
+   \]</div>
+</li>
+<li><p>Find <span class="math notranslate nohighlight">\(\alpha\)</span> using <a class="reference internal" href="#equation-eq-phi-m">(31)</a>.</p></li>
+<li><p>Find <span class="math notranslate nohighlight">\(\omega_m\)</span> using</p></li>
 </ol>
 <div class="math notranslate nohighlight" id="equation-eq-find-omega-m">
-<span class="eqno">(32)<a class="headerlink" href="#equation-eq-find-omega-m" title="Link to this equation">#</a></span>\[        |P(j\omega_m)|_{dB}=20\log_{10}(\sqrt{\alpha})\iff|P(j\omega_m)|=\sqrt{\alpha}.\]</div>
+<span class="eqno">(32)<a class="headerlink" href="#equation-eq-find-omega-m" title="Link to this equation">#</a></span>\[    20\log_{10}|P(j\omega_m)|
+    =20\log_{10}(\sqrt{\alpha})
+    \quad\Longleftrightarrow\quad
+    |P(j\omega_m)|=\sqrt{\alpha}.\]</div>
 <ol class="arabic simple" start="6">
 <li><p>Obtain <span class="math notranslate nohighlight">\(\tau\)</span> from <a class="reference internal" href="#equation-eq-omega-m">(30)</a>.</p></li>
 </ol>
-<section id="id3">
-<h3>Exercise<a class="headerlink" href="#id3" title="Link to this heading">#</a></h3>
+<div class="proof remark admonition" id="remark-7">
+<p class="admonition-title"><span class="caption-number">Remark 21 </span></p>
+<section class="remark-content" id="proof-content">
+<p>This is the usual approximate design procedure. The controller changes both the magnitude and phase of the loop, so the actual phase margin of <span class="math notranslate nohighlight">\(CP\)</span> may differ from the required value. In general, <span class="math notranslate nohighlight">\(\omega_m\)</span> denotes the frequency of maximum phase contribution of <span class="math notranslate nohighlight">\(C\)</span>, not necessarily a gain crossover frequency of the compensated loop. Step 5 makes <span class="math notranslate nohighlight">\(\omega_m\)</span> a unity-gain frequency of <span class="math notranslate nohighlight">\(CP\)</span> in this particular design procedure; other gain crossover frequencies can exist.</p>
+</section>
+</div></section>
+<section id="exercise-2">
+<h3>Exercise 2<a class="headerlink" href="#exercise-2" title="Link to this heading">#</a></h3>
 <p>Consider the plant</p>
-<div class="math notranslate nohighlight" id="equation-eq-p">
-<span class="eqno">(33)<a class="headerlink" href="#equation-eq-p" title="Link to this equation">#</a></span>\[    P(s)=\frac{0.09}{s^2+0.15s+0.09}.\]</div>
+<div class="math notranslate nohighlight" id="equation-eq-rec7-plant-ex2">
+<span class="eqno">(33)<a class="headerlink" href="#equation-eq-rec7-plant-ex2" title="Link to this equation">#</a></span>\[    P(s)=\frac{0.09}{s^2+0.15s+0.09}.\]</div>
 <ol class="arabic simple">
-<li><p>Find the phase and gain margins of <span class="math notranslate nohighlight">\(P\)</span>.</p></li>
-<li><p>Design a lead controller such that the phase margin is <span class="math notranslate nohighlight">\(60^\circ\)</span>.</p></li>
+<li><p>Find the phase and gain margins of the unity negative-feedback system with <span class="math notranslate nohighlight">\(G=P\)</span>.</p></li>
+<li><p>Use the phase lead design procedure to design a controller for a target phase margin of <span class="math notranslate nohighlight">\(60^\circ\)</span>.</p></li>
 </ol>
 </section>
-<section id="id4">
-<h3>Solution<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
+<section id="id1">
+<h3>Solution<a class="headerlink" href="#id1" title="Link to this heading">#</a></h3>
 <p>The Bode plot of <span class="math notranslate nohighlight">\(P\)</span> is:</p>
-<figure class="align-default" id="id5">
+<figure class="align-default" id="fig-rec7-ex2-plant">
 <a class="reference internal image-reference" href="_images/Bode_exercise_2.png"><img alt="_images/Bode_exercise_2.png" src="_images/Bode_exercise_2.png" style="width: 85%;" /></a>
+<figcaption>
+<p><span class="caption-number">Fig. 38 </span><span class="caption-text">Bode plot of the uncompensated plant.</span><a class="headerlink" href="#fig-rec7-ex2-plant" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
-<ol class="arabic simple">
-<li><p>We find the magnitude function of <span class="math notranslate nohighlight">\(P\)</span>:</p></li>
-</ol>
+<p><strong>1. Finding the phase and gain margins</strong></p>
+<p>Substituting <span class="math notranslate nohighlight">\(s=j\omega\)</span>,</p>
 <div class="math notranslate nohighlight">
 \[
-    P(j\omega)=\frac{0.09}{0.09-\omega^2+j0.15\omega}.
+    P(j\omega)=\frac{0.09}{0.09-\omega^2+j0.15\omega},
 \]</div>
-<p>The magnitude is</p>
+<p>so that</p>
 <div class="math notranslate nohighlight">
 \[
     |P(j\omega)|=\frac{0.09}{\sqrt{(0.09-\omega^2)^2+(0.15\omega)^2}}.
 \]</div>
-<p>We find the gain crossover frequency, <span class="math notranslate nohighlight">\(\omega_g\)</span>:</p>
+<p>We find the positive gain crossover frequency <span class="math notranslate nohighlight">\(\omega_g^{(0)}\)</span> of the uncompensated plant:</p>
 <div class="math notranslate nohighlight">
 \[
-    |P(j\omega_g)|=\frac{0.09}{\sqrt{(0.09-\omega_g^2)^2+(0.15\omega_g)^2}}=1.
+    |P(j\omega_g^{(0)})|=1
+    \quad\Longrightarrow\quad
+    0.09^2=(0.09-(\omega_g^{(0)})^2)^2+0.15^2(\omega_g^{(0)})^2.
 \]</div>
-<p>We have</p>
+<p>Expanding and simplifying,</p>
 <div class="math notranslate nohighlight">
 \[
-    8\cdot10^{-1}=(0.09-\omega_g^2)^2+(0.15\omega_g)^2.
+    (\omega_g^{(0)})^2\big((\omega_g^{(0)})^2-0.1575\big)=0.
 \]</div>
-<p>From which we obtain</p>
+<p>We require a positive frequency (the zero-frequency magnitude is also unity). Thus,</p>
 <div class="math notranslate nohighlight">
 \[
-    \omega_g\approx0.396.
+    \boxed{\omega_g^{(0)}=\sqrt{0.1575}\approx0.3969\,\mathrm{rad/s}}.
 \]</div>
-<p>We cannot find an explicit expression for the phase of <span class="math notranslate nohighlight">\(P\)</span>, so we write:</p>
+<p>To compute the phase, we can separate the real and imaginary parts:</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}
-    P(j\omega)&amp;=\frac{0.09}{0.09-\omega^2+j0.15\omega}\cdot\frac{0.09-\omega^2-j0.15\omega}{0.09-\omega^2-j0.15\omega}\\
-    &amp;=\frac{0.09(0.09-\omega^2)}{(0.09-\omega^2)^2+(0.15\omega)^2}-j\frac{0.0135\omega}{(0.09-\omega^2)^2+(0.15\omega)^2}.
-\end{split}\]</div>
-<div class="proof remark admonition" id="remark-6">
-<p class="admonition-title"><span class="caption-number">Remark 20 </span></p>
+\[
+    P(j\omega)=
+    \frac{0.09(0.09-\omega^2)}{(0.09-\omega^2)^2+(0.15\omega)^2}
+    -j\frac{0.0135\omega}{(0.09-\omega^2)^2+(0.15\omega)^2}.
+\]</div>
+<div class="proof remark admonition" id="remark-8">
+<p class="admonition-title"><span class="caption-number">Remark 22 </span></p>
 <section class="remark-content" id="proof-content">
-<p>Note that for any <span class="math notranslate nohighlight">\(\omega&gt;0\)</span>, <span class="math notranslate nohighlight">\(P(j\omega)\in\mathbb{C}\)</span>, that is, <span class="math notranslate nohighlight">\(P(j\omega)=a_\omega+jb_\omega\)</span> for some <span class="math notranslate nohighlight">\(a_\omega,\;b_\omega\in\mathbb{R}\)</span>. The phase is <span class="math notranslate nohighlight">\(\angle P(j\omega)=tan^{-1}\big(\frac{b_\omega}{a_\omega}\big)\)</span> adding <span class="math notranslate nohighlight">\(\pm180\)</span> if needed. The magnitude is <span class="math notranslate nohighlight">\(|P(j\omega)|=\sqrt{a_\omega^2+b_\omega^2}\)</span>.</p>
+<p>For any nonzero complex number <span class="math notranslate nohighlight">\(a+jb\)</span>, its magnitude is <span class="math notranslate nohighlight">\(\sqrt{a^2+b^2}\)</span>, and its phase can be computed from <span class="math notranslate nohighlight">\(\tan^{-1}(b/a)\)</span> when <span class="math notranslate nohighlight">\(a\ne0\)</span>, provided that we choose the correct quadrant. If <span class="math notranslate nohighlight">\(a=0\)</span>, the phase is <span class="math notranslate nohighlight">\(90^\circ\)</span> or <span class="math notranslate nohighlight">\(-90^\circ\)</span>.</p>
 </section>
-</div><p>We have</p>
+</div><p>At the positive gain crossover,</p>
+<div class="math notranslate nohighlight">
+\[
+    P(j\omega_g^{(0)})=-0.75-j\frac{\sqrt{7}}{4}
+    \approx-0.75-j0.6614.
+\]</div>
+<p>Since this point lies in the third quadrant, the continuous phase of <span class="math notranslate nohighlight">\(P\)</span> is</p>
+<div class="math notranslate nohighlight">
+\[
+    \angle P(j\omega_g^{(0)})
+    =-180^\circ+\tan^{-1}\left(\frac{\sqrt{7}/4}{0.75}\right)
+    \approx-138.59^\circ.
+\]</div>
+<p>The phase margin is therefore</p>
+<div class="math notranslate nohighlight">
+\[
+    \boxed{\varphi_m^{(0)}=180^\circ-138.59^\circ=41.41^\circ}.
+\]</div>
+<p>For every finite <span class="math notranslate nohighlight">\(\omega&gt;0\)</span>, the denominator of <span class="math notranslate nohighlight">\(P(j\omega)\)</span> has a strictly positive imaginary part. Hence the phase never reaches <span class="math notranslate nohighlight">\(-180^\circ\)</span> at a finite frequency, although it approaches this value as <span class="math notranslate nohighlight">\(\omega\to\infty\)</span> while the magnitude tends to zero. There is no finite positive phase crossover frequency. Here the gain margin is infinite:</p>
+<div class="math notranslate nohighlight">
+\[
+    \boxed{\mathrm{GM}=\infty,\qquad \mathrm{GM}_{\mathrm{dB}}=\infty}.
+\]</div>
+<p><strong>2. Designing the phase lead controller</strong></p>
+<p>We design a controller of the form</p>
+<div class="math notranslate nohighlight">
+\[
+    C(s)=\frac{1+\tau s}{1+\alpha\tau s},
+    \qquad 0&lt;\alpha&lt;1,\quad\tau&gt;0,
+\]</div>
+<p>for a target phase margin of <span class="math notranslate nohighlight">\(60^\circ\)</span>.</p>
+<p>The desired additional phase is</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}
-    P(j\omega_g=0.396)&amp;=\frac{0.09(0.09-0.396^2)}{(0.09-0.396^2)^2+(0.15\cdot0.396)^2}-j\frac{0.0135\cdot0.396}{(0.09-0.396^2)^2+(0.15\cdot0.396)^2}&amp;\\&amp;=-0.75-j0.66.
+    \begin{aligned}
+        \phi_m&amp;=PM_{\mathrm{req}}-PM_P\\
+              &amp;=60^\circ-41.41^\circ\\
+              &amp;=18.59^\circ.
+    \end{aligned}
 \end{split}\]</div>
-<p>Since <span class="math notranslate nohighlight">\(-0.75-j0.66\)</span> is in the third quadrant, we deduct <span class="math notranslate nohighlight">\(-180^\circ\)</span> from the phase:</p>
-<div class="math notranslate nohighlight">
-\[
-    \angle P(j\omega_g=0.396)=-180^\circ+\tan^{-1}\big(\frac{0.66}{0.75}\big)=-180^\circ+41.34^\circ=-138.65^\circ.
-\]</div>
-<p>To reach <span class="math notranslate nohighlight">\(-138.65^\circ\)</span> from <span class="math notranslate nohighlight">\(-180^\circ\)</span> we need an <strong>increase</strong> in phase of <span class="math notranslate nohighlight">\(41.34^\circ\)</span>, thus</p>
-<div class="math notranslate nohighlight">
-\[
-    PM_{\text{of }P}=41.34^\circ.
-\]</div>
-<p>It is clear from the Bode plot of <span class="math notranslate nohighlight">\(P\)</span> that we never reach <span class="math notranslate nohighlight">\(-180^\circ\)</span>, this implies that <span class="math notranslate nohighlight">\(\omega_c\rightarrow\infty\)</span>, and the gain margin is infinite,</p>
-<div class="math notranslate nohighlight">
-\[
-    GM_{dB}=\infty.
-\]</div>
-<ol class="arabic simple" start="2">
-<li><p>We design a controller of the form:</p></li>
-</ol>
-<div class="math notranslate nohighlight">
-\[
-    C(s)=\frac{1+\tau s}{1+\alpha\tau s},\quad 0&lt;\alpha&lt;1,\;\tau&gt;0.
-\]</div>
-<p>The additional phase we need is:</p>
-<div class="math notranslate nohighlight">
-\[\begin{split}
-    \phi_m&amp;=PM_{requirement}-PM_{of\;P}\\
-    &amp;=60^\circ-41.34^\circ\\
-    &amp;=18.66^\circ.
-\end{split}\]</div>
-<div class="proof remark admonition" id="remark-7">
-<p class="admonition-title"><span class="caption-number">Remark 21 </span></p>
+<div class="proof remark admonition" id="remark-9">
+<p class="admonition-title"><span class="caption-number">Remark 23 </span></p>
 <section class="remark-content" id="proof-content">
-<p>Sometimes, we take margin of safety, adding <span class="math notranslate nohighlight">\(10-15\%\)</span> to the required increase in phase. For example, we would sometimes take <span class="math notranslate nohighlight">\(\phi_m=18.66\cdot1.1^\circ\)</span>.</p>
+<p>Sometimes we add a safety allowance of <span class="math notranslate nohighlight">\(10\)</span>–<span class="math notranslate nohighlight">\(15\%\)</span> to the desired phase increase to account approximately for the shift in gain crossover frequency. For instance, we could take <span class="math notranslate nohighlight">\(\phi_m=1.1\cdot18.59^\circ\)</span>. Such an allowance is a heuristic, so the resulting phase margin should still be checked. In this exercise we follow the basic design procedure, without a safety allowance.</p>
 </section>
-</div><p>From <a class="reference internal" href="#equation-eq-phi-m">(31)</a> we have</p>
-<div class="math notranslate nohighlight">
-\[\begin{split}
-    \sin(\phi_m)&amp;=\sin(18.66)\\
-                &amp;=0.868\\
-                &amp;=\frac{1-\alpha}{1+\alpha}.
-\end{split}\]</div>
-<p>We have</p>
+</div><p>From <a class="reference internal" href="#equation-eq-phi-m">(31)</a>,</p>
 <div class="math notranslate nohighlight">
 \[
-    0.868(1+\alpha)=1-\alpha\rightarrow \alpha=0.07.
+    \sin(\phi_m)=\sin(18.59^\circ)\approx0.3188
+    =\frac{1-\alpha}{1+\alpha}.
 \]</div>
-<p>Note that in fact <span class="math notranslate nohighlight">\(0&lt;\alpha&lt;1\)</span>. Next, we find <span class="math notranslate nohighlight">\(\omega_m\)</span> using <a class="reference internal" href="#equation-eq-find-omega-m">(32)</a>. We have</p>
+<p>Rearranging,</p>
 <div class="math notranslate nohighlight">
 \[
-    |P(j\omega_m)|=\frac{0.09}{\sqrt{(0.09-\omega_m^2)^2+(0.15\omega_m)^2}}=\sqrt{\alpha}\approx0.26.
+    \boxed{\alpha=\frac{1-\sin(18.59^\circ)}{1+\sin(18.59^\circ)}
+    \approx0.5165}.
 \]</div>
-<p>Solving for <span class="math notranslate nohighlight">\(\omega_m\)</span> we have:</p>
+<p>Note that <span class="math notranslate nohighlight">\(0&lt;\alpha&lt;1\)</span>, as required.</p>
+<p>Next, we find <span class="math notranslate nohighlight">\(\omega_m\)</span> using <a class="reference internal" href="#equation-eq-find-omega-m">(32)</a>:</p>
 <div class="math notranslate nohighlight">
 \[
-    \omega_m\approx0.5.
+    |P(j\omega_m)|=
+    \frac{0.09}{\sqrt{(0.09-\omega_m^2)^2+(0.15\omega_m)^2}}
+    =\sqrt{\alpha}\approx0.7187.
+\]</div>
+<p>Solving for <span class="math notranslate nohighlight">\(\omega_m\)</span>, we obtain</p>
+<div class="math notranslate nohighlight">
+\[
+    \boxed{\omega_m\approx0.4429\,\mathrm{rad/s}}.
 \]</div>
 <div class="seealso dropdown admonition">
 <p class="admonition-title">Click here for the derivation</p>
-<p>Raising to the power of two we have</p>
+<p>Squaring both sides and rearranging,</p>
 <div class="math notranslate nohighlight">
 \[
-    \frac{(0.09)^2}{(0.09-\omega_m^2)^2+(0.15\omega_m)^2}=(0.26)^2\rightarrow(0.09)^2=(0.26)^2\big((0.09-\omega_m^2)^2+(0.15\omega_m)^2\big).
+    \frac{0.09^2}{(0.09-\omega_m^2)^2+(0.15\omega_m)^2}=\alpha.
 \]</div>
-<p>Denote <span class="math notranslate nohighlight">\(t=\omega^2\)</span>. Then we have</p>
+<p>Denote <span class="math notranslate nohighlight">\(t=\omega_m^2\)</span>. Then</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+    \begin{aligned}
+        0.09^2&amp;=\alpha\big((0.09-t)^2+0.15^2t\big),\\
+        0&amp;=t^2-0.1575t+0.0081\left(1-\frac{1}{\alpha}\right).
+    \end{aligned}
+\end{split}\]</div>
+<p>Substituting <span class="math notranslate nohighlight">\(\alpha\approx0.5165\)</span> gives</p>
 <div class="math notranslate nohighlight">
 \[
-    (0.09)^2=(0.26)^2\big((0.09-t)^2+(0.15)^2t\big)\rightarrow t^2-0.1575t-0.1117=0.
+    t^2-0.1575t-0.00758\approx0.
 \]</div>
-<p>The roots are:</p>
+<p>The roots are approximately</p>
 <div class="math notranslate nohighlight">
 \[
-    t_1=0.422151,\quad t_2=-0.4194.
+    t_1=0.19615,\qquad t_2=-0.03865.
 \]</div>
-<p>We only consider real positive <span class="math notranslate nohighlight">\(t\)</span>. Then</p>
+<p>We only consider the positive root, so</p>
 <div class="math notranslate nohighlight">
 \[
-    \omega_m^2=t=0.422151\rightarrow \omega_m=\sqrt{0.422151}\approx0.65.
+    \omega_m=\sqrt{t_1}\approx0.4429\,\mathrm{rad/s}.
 \]</div>
 </div>
-<p>Finally, from <a class="reference internal" href="#equation-eq-omega-m">(30)</a> we have</p>
+<p>Finally, from <a class="reference internal" href="#equation-eq-omega-m">(30)</a>,</p>
 <div class="math notranslate nohighlight">
 \[
-    0.65=\frac{1}{0.26\cdot\tau}\rightarrow\tau\approx6.
+    \tau=\frac{1}{\sqrt{\alpha}\,\omega_m}\approx3.1416.
 \]</div>
-<p>Note that in fact <span class="math notranslate nohighlight">\(\tau&gt;1\)</span>. We obtained:</p>
+<p>We obtain</p>
 <div class="math notranslate nohighlight">
 \[
-    C(s)=\frac{1+6s}{1+0.42s}.
+    \boxed{C(s)\approx\frac{1+3.1416s}{1+1.6228s}}.
 \]</div>
 <p>The Bode plot of <span class="math notranslate nohighlight">\(C\)</span> is:</p>
-<figure class="align-default" id="id6">
+<figure class="align-default" id="fig-rec7-ex2-controller">
 <a class="reference internal image-reference" href="_images/lead_compensator_q2.png"><img alt="_images/lead_compensator_q2.png" src="_images/lead_compensator_q2.png" style="width: 85%;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 36 </span><span class="caption-text">Bode plot of <a class="reference internal" href="#equation-eq-lead-compensator">(29)</a>.</span><a class="headerlink" href="#id6" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 39 </span><span class="caption-text">Bode plot of the lead controller.</span><a class="headerlink" href="#fig-rec7-ex2-controller" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
-<p>The Bode plot of <span class="math notranslate nohighlight">\(PC\)</span> is:</p>
-<figure class="align-default" id="id7">
+<p>The Bode plots of <span class="math notranslate nohighlight">\(P\)</span> and <span class="math notranslate nohighlight">\(CP\)</span> are:</p>
+<figure class="align-default" id="fig-rec7-ex2-compensated">
 <a class="reference internal image-reference" href="_images/P_with_PC.png"><img alt="_images/P_with_PC.png" src="_images/P_with_PC.png" style="width: 85%;" /></a>
+<figcaption>
+<p><span class="caption-number">Fig. 40 </span><span class="caption-text">Bode plots of the uncompensated and compensated loops.</span><a class="headerlink" href="#fig-rec7-ex2-compensated" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
+<div class="proof remark admonition" id="remark-10">
+<p class="admonition-title"><span class="caption-number">Remark 24 </span></p>
+<section class="remark-content" id="proof-content">
+<p>The resulting compensated loop has a phase margin of approximately <span class="math notranslate nohighlight">\(50.63^\circ\)</span>: its positive gain crossover is at approximately <span class="math notranslate nohighlight">\(0.4429\,\mathrm{rad/s}\)</span>, where the phase of the plant is approximately <span class="math notranslate nohighlight">\(-147.96^\circ\)</span> and the controller contributes <span class="math notranslate nohighlight">\(18.59^\circ\)</span>. The actual phase margin is therefore <span class="math notranslate nohighlight">\(180^\circ-147.96^\circ+18.59^\circ=50.63^\circ\)</span>, rather than the target of <span class="math notranslate nohighlight">\(60^\circ\)</span>. This illustrates the approximate nature of the design procedure; if <span class="math notranslate nohighlight">\(60^\circ\)</span> is a strict requirement, the design must be adjusted and checked again.</p>
 </section>
+</div></section>
 </section>
 <section id="drawing-nyquist-from-a-bode-plot">
 <h2>Drawing Nyquist from a Bode Plot<a class="headerlink" href="#drawing-nyquist-from-a-bode-plot" title="Link to this heading">#</a></h2>
-<p>For any <span class="math notranslate nohighlight">\(\omega&gt;0\)</span>, <span class="math notranslate nohighlight">\(G(j\omega)\in\mathbb{C}\)</span>. That is, for any <span class="math notranslate nohighlight">\(\omega&gt;0\)</span>, <span class="math notranslate nohighlight">\(G(j\omega)=a_\omega+jb_\omega\)</span>, where <span class="math notranslate nohighlight">\(a_\omega,\;b_\omega\in\mathbb{R}\)</span>. The Nyquist plot is a literal plot of <span class="math notranslate nohighlight">\(G(j\omega)\)</span> for any <span class="math notranslate nohighlight">\(\omega\in[0,\infty)\)</span>  on the complex plane, and then reflecting to account for <span class="math notranslate nohighlight">\(\omega\in(-\infty,0]\)</span>. Any complex number <span class="math notranslate nohighlight">\(a_\omega+jb_\omega\)</span> can be written in terms of magnitude (distance from origin) and phase (angle with respect to the positive real axis), <span class="math notranslate nohighlight">\(a_\omega+jb_\omega=r_\omega e^{j\theta_\omega}\)</span>. The Bode plot depicts these magnitudes and phases for any <span class="math notranslate nohighlight">\(\omega\)</span> (on a logarithmic scale).</p>
-<p>This implies that the Nyquist plot and the Bode plot are two representations of the same thing - all complex numbers produces by <span class="math notranslate nohighlight">\(G(j\omega)\)</span>.</p>
-<p>First note that for any <span class="math notranslate nohighlight">\(\omega&gt;0\)</span></p>
+<p>For every <span class="math notranslate nohighlight">\(\omega&gt;0\)</span> at which <span class="math notranslate nohighlight">\(G(j\omega)\)</span> is defined, <span class="math notranslate nohighlight">\(G(j\omega)\)</span> is a complex number. We can write</p>
 <div class="math notranslate nohighlight">
 \[
-    |G(j\omega)|_{dB}=20\log_{10}(|G(j\omega)|_{linear})\rightarrow |G(j\omega)|_{linear}=10^{\frac{|G(j\omega)|_{dB}}{20}}.
+    G(j\omega)=a_\omega+jb_\omega=r_\omega e^{j\theta_\omega},
 \]</div>
-<p>From the Bode plot, we obtain gain and phase values for <span class="math notranslate nohighlight">\(\omega=0,\;\omega\rightarrow\infty\)</span>, the intersections with the real axis (values where the phase plot crosses <span class="math notranslate nohighlight">\(0^\circ\)</span> and <span class="math notranslate nohighlight">\(-180^\circ\)</span>, intersections with the imaginary axis (values where the phase plot crosses <span class="math notranslate nohighlight">\(90^\circ\)</span>, <span class="math notranslate nohighlight">\(270^\circ\)</span>). The trend of the phase plot implies the trend of the Nyquist curve.</p>
-<section id="id8">
-<h3>Exercise<a class="headerlink" href="#id8" title="Link to this heading">#</a></h3>
+<p>where <span class="math notranslate nohighlight">\(r_\omega=|G(j\omega)|\)</span> and <span class="math notranslate nohighlight">\(\theta_\omega=\angle G(j\omega)\)</span>.</p>
+<p>The Bode plot depicts the magnitude and phase of these complex numbers as functions of frequency (using a logarithmic frequency axis). The Nyquist plot depicts the same complex numbers directly in the complex plane. For a proper rational transfer function with real coefficients and no imaginary-axis poles, the limiting Nyquist curve can be reconstructed from the positive-frequency response and its complex conjugate, as discussed in Recitation 6. If there are imaginary-axis poles, the images of the corresponding indentations must also be included.</p>
+<p>First, note that</p>
+<div class="math notranslate nohighlight">
+\[
+    20\log_{10}|G(j\omega)|=M_{\mathrm{dB}}(\omega)
+    \quad\Longrightarrow\quad
+    |G(j\omega)|=10^{M_{\mathrm{dB}}(\omega)/20}.
+\]</div>
+<p>From the Bode plot, we can reconstruct the Nyquist plot as follows:</p>
+<ol class="arabic simple">
+<li><p>Determine the magnitude and phase limits as <span class="math notranslate nohighlight">\(\omega\to0^+\)</span> and <span class="math notranslate nohighlight">\(\omega\to\infty\)</span>.</p></li>
+<li><p>Find intersections with the real axis, where the phase is an integer multiple of <span class="math notranslate nohighlight">\(180^\circ\)</span>.</p></li>
+<li><p>Find intersections with the imaginary axis, where the phase is an odd multiple of <span class="math notranslate nohighlight">\(90^\circ\)</span>.</p></li>
+<li><p>At these frequencies, convert the gain from dB to linear units and plot the corresponding points.</p></li>
+<li><p>Connect the points while keeping track of both the magnitude and phase as the frequency increases. An increasing phase corresponds to counter-clockwise angular motion about the origin, and a decreasing phase corresponds to clockwise angular motion about the origin. The direction may change along the curve.</p></li>
+<li><p>Reflect the positive-frequency branch with respect to the real axis. For the clockwise Nyquist contour of Recitation 6, the reflected branch is traversed from <span class="math notranslate nohighlight">\(\omega=-\infty\)</span> to <span class="math notranslate nohighlight">\(\omega=0\)</span>.</p></li>
+</ol>
+<section id="exercise-3">
+<h3>Exercise 3<a class="headerlink" href="#exercise-3" title="Link to this heading">#</a></h3>
 <p>Consider</p>
 <div class="math notranslate nohighlight">
 \[
     G(s)=\frac{(s+1)(s+5)}{(s^2-2)(s^2+s+1)}.
 \]</div>
 <p>The magnitude Bode plot of <span class="math notranslate nohighlight">\(G\)</span> is:</p>
-<figure class="align-default" id="id9">
+<figure class="align-default" id="fig-rec7-ex3-magnitude">
 <a class="reference internal image-reference" href="_images/Bode_For_Recitation_2.png"><img alt="_images/Bode_For_Recitation_2.png" src="_images/Bode_For_Recitation_2.png" style="width: 85%;" /></a>
+<figcaption>
+<p><span class="caption-number">Fig. 41 </span><span class="caption-text">Magnitude plot of <span class="math notranslate nohighlight">\(G\)</span>; the phase crossover frequency is marked.</span><a class="headerlink" href="#fig-rec7-ex3-magnitude" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>The phase Bode plot of <span class="math notranslate nohighlight">\(G\)</span> is:</p>
-<figure class="align-default" id="id10">
+<figure class="align-default" id="fig-rec7-ex3-phase">
 <a class="reference internal image-reference" href="_images/Bode_For_Recitation.png"><img alt="_images/Bode_For_Recitation.png" src="_images/Bode_For_Recitation.png" style="width: 85%;" /></a>
+<figcaption>
+<p><span class="caption-number">Fig. 42 </span><span class="caption-text">Continuous phase of <span class="math notranslate nohighlight">\(G\)</span>, initialized at <span class="math notranslate nohighlight">\(-180^\circ\)</span> as <span class="math notranslate nohighlight">\(\omega\to0^+\)</span>.</span><a class="headerlink" href="#fig-rec7-ex3-phase" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
-<p>By observing the phase plot, it is clear that we do not intersect the imaginary axis, since the phase plot does not intersect <span class="math notranslate nohighlight">\(-90^\circ,\;-270^\circ\)</span>. It is also clear that we intersect the negative real axis three times, once for <span class="math notranslate nohighlight">\(\omega=0\)</span>, once for <span class="math notranslate nohighlight">\(\omega\rightarrow\infty\)</span>, and one other time, at <span class="math notranslate nohighlight">\(\omega_c\)</span>.</p>
-<p>It is clear from the Bode plot that</p>
+<p>Draw the Nyquist plot of <span class="math notranslate nohighlight">\(G\)</span> using the Bode plots.</p>
+</section>
+<section id="id2">
+<h3>Solution<a class="headerlink" href="#id2" title="Link to this heading">#</a></h3>
+<p><strong>1. Low- and high-frequency limits</strong></p>
+<p>As <span class="math notranslate nohighlight">\(\omega\to0^+\)</span>,</p>
 <div class="math notranslate nohighlight">
 \[
-    |G(j\cdot0)|_{dB}=7.5 [dB]\rightarrow |G(j\cdot0)|=10^{\frac{7.5}{20}}=2.371.
+    G(j0)=-\frac{5}{2}=-2.5.
 \]</div>
-<p>At <span class="math notranslate nohighlight">\(\omega\rightarrow\infty\)</span>,</p>
+<p>This corresponds to the point in the magnitude plot approaching</p>
 <div class="math notranslate nohighlight">
 \[
-    |G(j\omega\rightarrow\infty)|_{dB}\rightarrow-\infty.
+    20\log_{10}(2.5)\approx7.96\,\mathrm{dB}
 \]</div>
-<p>This corresponds to</p>
+<p>and the continuous phase approaching <span class="math notranslate nohighlight">\(-180^\circ\)</span>.</p>
+<p>As <span class="math notranslate nohighlight">\(\omega\to\infty\)</span>, the transfer function has relative degree two, so <span class="math notranslate nohighlight">\(G(j\omega)\to0\)</span> and the continuous phase tends to <span class="math notranslate nohighlight">\(-180^\circ\)</span>. In the magnitude plot,</p>
 <div class="math notranslate nohighlight">
 \[
-    |G(j\omega\rightarrow\infty)|=0,
+    20\log_{10}|G(j\omega)|\to-\infty.
 \]</div>
-<p>since <span class="math notranslate nohighlight">\(20\log_{10}(0)=-\infty\)</span>. We are also given</p>
+<p>Thus the high-frequency endpoint is the origin, approached from the side indicated by the phase plot.</p>
+<p><strong>2. Intersection with the negative real axis</strong></p>
+<p>Besides its low-frequency endpoint, the phase plot crosses <span class="math notranslate nohighlight">\(-180^\circ\)</span> at <span class="math notranslate nohighlight">\(\omega_c\approx0.4472\,\mathrm{rad/s}\)</span>. The magnitude at that frequency is approximately <span class="math notranslate nohighlight">\(8.71\,\mathrm{dB}\)</span>. Converting to linear units,</p>
 <div class="math notranslate nohighlight">
 \[
-    |G(j\omega_c)|_{dB}=9.31[dB]\rightarrow |G(j\omega_c)|=10^{\frac{9.31}{20}}=2.921.
+    |G(j\omega_c)|\approx10^{8.71/20}\approx2.73.
 \]</div>
-<p>To summarize</p>
+<p>Therefore, the negative real-axis intersection is approximately <span class="math notranslate nohighlight">\(-2.73\)</span>.</p>
+<p>For verification, the exact real and imaginary parts are</p>
+<div class="math notranslate nohighlight">
+\[
+    G(j\omega)=
+    \frac{-(\omega^4+5)+j\omega(5\omega^2-1)}
+    {(\omega^2+2)(\omega^4-\omega^2+1)}.
+\]</div>
+<p>For <span class="math notranslate nohighlight">\(\omega&gt;0\)</span>, the imaginary part vanishes exactly at <span class="math notranslate nohighlight">\(\omega_c=1/\sqrt{5}\)</span>. Substitution gives <span class="math notranslate nohighlight">\(G(j\omega_c)=-30/11\approx-2.7273\)</span>, in agreement with the Bode plots.</p>
+<p><strong>3. Intersections with the imaginary axis</strong></p>
+<p>The phase plot does not cross any odd multiple of <span class="math notranslate nohighlight">\(90^\circ\)</span>. Hence the Nyquist curve does not intersect the imaginary axis at any finite frequency. Indeed, the real part of <span class="math notranslate nohighlight">\(G(j\omega)\)</span> is strictly negative for every finite real <span class="math notranslate nohighlight">\(\omega\)</span>.</p>
+<p><strong>4. Direction of the positive-frequency branch</strong></p>
+<p>To summarize, the real-axis points of the positive-frequency response and its limiting endpoint are</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}
-    |G(j0)|=2.371,&amp;\quad\angle G(j0)=-180^\circ,\\
-    |G(j\omega_c)|=2.921,&amp;\quad \angle G(j\omega_c)=-180^\circ,\\
-    |G(j\omega\rightarrow\infty)|=0,&amp;\quad \angle G(j\omega\rightarrow\infty)=-180^\circ.
+    \begin{aligned}
+        G(j0)&amp;=-2.5,\\
+        G(j\omega_c)&amp;=-\frac{30}{11}\approx-2.7273,\\
+        \lim_{\omega\to\infty}G(j\omega)&amp;=0.
+    \end{aligned}
 \end{split}\]</div>
-<p>We also know that we do not intersect the imaginary axis. It is clear from the phase plot that for small values of <span class="math notranslate nohighlight">\(\omega\)</span>, the phase increases as we increase <span class="math notranslate nohighlight">\(\omega\)</span>, this implies that the Nyquist plot initially trends “downwards” that is, counter-clockwise. This defines the trend of the entire Nyquist curve.</p>
-<p>We are ready to draw the Nyquist plot of <span class="math notranslate nohighlight">\(G\)</span>:</p>
-<figure class="align-default" id="id11">
+<p>For small positive <span class="math notranslate nohighlight">\(\omega\)</span>, the phase initially increases from <span class="math notranslate nohighlight">\(-180^\circ\)</span>, so the Nyquist curve starts by moving into the lower half-plane. After the phase crosses <span class="math notranslate nohighlight">\(-180^\circ\)</span> at <span class="math notranslate nohighlight">\(\omega_c\)</span>, the curve enters the upper half-plane and eventually approaches the origin from above. The phase is not monotonic, so the initial direction alone does not determine the direction of the entire curve.</p>
+<p>Finally, we reflect this branch in the real axis to obtain the negative-frequency branch. Mark the arrows according to increasing <span class="math notranslate nohighlight">\(\omega\)</span> on both branches.</p>
+<figure class="align-default" id="fig-rec7-ex3-nyquist">
 <a class="reference internal image-reference" href="_images/Nyquist_For_Rec.png"><img alt="_images/Nyquist_For_Rec.png" src="_images/Nyquist_For_Rec.png" style="width: 85%;" /></a>
+<figcaption>
+<p><span class="caption-number">Fig. 43 </span><span class="caption-text">Nyquist plot of <span class="math notranslate nohighlight">\(G\)</span>, including both frequency branches and their directions of traversal.</span><a class="headerlink" href="#fig-rec7-ex3-nyquist" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>We zoom in on the origin:</p>
-<figure class="align-default" id="id12">
+<figure class="align-default" id="fig-rec7-ex3-nyquist-zoom">
 <a class="reference internal image-reference" href="_images/Nyquist_For_Rec_2.png"><img alt="_images/Nyquist_For_Rec_2.png" src="_images/Nyquist_For_Rec_2.png" style="width: 85%;" /></a>
+<figcaption>
+<p><span class="caption-number">Fig. 44 </span><span class="caption-text">Zoom near the origin, showing the high-frequency branches.</span><a class="headerlink" href="#fig-rec7-ex3-nyquist-zoom" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 </section>
 </section>
@@ -940,17 +1087,19 @@ t_1=8.95,\quad t_{2,3}=-9.47\pm j9.4.
     <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gain-and-phase-margins">Gain and Phase Margins</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#definitions">Definitions</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise">Exercise</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-1">Exercise 1</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#solution">Solution</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#phase-lead-controller">Phase Lead Controller</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">Exercise</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">Solution</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#designing-a-lead-controller">Designing a lead controller</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-2">Exercise 2</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Solution</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#drawing-nyquist-from-a-bode-plot">Drawing Nyquist from a Bode Plot</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">Exercise</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-3">Exercise 3</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Solution</a></li>
 </ul>
 </li>
 </ul>
