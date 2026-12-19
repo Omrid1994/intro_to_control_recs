@@ -63,6 +63,7 @@ sphinx:
   extra_extensions:
     - sphinx_proof
   config:
+    html_static_path: ["_static"]
     numfig: true
     #math_number_all: true
     latex_elements:

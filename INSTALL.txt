@@ -1,0 +1,98 @@
+INTRODUCTION TO CONTROL — COURSE HALF POINT SUMMARY
+Jupyter Book 1 integration (source: interactive HTML version 1.6)
+
+This package adds one native MyST Markdown page and four independent HTML
+interactive demonstrations. All the original non-laboratory equations are
+editable LaTeX. The original complete HTML is included as a standalone fallback.
+No new Python packages, kernel, external JavaScript libraries, or server are
+required for students to use the demonstrations.
+
+1. Extract this ZIP into a temporary folder.
+
+2. Copy the following into your existing Jupyter Book source directory:
+
+   C:\Users\Omri\introtocontrol\
+
+   InteractiveSummary.md
+   _static\control_summary\   (merge into your existing _static folder)
+   images\control_summary\    (merge into your existing images folder)
+
+   Do not replace existing folders wholesale or overwrite _config.yml or
+   _toc.yml. The files in the new subfolders are specific to this lesson.
+   The Markdown file is editable in Notepad++ (UTF-8).
+
+3. In your EXISTING _toc.yml, add the following entry to the chapters list.
+   The suggested location is after rec9, but you can choose another position.
+
+   - file: InteractiveSummary
+
+   Do not add the .md extension. Leave all existing entries in place.
+
+4. In your EXISTING _config.yml, find the existing sphinx: / config: mapping.
+   Add this line inside config (same indent as numfig and math_number_all):
+
+       html_static_path: ["_static"]
+
+   For clarity, the beginning of that section should look like this:
+
+   sphinx:
+     extra_extensions:
+       - sphinx_proof
+       - sphinxcontrib.bibtex
+     config:
+       html_static_path: ["_static"]
+       numfig: true
+       math_number_all: true
+       ... keep your other existing settings ...
+
+   The "..." above is explanatory, NOT a line to paste into the YAML.
+   If you already have html_static_path, add "_static" to its existing list.
+   Your existing myst_enable_extensions already includes colon_fence and
+   dollarmath, so you do not need additional extensions for this page.
+
+5. Open Command Prompt, then rebuild:
+
+   cd C:\Users\Omri\introtocontrol
+   jupyter-book build .
+
+   Before publishing, preview locally using a small HTTP server from the
+   built HTML folder. This also allows the embedded labs to resize properly:
+
+   cd _build\html
+   python -m http.server 8000
+
+   In your browser, go to:
+
+   http://localhost:8000/InteractiveSummary.html
+
+   Verify that all four labs render and respond to controls. Each has a
+   separate full-tab link particularly useful for lecture projection.
+   Press Ctrl+C in the command prompt to stop the HTTP server.
+
+6. Continue with your existing publishing workflow (from the source root):
+
+   cd C:\Users\Omri\introtocontrol
+   git add .
+   git commit -m "Add interactive course half-point summary"
+   git push
+   ghp-import -n -p -f _build/html
+
+   The expected published page, once your GitHub Pages deployment completes:
+
+   https://omrid1994.github.io/intro_to_control_recs/InteractiveSummary.html
+
+NOTES
+
+- The page is native MyST Markdown for all theory, theorems, headings,
+  equations and static figures. Interactive labs run in isolated HTML
+  frames; their original calculations and controls are preserved.
+- The native book theme determines the page style and equation/figure
+  numbering. The original color-coded Nyquist relation is still visible
+  in the interactive lab.
+- Your book's normal PDF output is static. The HTML iframes are intentionally
+  excluded from PDF generation; use the online lesson for the interactive
+  plots. The original downloadable standalone HTML remains included.
+- The conversion was checked against all 147 non-lab LaTeX expressions,
+  the two original diagrams, and each lab's JavaScript. Jupyter Book 1 is
+  not installed in the conversion environment, so a full local build with
+  your exact configuration is still to be verified using step 5.
