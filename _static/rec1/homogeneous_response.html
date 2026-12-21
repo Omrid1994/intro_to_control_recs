@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Characteristic roots and the homogeneous response</title>
+<style>
+:root{--ink:#162c3c;--muted:#536b7c;--blue:#1e5f84;--teal:#117b74;--red:#b8423b;--purple:#795ca3;--line:#d7e2e9;--paper:#fff;--soft:#f2f7f9;--gold:#9b6726}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:15px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:#fff}button,input,select{font:inherit}button,select,input[type=range]{cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #50a9bb;outline-offset:3px}button,select{border:1px solid #b7cbd5;border-radius:7px;background:#fff;color:var(--ink);padding:7px 10px}button:hover{background:#e5f0f3}button.active{background:var(--blue);color:#fff;border-color:var(--blue)}.lab{border:1px solid #aacbd6;border-radius:12px;background:#f6fafb;padding:16px;max-width:1350px;margin:0 auto}.lab h2{font-size:1.24rem;line-height:1.25;margin:0 0 5px}.lab header p{margin:0;color:var(--muted);font-size:.92rem}.presets{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:13px 0}.preset{font-size:.81rem;padding:7px 9px;font-weight:620}.settings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-bottom:11px}.control{border:1px solid var(--line);background:white;border-radius:9px;padding:8px 10px;min-width:0}.control label{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.85rem;font-weight:650}.control output{color:var(--blue);font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}input[type=range]{width:100%;accent-color:var(--blue);margin:8px 0 0}.control select{width:100%;margin-top:6px;font-size:.85rem}.model{border:1px solid var(--line);border-radius:9px;background:white;padding:9px 11px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center;margin:10px 0}.formula{font:1.07rem "Cambria Math","STIX Two Math",Georgia,serif;line-height:1.6;overflow-wrap:anywhere}.formula-label{font-size:.76rem;color:var(--muted);font-weight:650}.classification{background:#e7f5ef;border-left:4px solid var(--teal);border-radius:7px;padding:9px 11px;font-size:.86rem}.classification[data-state=unstable]{background:#fceee9;border-color:var(--red)}.classification[data-state=marginal]{background:#fff7e9;border-color:var(--gold)}.classification strong{display:block;margin-bottom:2px}.plots{display:grid;grid-template-columns:minmax(0,.77fr) minmax(0,1.43fr);gap:10px;align-items:start}.plot-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;min-width:0}.plot-card h3{font-size:.93rem;margin:0 0 5px}.plot-card canvas{width:100%;height:252px;display:block}.plot-card .legend{display:flex;gap:12px;flex-wrap:wrap;align-items:center;color:var(--muted);font-size:.73rem;margin-top:4px}.key{display:inline-block;width:15px;height:3px;background:var(--blue);vertical-align:middle;margin-right:4px}.key.env{background:none;border-top:2px dashed var(--gold)}.key.mode{background:none;border-top:2px dashed var(--purple)}.view-settings{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px;font-size:.8rem;color:var(--ink);align-items:center}.view-settings label{display:flex;gap:6px;align-items:center}.view-settings input[type=checkbox]{accent-color:var(--blue)}.readout{margin-left:auto;color:var(--muted);font-variant-numeric:tabular-nums;font-size:.78rem}.hidden{display:none!important}.note{color:var(--muted);font-size:.79rem;margin:8px 0 0}.root-label{color:var(--muted);font-size:.78rem;font-variant-numeric:tabular-nums}.root-label strong{color:var(--ink)}@media(max-width:760px){.lab{padding:12px}.settings{grid-template-columns:repeat(2,minmax(0,1fr))}.plots{grid-template-columns:1fr}.plot-card canvas{height:255px}.model{grid-template-columns:1fr}.readout{margin-left:0}}@media(max-width:380px){.settings{grid-template-columns:1fr}.lab{padding:9px}.plot-card{padding:6px}}
+</style>
+</head>
+<body>
+<section class="lab" id="response-lab">
+<header><h2>Characteristic roots and the homogeneous response</h2><p>Change the roots and coefficients to see how the real parts determine decay or growth and the imaginary parts determine oscillation.</p></header>
+<div class="presets" aria-label="Example configurations">
+  <button class="preset" data-preset="decay">Damped oscillation</button>
+  <button class="preset" data-preset="undamped">Undamped oscillation</button>
+  <button class="preset" data-preset="grow">Growing oscillation</button>
+  <button class="preset" data-preset="real">Two negative roots</button>
+  <button class="preset" data-preset="mixed">One positive root</button>
+  <button class="preset" data-preset="repeat">Repeated root</button>
+  <button class="preset" id="reset">Reset</button>
+</div>
+<div class="settings">
+  <div class="control"><label for="family">Root type</label><select id="family"><option value="complex">Complex-conjugate pair</option><option value="real">Two real roots</option><option value="repeated">Repeated real root</option></select></div>
+  <div class="control"><label for="first"><span id="firstLabel">Real part σ</span><output id="firstOut" for="first"></output></label><input id="first" type="range" min="-2" max="1.5" step=".05" value="-.4"></div>
+  <div class="control" id="secondControl"><label for="second"><span id="secondLabel">Imaginary part ω</span><output id="secondOut" for="second"></output></label><input id="second" type="range" min=".1" max="6" step=".1" value="2"></div>
+  <div class="control"><label for="c1"><span id="c1Label">Coefficient A</span><output id="c1Out" for="c1"></output></label><input id="c1" type="range" min="-3" max="3" step=".1" value="2"></div>
+  <div class="control"><label for="c2"><span id="c2Label">Coefficient B</span><output id="c2Out" for="c2"></output></label><input id="c2" type="range" min="-3" max="3" step=".1" value="0"></div>
+  <div class="control"><label for="duration">Time interval<output id="durationOut" for="duration"></output></label><input id="duration" type="range" min="2" max="20" step="1" value="12"></div>
+</div>
+<div class="model">
+  <div><div class="formula-label">Characteristic roots</div><div class="formula" id="roots"></div><div class="formula-label">Selected real-valued solution</div><div class="formula" id="solution"></div></div>
+  <div class="classification" id="stability" aria-live="polite"><strong id="status"></strong><span id="reason"></span></div>
+</div>
+<div class="plots">
+  <div class="plot-card">
+    <h3>s-plane · characteristic roots</h3>
+    <canvas id="rootPlot" role="img" aria-label="Characteristic roots in the complex plane"></canvas>
+    <div class="root-label" id="poly"></div>
+  </div>
+  <div class="plot-card">
+    <h3>Time response · y(t)</h3>
+    <canvas id="responsePlot" role="img" aria-label="Homogeneous time response over selected interval"></canvas>
+    <div class="legend"><span><i class="key"></i>y(t)</span><span id="envLegend"><i class="key env"></i>Oscillation envelope</span><span id="modeLegend" class="hidden"><i class="key mode"></i>Individual terms</span></div>
+    <div class="view-settings">
+      <label id="envOption"><input id="envelope" type="checkbox" checked> Show envelope</label>
+      <label id="modesOption" class="hidden"><input id="modes" type="checkbox"> Show individual terms</label>
+      <label><input id="fixed" type="checkbox"> Fixed scale (±4)</label>
+      <span class="readout" id="readout" aria-live="off"></span>
+    </div>
+  </div>
+</div>
+<p class="note" id="scaleNote">The vertical scale adjusts to the selected response. Use a fixed scale to compare its growth and decay across examples.</p>
+</section>
+<script>
+(() => {
+"use strict";
+const $ = id => document.getElementById(id);
+const colors={ink:"#162c3c",muted:"#536b7c",grid:"#d7e2e9",axis:"#8fa5b3",blue:"#1e5f84",teal:"#117b74",red:"#b8423b",gold:"#9b6726",purple:"#795ca3"};
+const presets={
+ decay:{type:"complex",first:-.4,second:2,c1:2,c2:0,t:12},
+ undamped:{type:"complex",first:0,second:2,c1:2,c2:0,t:12},
+ grow:{type:"complex",first:.2,second:2,c1:2,c2:0,t:12},
+ real:{type:"real",first:-1,second:-.3,c1:1,c2:1,t:12},
+ mixed:{type:"real",first:-1,second:.25,c1:1,c2:1,t:12},
+ repeat:{type:"repeated",first:-.6,second:0,c1:1,c2:1,t:12}
+};
+const num=(val,n=2)=>{if(Math.abs(val)<1e-10)val=0;if(Math.abs(val)>=10000||Math.abs(val)>0&&Math.abs(val)<.001)return val.toExponential(2).replace("e+","e");return Number(val.toFixed(n)).toString().replace("-", "−")};
+function signedTerm(v,term,first=false){if(Math.abs(v)<1e-12)return first?"0":"";let prefix=v<0?"−":first?"":" + ";if(v<0&&!first)prefix=" − ";const k=Math.abs(v)===1&&term?"":num(Math.abs(v));return prefix+k+term}
+function configure(type,fill=false){
+ $("family").value=type;
+ const second=$("second"), real=type==="real", repeated=type==="repeated";
+ $("firstLabel").textContent=real?"Root λ₁":repeated?"Repeated root λ":"Real part σ";
+ $("secondLabel").textContent=real?"Root λ₂":"Imaginary part ω";
+ $("secondControl").classList.toggle("hidden",repeated);
+ second.min=real?-2:.1;second.max=real?1.5:6;second.step=real?.05:.1;
+ if(fill)second.value=real?-.3:2;
+ $("c1Label").textContent=type==="complex"?"Coefficient A":"Coefficient C₁";
+ $("c2Label").textContent=type==="complex"?"Coefficient B":"Coefficient C₂";
+}
+function applyPreset(name){const p=presets[name];configure(p.type);$("first").value=p.first;$("second").value=p.second;$("c1").value=p.c1;$("c2").value=p.c2;$("duration").value=p.t;$("fixed").checked=false;$("envelope").checked=true;$("modes").checked=false;document.querySelectorAll("[data-preset]").forEach(b=>b.classList.toggle("active",b.dataset.preset===name));cursor=null;render()}
+function state(){
+ let type=$("family").value, r1=+$("first").value,r2=+$("second").value,c1=+$("c1").value,c2=+$("c2").value,T=+$("duration").value;
+ const equal=type==="real"&&Math.abs(r1-r2)<1e-10;
+ if(equal)type="repeated";
+ let roots=type==="complex"?[{x:r1,y:r2},{x:r1,y:-r2}]:[{x:r1,y:0},{x:type==="real"?r2:r1,y:0}];
+ const a=-(roots[0].x+roots[1].x), b=type==="complex"?r1*r1+r2*r2:roots[0].x*roots[1].x;
+ return {type,original:$("family").value,equal,r1,r2,c1,c2,T,roots,a,b};
+}
+function terms(s,t){const e=Math.exp(s.r1*t);if(s.type==="complex")return [e*s.c1*Math.cos(s.r2*t),e*s.c2*Math.sin(s.r2*t)];if(s.type==="repeated")return [s.c1*e,s.c2*t*e];return [s.c1*e,s.c2*Math.exp(s.r2*t)]}
+function response(s,t){const q=terms(s,t);return q[0]+q[1]}
+function rootText(p){return Math.abs(p.y)<1e-9?num(p.x):num(p.x)+(p.y<0?" − ":" + ")+num(Math.abs(p.y))+"i"}
+function expText(r){if(Math.abs(r)<1e-12)return "";return "e<sup>"+(Math.abs(r)===1?r<0?"−":"":num(r))+"t</sup>"}
+function updateText(s){
+ const [p1,p2]=s.roots;
+ $("firstOut").textContent=num(s.r1);$("secondOut").textContent=num(s.r2);$("c1Out").textContent=num(s.c1);$("c2Out").textContent=num(s.c2);$("durationOut").textContent=s.T+" s";
+ $("roots").textContent=s.type==="repeated"?"λ₁ = λ₂ = "+rootText(p1):"λ₁ = "+rootText(p1)+";  λ₂ = "+rootText(p2);
+ let html;
+ if(s.type==="complex"){let trig=signedTerm(s.c1,"cos("+num(s.r2)+"t)",true)+signedTerm(s.c2,"sin("+num(s.r2)+"t)");html=expText(s.r1)+"("+trig+")"}
+ else if(s.type==="repeated"){html=expText(s.r1)+"("+num(s.c1)+signedTerm(s.c2,"t")+")"}
+ else {html=signedTerm(s.c1,expText(s.r1),true)+signedTerm(s.c2,expText(s.r2))}
+ $("solution").innerHTML="y(t) = "+html;
+ $("poly").innerHTML="<strong>Characteristic polynomial:</strong> λ²"+signedTerm(s.a,"λ")+signedTerm(s.b,"");
+ const max=Math.max(...s.roots.map(r=>r.x)), repeatedZero=s.type==="repeated"&&Math.abs(max)<1e-10;
+ let status,reason,cls;
+ if(max<0){status="Asymptotically stable";reason="Both roots lie in the open LHP. Every solution converges to zero.";cls="stable"}
+ else if(max>0){status="Unstable";reason="A root lies in the open RHP. A solution exciting that mode grows.";cls="unstable"}
+ else if(repeatedZero){status="Unstable";reason="A repeated root at zero permits a linearly growing solution.";cls="unstable"}
+ else {status="Not asymptotically stable";reason="A simple imaginary-axis root or conjugate pair allows a bounded, nondecaying mode.";cls="marginal"}
+ if(s.equal)reason+=" The real roots coincide, so the repeated-root solution is used.";
+ if(Math.abs(s.c1)+Math.abs(s.c2)<1e-10)reason+=" The selected solution is identically zero.";
+ $("stability").dataset.state=cls;$("status").textContent=status;$("reason").textContent=reason;
+ const complex=s.type==="complex";
+ $("envOption").classList.toggle("hidden",!complex);$("envLegend").classList.toggle("hidden",!complex||!$("envelope").checked);$("modesOption").classList.toggle("hidden",complex);$("modeLegend").classList.toggle("hidden",complex||!$("modes").checked);
+ $("scaleNote").textContent=$("fixed").checked?"Fixed vertical scale: parts of the response outside ±4 are clipped.":"The vertical scale adjusts to the selected response. Use a fixed scale to compare growth and decay across examples.";
+}
+function canvasContext(id){const c=$(id),r=c.getBoundingClientRect();const W=Math.max(100,Math.round(r.width)),H=Math.max(100,Math.round(r.height)),dpr=Math.min(2.5,window.devicePixelRatio||1);if(c.width!==Math.round(W*dpr)||c.height!==Math.round(H*dpr)){c.width=Math.round(W*dpr);c.height=Math.round(H*dpr)}let ctx=c.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);ctx.font="11px system-ui, sans-serif";ctx.lineCap="round";return {c,ctx,W,H}}
+function line(ctx,x1,y1,x2,y2,color,width=1,dash=[]){ctx.beginPath();ctx.setLineDash(dash);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.setLineDash([])}
+function text(ctx,value,x,y,align="center",color=colors.muted,size=11){ctx.textAlign=align;ctx.textBaseline="middle";ctx.font=size+"px system-ui, sans-serif";ctx.fillStyle=color;ctx.fillText(String(value),x,y)}
+function nice(v){if(!(v>0))return 1;const power=Math.pow(10,Math.floor(Math.log10(v)));const f=v/power;return (f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*power}
+function graphFrame(p,L,R,T,B){const {ctx,W,H}=p;line(ctx,L,T,L,B,colors.axis);line(ctx,L,B,R,B,colors.axis)}
+function plotRoots(s){
+ const p=canvasContext("rootPlot"),{ctx,W,H}=p,L=37,R=W-15,T=12,B=H-31;const limY=Math.max(2,Math.ceil(Math.abs(s.roots[0].y)+.5));
+ // Equal geometric scale on real/imaginary axes where possible.
+ let limX=Math.max(2.5,limY*(R-L)/(B-T));let yLim=limX*(B-T)/(R-L);
+ const X=x=>L+(x+limX)/(2*limX)*(R-L),Y=y=>B-(y+yLim)/(2*yLim)*(B-T);
+ ctx.fillStyle="#f0f8f6";ctx.fillRect(L,T,X(0)-L,B-T);ctx.fillStyle="#fff3ef";ctx.fillRect(X(0),T,R-X(0),B-T);
+ const dx=nice(limX/2.4),dy=nice(yLim/2.4);
+ for(let k=Math.ceil(-limX/dx);k*dx<=limX+.0001;k++){let v=k*dx;line(ctx,X(v),T,X(v),B,colors.grid);text(ctx,num(v),X(v),B+13)}
+ for(let k=Math.ceil(-yLim/dy);k*dy<=yLim+.0001;k++){let v=k*dy;line(ctx,L,Y(v),R,Y(v),colors.grid);text(ctx,num(v),L-6,Y(v),"right")}
+ line(ctx,L,Y(0),R,Y(0),colors.axis,1.2);line(ctx,X(0),T,X(0),B,colors.axis,1.2);
+ text(ctx,"Re(λ)",(L+R)/2,H-6,"center",colors.ink,11);text(ctx,"Im(λ)",L+4,T+7,"left",colors.ink,10);
+ for(const root of s.roots){const x=X(root.x),y=Y(root.y);const col=root.x>0?colors.red:root.x<0?colors.teal:colors.gold;line(ctx,x-6,y-6,x+6,y+6,col,2.6);line(ctx,x-6,y+6,x+6,y-6,col,2.6)}
+ if(s.type==="repeated"){let x=X(s.roots[0].x),y=Y(0);text(ctx,"×2",x+10,y-13,"left",colors.ink,10)}
+ $("rootPlot").setAttribute("aria-label","Characteristic roots: "+s.roots.map(rootText).join(", "));
+}
+let cursor=null,lastState=null;
+function plotTime(s){
+ const p=canvasContext("responsePlot"),{ctx,W,H}=p,L=W<350?46:55,R=W-13,T=13,B=H-33,N=560;
+ const showEnv=s.type==="complex"&&$("envelope").checked,showModes=s.type!=="complex"&&$("modes").checked, fixed=$("fixed").checked;
+ let vals=[],bound=0,A=Math.hypot(s.c1,s.c2);
+ for(let i=0;i<=N;i++){let t=s.T*i/N,ts=terms(s,t),y=ts[0]+ts[1],env=A*Math.exp(s.r1*t); vals.push({t,y,ts,env});bound=Math.max(bound,Math.abs(y),showEnv?env:0,showModes?Math.abs(ts[0]):0,showModes?Math.abs(ts[1]):0)}
+ let lim=fixed?4:Math.max(1,nice(bound*1.07));
+ const X=t=>L+t/s.T*(R-L),Y=y=>B-(y+lim)/(2*lim)*(B-T);
+ let dy=lim/2;for(let i=-2;i<=2;i++){const v=i*dy;line(ctx,L,Y(v),R,Y(v),i===0?colors.axis:colors.grid,i===0?1.2:1);text(ctx,num(v),L-7,Y(v),"right")}
+ let count=4;for(let i=0;i<=count;i++){const t=s.T*i/count;line(ctx,X(t),T,X(t),B,colors.grid);text(ctx,num(t),X(t),B+13)}
+ graphFrame(p,L,R,T,B);text(ctx,"t (s)",(L+R)/2,H-7,"center",colors.ink,11);text(ctx,"y(t)",L+3,T+7,"left",colors.ink,10);
+ ctx.save();ctx.beginPath();ctx.rect(L,T,R-L,B-T);ctx.clip();
+ function curve(get,color,width,dash=[]){ctx.beginPath();ctx.strokeStyle=color;ctx.lineWidth=width;ctx.setLineDash(dash);vals.forEach((v,i)=>{let x=X(v.t),y=Y(get(v));if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)});ctx.stroke();ctx.setLineDash([])}
+ if(showEnv){curve(v=>v.env,colors.gold,1.4,[5,4]);curve(v=>-v.env,colors.gold,1.4,[5,4])}
+ if(showModes){curve(v=>v.ts[0],colors.purple,1.5,[5,4]);curve(v=>v.ts[1],"#8790a9",1.5,[2,4])}
+ curve(v=>v.y,colors.blue,2.4);
+ if(cursor!==null){const t=Math.max(0,Math.min(s.T,cursor*s.T)),y=response(s,t);line(ctx,X(t),T,X(t),B,colors.muted,1,[3,3]);if(Math.abs(y)<=lim){ctx.beginPath();ctx.arc(X(t),Y(y),4,0,Math.PI*2);ctx.fillStyle=colors.blue;ctx.fill()}$("readout").textContent="t = "+num(t)+" s · y = "+num(y)}
+ else $("readout").textContent="y("+num(s.T)+" s) = "+num(vals[N].y);
+ ctx.restore();
+ if(fixed&&bound>4){text(ctx,"Response clipped to ±4",R-5,T+9,"right",colors.red,10)}
+ p.c.dataset.plotLeft=L;p.c.dataset.plotRight=R;
+ p.c.setAttribute("aria-label","Homogeneous response from 0 to "+s.T+" seconds. Final value "+num(vals[N].y)+".");
+}
+function render(){lastState=state();updateText(lastState);plotRoots(lastState);plotTime(lastState)}
+$("family").addEventListener("change",()=>{const t=$("family").value;configure(t,true);$("c1").value=t==="complex"?2:1;$("c2").value=t==="complex"?0:1;document.querySelectorAll("[data-preset]").forEach(b=>b.classList.remove("active"));cursor=null;render()});
+document.querySelectorAll("input").forEach(el=>el.addEventListener("input",()=>{document.querySelectorAll("[data-preset]").forEach(b=>b.classList.remove("active"));cursor=null;render()}));
+document.querySelectorAll("[data-preset]").forEach(b=>b.addEventListener("click",()=>applyPreset(b.dataset.preset)));
+$("reset").addEventListener("click",()=>applyPreset("decay"));
+$("responsePlot").addEventListener("pointermove",e=>{const c=$("responsePlot"),r=c.getBoundingClientRect(),L=+c.dataset.plotLeft,R=+c.dataset.plotRight;cursor=Math.max(0,Math.min(1,(e.clientX-r.left-L)/(R-L)));if(lastState)plotTime(lastState)});
+$("responsePlot").addEventListener("pointerleave",()=>{cursor=null;if(lastState)plotTime(lastState)});
+const ro=new ResizeObserver(()=>{if(lastState){plotRoots(lastState);plotTime(lastState)}});ro.observe($("rootPlot"));ro.observe($("responsePlot"));
+applyPreset("decay");
+})();
+</script>
+</body>
+</html>
