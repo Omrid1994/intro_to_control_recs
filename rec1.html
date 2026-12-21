@@ -34,9 +34,9 @@
     <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=a3416100" />
     <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=13237357" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css?v=be8a1c11" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
-    <link rel="stylesheet" type="text/css" href="_static/proof.css" />
+    <link rel="stylesheet" type="text/css" href="_static/proof.css?v=b4b7a797" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
   
   <!-- So that users can add custom icons -->
@@ -389,7 +389,7 @@
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#transfer-functions">Transfer Functions</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#important-laplace-transformations">Important Laplace Transformations</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#important-laplace-transforms">Important Laplace Transforms</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#stability-theorems-for-transfer-functions">Stability Theorems for Transfer Functions</a><ul class="nav section-nav flex-column">
@@ -400,8 +400,8 @@
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#routh-stability-test">Routh Stability Test</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#properties">Properties</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-1-zero-element-in-the-first-column">Exercise 1 - zero element in the first column</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-row-of-zeros">Exercise - row of zeros</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-1-zero-element-in-the-first-column">Exercise 1 — Zero element in the first column</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-2-row-of-zeros">Exercise 2 — Row of zeros</a></li>
 </ul>
 </li>
 </ul>
@@ -419,47 +419,48 @@
 <h1>Introduction to Control – Recitation 1<a class="headerlink" href="#introduction-to-control-recitation-1" title="Link to this heading">#</a></h1>
 <section id="transfer-functions">
 <h2>Transfer Functions<a class="headerlink" href="#transfer-functions" title="Link to this heading">#</a></h2>
-<p>A general solution of a second-order differential equation with constant coefficients:</p>
+<p>Consider the second-order homogeneous differential equation with constant coefficients <span class="math notranslate nohighlight">\(a,b\in\mathbb{R}\)</span>:</p>
 <div class="math notranslate nohighlight">
-\[\ddot{y} + a \dot{y} + b y = 0,\]</div>
-<p>is:</p>
+\[\ddot{y}+a\dot{y}+by=0.\]</div>
+<p>If its characteristic roots <span class="math notranslate nohighlight">\(\lambda_1,\lambda_2\)</span> are distinct, the general solution is</p>
 <div class="math notranslate nohighlight" id="equation-my-label">
-<span class="eqno">(1)<a class="headerlink" href="#equation-my-label" title="Link to this equation">#</a></span>\[y(t) = C_1 e^{\lambda_1 t} + C_2 e^{\lambda_2 t}.\]</div>
-<p>Here, <span class="math notranslate nohighlight">\(C_1,C_2\in\mathbb{R}\)</span> depend on initial conditions, and <span class="math notranslate nohighlight">\(\lambda_1, \lambda_2\)</span> are the roots of:</p>
+<span class="eqno">(1)<a class="headerlink" href="#equation-my-label" title="Link to this equation">#</a></span>\[y(t)=C_1e^{\lambda_1t}+C_2e^{\lambda_2t}.\]</div>
+<p>Here, <span class="math notranslate nohighlight">\(C_1\)</span> and <span class="math notranslate nohighlight">\(C_2\)</span> depend on the initial conditions, and <span class="math notranslate nohighlight">\(\lambda_1,\lambda_2\)</span> are the roots of the characteristic polynomial:</p>
 <div class="math notranslate nohighlight" id="equation-eq-cp">
 <span class="eqno">(2)<a class="headerlink" href="#equation-eq-cp" title="Link to this equation">#</a></span>\[\lambda^2+a\lambda+b=0.\]</div>
 <p>The behavior of the solution depends on the roots of <a class="reference internal" href="#equation-eq-cp">(2)</a>.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>The roots of <a class="reference internal" href="#equation-eq-cp">(2)</a> can be imaginary. We generally write <span class="math notranslate nohighlight">\(\lambda=a+ib\)</span> where <span class="math notranslate nohighlight">\(a,b\in\mathbb{R}\)</span>.</p>
+<p>The roots of <a class="reference internal" href="#equation-eq-cp">(2)</a> can be complex. Write <span class="math notranslate nohighlight">\(\lambda_i=a_i+ib_i\)</span>, where <span class="math notranslate nohighlight">\(a_i,b_i\in\mathbb{R}\)</span>. For distinct real roots, <span class="math notranslate nohighlight">\(C_1,C_2\in\mathbb{R}\)</span> for real initial conditions. If the roots are a complex-conjugate pair <span class="math notranslate nohighlight">\(\lambda_{1,2}=\sigma\pm i\omega\)</span>, the coefficients <span class="math notranslate nohighlight">\(C_1,C_2\)</span> are also conjugates for real initial conditions. Equivalently, the real solution has the form <span class="math notranslate nohighlight">\(y(t)=e^{\sigma t}(A\cos(\omega t)+B\sin(\omega t))\)</span>, where <span class="math notranslate nohighlight">\(A,B\in\mathbb{R}\)</span>.</p>
+<p>If the characteristic polynomial has a repeated root <span class="math notranslate nohighlight">\(\lambda\)</span>, the general solution is <span class="math notranslate nohighlight">\(y(t)=(C_1+C_2t)e^{\lambda t}\)</span>.</p>
 </div>
-<p>Interactive Plot of  <span class="math notranslate nohighlight">\(y(t) = e^{(a_1+ib_1)t}+e^{(a_2+ib_2)t}\)</span>:</p>
-<center>
-<a href="https://mybinder.org/v2/gh/Omrid1994/solution-plot/HEAD?urlpath=voila/render/2dtime_solution.ipynb" target="_blank">
-    <button style="font-size:18px; padding:10px 20px; background-color:#0078D4; color:white; border:none; border-radius:5px; cursor:pointer;">
-        🚀 Click to Open Interactive Plot
-    </button>
-</a>
-</center>
-<div class="admonition important">
+<p>The interactive plot below allows us to explore the relationship between the characteristic roots and the homogeneous response of a second-order system. Select real, complex-conjugate or repeated roots and vary the coefficients of the corresponding solution.</p>
+<p><a href="_static/rec1/homogeneous_response.html" target="_blank" rel="noopener">Open this interactive demonstration in a full browser tab</a></p>
+<iframe src="_static/rec1/homogeneous_response.html" title="Characteristic roots and the homogeneous response" width="100%" height="960" style="width:100%;border:0;display:block;" loading="lazy" onload="try{const el=this;const d=el.contentDocument;const lab=d.querySelector('.lab');const resize=()=>{el.style.height=Math.ceil(lab.getBoundingClientRect().height+4)+'px';};resize();new ResizeObserver(resize).observe(lab);}catch(e){}"></iframe><div class="admonition important">
 <p class="admonition-title">Important</p>
-<p>If <span class="math notranslate nohighlight">\(b_1,b_2\neq0\)</span>, then the solution will be oscillatory. <span class="math notranslate nohighlight">\(y(t)\)</span> converges only if <span class="math notranslate nohighlight">\(a_1&lt;0\)</span> and <span class="math notranslate nohighlight">\(a_2&lt;0\)</span>, that is, the real part of both roots of <a class="reference internal" href="#equation-eq-cp">(2)</a> is negative.</p>
+<p>For nonreal characteristic roots, a nonzero real solution is oscillatory, with its amplitude governed by the real part of the roots. The solution converges to zero for <strong>every</strong> initial condition if and only if both characteristic roots have strictly negative real parts, i.e., <span class="math notranslate nohighlight">\(\operatorname{Re}(\lambda_1)&lt;0\)</span> and <span class="math notranslate nohighlight">\(\operatorname{Re}(\lambda_2)&lt;0\)</span>.</p>
 </div>
-<section id="important-laplace-transformations">
-<h3>Important Laplace Transformations<a class="headerlink" href="#important-laplace-transformations" title="Link to this heading">#</a></h3>
+<section id="important-laplace-transforms">
+<h3>Important Laplace Transforms<a class="headerlink" href="#important-laplace-transforms" title="Link to this heading">#</a></h3>
 <div class="math notranslate nohighlight">
-\[\mathcal{L}\{\delta(t-t_0)\}=e^{-st_0},\quad \mathcal{L}\{1(t)\}=\frac{1}{s},\quad \mathcal{L}\{u(t-\tau)\}=\hat{u}(s)e^{-s\tau},\quad \mathcal{L}\{e^{at}\}=\frac{1}{s-a}.\]</div>
-<p>For zero initial conditions:</p>
+\[\begin{split}\begin{aligned}
+\mathcal{L}\{\delta(t-t_0)\}&amp;=e^{-st_0}, &amp; \mathcal{L}\{1(t)\}&amp;=\frac{1}{s},\\
+\mathcal{L}\{u(t-\tau)\}&amp;=\hat{u}(s)e^{-s\tau}, &amp; \mathcal{L}\{e^{at}\}&amp;=\frac{1}{s-a}.
+\end{aligned}\end{split}\]</div>
+<p>Here, <span class="math notranslate nohighlight">\(t_0,\tau\geq0\)</span>, <span class="math notranslate nohighlight">\(1(t)\)</span> denotes the unit step, <span class="math notranslate nohighlight">\(u\)</span> is causal (zero for negative time), and <span class="math notranslate nohighlight">\(\hat{u}(s)=\mathcal{L}\{u(t)\}\)</span>. The formulas hold in their respective regions of convergence. We use the causal Laplace transform, including impulses at <span class="math notranslate nohighlight">\(t=0\)</span> and taking initial values at <span class="math notranslate nohighlight">\(0^-\)</span>.</p>
+<p>For zero initial conditions (<span class="math notranslate nohighlight">\(f^{(k)}(0^-)=0\)</span> for <span class="math notranslate nohighlight">\(k=0,\ldots,n-1\)</span>):</p>
 <div class="math notranslate nohighlight">
 \[\mathcal{L}\{f^{(n)}(t)\}=s^n\mathcal{L}\{f(t)\}.\]</div>
 </section>
 </section>
 <section id="stability-theorems-for-transfer-functions">
 <h2>Stability Theorems for Transfer Functions<a class="headerlink" href="#stability-theorems-for-transfer-functions" title="Link to this heading">#</a></h2>
-<p><strong>Frequency Domain Criterion:</strong> A (rational) transfer function is stable if and only if all its poles are on the left-hand side of the complex plane.</p>
-<p><strong>Time Domain Criterion:</strong> The transfer function is stable if and only if for the impulse response <span class="math notranslate nohighlight">\(h(t)\)</span>:</p>
+<p>A system is bounded-input bounded-output (BIBO) stable if every bounded input produces a bounded output from zero initial conditions.</p>
+<p><strong>Frequency Domain Criterion:</strong> A causal proper rational transfer function is BIBO stable if and only if all its poles lie in the open left half-plane.</p>
+<p><strong>Time Domain Criterion:</strong> A causal strictly proper rational transfer function is BIBO stable if and only if its impulse response <span class="math notranslate nohighlight">\(h(t)\)</span> is absolutely integrable:</p>
 <div class="math notranslate nohighlight">
-\[\int_0^{\infty} |h(t)| dt &lt; \infty\]</div>
+\[\int_0^\infty |h(t)|\,\mathrm{d}t&lt;\infty.\]</div>
+<p>For a proper transfer function with a direct feedthrough term, the impulse response can also contain an impulse at the origin. The direct feedthrough term maps bounded inputs to bounded outputs, so the absolute-integrability test applies to the ordinary impulse response of the strictly proper part.</p>
 <section id="exercise-damped-and-driven-harmonic-oscillator">
 <h3>Exercise – Damped and Driven Harmonic Oscillator<a class="headerlink" href="#exercise-damped-and-driven-harmonic-oscillator" title="Link to this heading">#</a></h3>
 <p>Consider the damped and driven harmonic oscillator with mass <span class="math notranslate nohighlight">\(m=1\)</span>:</p>
@@ -472,22 +473,20 @@
 <p>The differential equation representing this system is:</p>
 <div class="math notranslate nohighlight" id="equation-eq-spring-damper">
 <span class="eqno">(3)<a class="headerlink" href="#equation-eq-spring-damper" title="Link to this equation">#</a></span>\[\ddot{x}(t) + 2\gamma\dot{x}(t) + \omega^2x(t) = a\dot{u}(t)-bu(t).\]</div>
-<p>Let <span class="math notranslate nohighlight">\(\gamma=4\)</span>, <span class="math notranslate nohighlight">\(\omega^2=3\)</span>, <span class="math notranslate nohighlight">\(a=2\)</span>, <span class="math notranslate nohighlight">\(b=3\)</span>. Assume zero initial conditions. Define:</p>
+<p>Let <span class="math notranslate nohighlight">\(\gamma=2\)</span>, <span class="math notranslate nohighlight">\(\omega^2=3\)</span>, <span class="math notranslate nohighlight">\(a=2\)</span>, and <span class="math notranslate nohighlight">\(b=3\)</span>. Assume zero initial conditions. Define:</p>
 <div class="math notranslate nohighlight">
 \[\hat{x}(s) = \mathcal{L}\{x(t)\},\quad \hat{u}(s)=\mathcal{L}\{u(t)\}.\]</div>
 <ol class="arabic simple">
 <li><p>Find the transfer function <span class="math notranslate nohighlight">\(G(s)=\frac{\hat{x}(s)}{\hat{u}(s)}\)</span> of the system. What are the poles and zeros of <span class="math notranslate nohighlight">\(G(s)\)</span>?</p></li>
-<li><p>Find the impulse response of the system:</p></li>
+<li><p>Find the impulse response of the system.</p></li>
 <li><p>Find the step response of the system.</p></li>
-<li><p>Is the system stable?</p></li>
+<li><p>Is the transfer function BIBO stable?</p></li>
 </ol>
 </section>
 <section id="solution">
 <h3>Solution<a class="headerlink" href="#solution" title="Link to this heading">#</a></h3>
-<ol class="arabic simple">
-<li><p>Transfer Function Derivation</p></li>
-</ol>
-<p>Applying the <strong>Laplace Transform</strong>:</p>
+<p><strong>1. Transfer function derivation</strong></p>
+<p>Applying the Laplace transform under zero initial conditions,</p>
 <div class="math notranslate nohighlight">
 \[s^2\hat{x}(s) + 2\gamma s\hat{x}(s) + \omega^2 \hat{x}(s) = as\hat{u}(s) - b\hat{u}(s).\]</div>
 <p>Factoring:</p>
@@ -496,28 +495,26 @@
 <p>Thus, the <strong>transfer function</strong> is:</p>
 <div class="math notranslate nohighlight">
 \[\boxed{G(s) = \frac{\hat{x}(s)}{\hat{u}(s)} = \frac{as-b}{s^2 + 2\gamma s + \omega^2}}\]</div>
-<p>Note that the numerator corresponds to the excitation, and the denominator corresponds to the system itself.</p>
-<p>There is a zero at <span class="math notranslate nohighlight">\(s = \frac{b}{a}\)</span>. The poles are:</p>
+<p>The numerator is determined by the input terms in the differential equation, whereas the denominator is its homogeneous characteristic polynomial.</p>
+<p>There is a zero at <span class="math notranslate nohighlight">\(s=b/a\)</span> (for <span class="math notranslate nohighlight">\(a\neq0\)</span>, provided no cancellation occurs). For the given parameter values, the poles are the roots of the denominator:</p>
 <div class="math notranslate nohighlight" id="equation-eq-poles-ex1">
 <span class="eqno">(4)<a class="headerlink" href="#equation-eq-poles-ex1" title="Link to this equation">#</a></span>\[s^2 + 2\gamma s + \omega^2 = 0 \rightarrow s_{1,2} = -\gamma \pm \sqrt{\gamma^2 - \omega^2}.\]</div>
 <p>Substituting the values, we have:</p>
 <div class="math notranslate nohighlight">
-\[G(s) = \frac{\hat{x}(s)}{\hat{u}(s)} = \frac{2(s - 1.5)}{(s + 1)(s + 3)}.\]</div>
+\[G(s)=\frac{\hat{x}(s)}{\hat{u}(s)}=\frac{2s-3}{s^2+4s+3}=\frac{2(s-1.5)}{(s+1)(s+3)}.\]</div>
 <p>The zero is at <span class="math notranslate nohighlight">\(s = 1.5\)</span>, and the poles are at <span class="math notranslate nohighlight">\(s = -1, -3\)</span>.</p>
 <div class="proof remark admonition" id="remark-0">
 <p class="admonition-title"><span class="caption-number">Remark 1 </span></p>
 <section class="remark-content" id="proof-content">
-<p>The solution of <a class="reference internal" href="#equation-eq-spring-damper">(3)</a> is:</p>
+<p>The homogeneous solution of <a class="reference internal" href="#equation-eq-spring-damper">(3)</a> (i.e., the solution with <span class="math notranslate nohighlight">\(u(t)=0\)</span>) for the given distinct roots is</p>
 <div class="math notranslate nohighlight">
-\[y(t) = c_1 e^{\lambda_1 t} + c_2 e^{\lambda_2 t},\]</div>
+\[x(t)=c_1e^{\lambda_1t}+c_2e^{\lambda_2t},\]</div>
 <p>where</p>
 <div class="math notranslate nohighlight">
 \[\lambda_{1,2} = -\gamma \pm \sqrt{\gamma^2 - \omega^2}.\]</div>
-<p>Combining with <a class="reference internal" href="#equation-eq-poles-ex1">(4)</a>, this implies that there is a one-to-one correspondence between the time-behavior of the system and the poles of the transfer function of the system.</p>
+<p>Comparing with <a class="reference internal" href="#equation-eq-poles-ex1">(4)</a>, we see that the poles determine the exponential modes of the homogeneous response in this example. In general, pole-zero cancellations can hide modes from a transfer function, and the zeros and initial conditions also affect the response.</p>
 </section>
-</div><ol class="arabic simple" start="2">
-<li><p>Impulse Input</p></li>
-</ol>
+</div><p><strong>2. Impulse input</strong></p>
 <p>In this case, <span class="math notranslate nohighlight">\(u(t) = \delta(t)\)</span>, so <span class="math notranslate nohighlight">\(\hat{u}(s) = 1\)</span>. We have:</p>
 <div class="math notranslate nohighlight">
 \[\frac{\hat{x}(s)}{\hat{u}(s)} = G(s) \rightarrow \hat{x}(s) = G(s) \hat{u}(s) \underbrace{=}_{\hat{u}(s)=1} G(s) = \frac{2(s - 1.5)}{(s + 1)(s + 3)}.\]</div>
@@ -528,7 +525,7 @@
 <div class="math notranslate nohighlight">
 \[G(s) = \frac{2(s - 1.5)}{(s + 1)(s + 3)} = -\frac{2.5}{s + 1} + \frac{4.5}{s + 3}.\]</div>
 <div class="seealso dropdown admonition">
-<p class="admonition-title">Click here for the derivation of the fraction decomposition.</p>
+<p class="admonition-title">Click here for the derivation of the partial fraction decomposition.</p>
 <p>We decompose the function:</p>
 <div class="math notranslate nohighlight">
 \[\frac{2(s - 1.5)}{(s + 1)(s + 3)} = \frac{A}{s + 1} + \frac{B}{s + 3}.\]</div>
@@ -547,12 +544,12 @@
 </div>
 <p>Thus, the inverse Laplace transform is:</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}h(t) &amp;= \mathcal{L}^{-1} \{ G(s) \} \\
+\[\begin{split}\begin{aligned}
+h(t) &amp;= \mathcal{L}^{-1} \{ G(s) \} \\
 &amp;=-2.5\mathcal{L}^{-1}\Big\{\frac{1}{s+1}\Big\}+4.5\mathcal{L}^{-1}\Big\{\frac{1}{s+3}\Big\}\\
-&amp;= -2.5 e^{-t} + 4.5 e^{-3t}, \quad t \geq 0.\end{split}\]</div>
-<ol class="arabic simple" start="3">
-<li><p>Step Input</p></li>
-</ol>
+&amp;= -2.5 e^{-t} + 4.5 e^{-3t}, \quad t \geq 0.
+\end{aligned}\end{split}\]</div>
+<p><strong>3. Step input</strong></p>
 <p>In this case, <span class="math notranslate nohighlight">\(u(t) = 1(t)\)</span>, thus <span class="math notranslate nohighlight">\(\hat{u}(s) = \frac{1}{s}\)</span>. Then:</p>
 <div class="math notranslate nohighlight">
 \[\hat{x}(s) = G(s) \hat{u}(s) = \frac{2(s - 1.5)}{(s + 1)(s + 3)} \cdot \frac{1}{s}.\]</div>
@@ -560,7 +557,7 @@
 <div class="math notranslate nohighlight">
 \[\hat{x}(s) = \frac{2.5}{s + 1} - \frac{1.5}{s + 3} - \frac{1}{s}.\]</div>
 <div class="seealso dropdown admonition">
-<p class="admonition-title">Click here for the derivation of the fraction decomposition.</p>
+<p class="admonition-title">Click here for the derivation of the partial fraction decomposition.</p>
 <p>We further decompose:</p>
 <div class="math notranslate nohighlight">
 \[\frac{2(s - 1.5)}{(s + 1)(s + 3)} \cdot \frac{1}{s} = \frac{A}{s + 1} + \frac{B}{s + 3} + \frac{C}{s}.\]</div>
@@ -580,27 +577,36 @@
 <div class="math notranslate nohighlight">
 \[A = 2.5, \quad B = -1.5, \quad C = -1.\]</div>
 </div>
-<p>The inverse Laplace transform gives::</p>
+<p>The inverse Laplace transform gives:</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}x(t)&amp;=2.5\mathcal{L}^{-1}\Big\{\frac{1}{s+1}\Big\}-1.5\mathcal{L}^{-1}\Big\{\frac{1}{s+3}\Big\}-\mathcal{L}^{-1}\Big\{\frac{1}{s}\Big\}\\
-    &amp;=2.5e^{-t}-1.5e^{-3t}-1,\;t\geq0.\end{split}\]</div>
-<p>4.We saw that all poles have a negative real part, so the transfer function is stable. Moreover, according to the time domain theorem, the impulse response is a decreasing exponential, so it is easy to confirm that the integral is finite.</p>
+\[\begin{split}\begin{aligned}
+x(t)&amp;=2.5\mathcal{L}^{-1}\Big\{\frac{1}{s+1}\Big\}-1.5\mathcal{L}^{-1}\Big\{\frac{1}{s+3}\Big\}-\mathcal{L}^{-1}\Big\{\frac{1}{s}\Big\}\\
+    &amp;=2.5e^{-t}-1.5e^{-3t}-1,\;t\geq0.
+\end{aligned}\end{split}\]</div>
+<p><strong>4. Stability</strong></p>
+<p>Both poles have negative real parts, so the transfer function is BIBO stable. The time-domain criterion gives the same conclusion. Indeed, since</p>
+<div class="math notranslate nohighlight">
+\[|h(t)|=|-2.5e^{-t}+4.5e^{-3t}|\leq 2.5e^{-t}+4.5e^{-3t},\]</div>
+<p>we obtain</p>
+<div class="math notranslate nohighlight">
+\[\int_0^\infty |h(t)|\,\mathrm{d}t
+\leq\int_0^\infty(2.5e^{-t}+4.5e^{-3t})\,\mathrm{d}t=4&lt;\infty.\]</div>
 </section>
 <section id="conclusion">
 <h3>Conclusion<a class="headerlink" href="#conclusion" title="Link to this heading">#</a></h3>
 <ul class="simple">
-<li><p>The time behavior depends on the poles of <span class="math notranslate nohighlight">\(G(s)\)</span>.</p></li>
-<li><p>Since all poles have a <strong>negative real part</strong>, the transfer function is <strong>stable</strong>.</p></li>
-<li><p>According to the time domain theorem, the impulse response is a <strong>decreasing exponential</strong>, confirming that the integral is finite.</p></li>
+<li><p>The poles of <span class="math notranslate nohighlight">\(G(s)\)</span> determine its exponential response modes.</p></li>
+<li><p>Since all poles have <strong>negative real parts</strong>, the transfer function is <strong>BIBO stable</strong>.</p></li>
+<li><p>The impulse response is a linear combination of decaying exponentials, so it is absolutely integrable. It need not itself be monotone or nonnegative.</p></li>
 </ul>
 </section>
 </section>
 <section id="routh-stability-test">
 <h2>Routh Stability Test<a class="headerlink" href="#routh-stability-test" title="Link to this heading">#</a></h2>
-<p>We saw in class that the system is stable if the matrix is <strong>Hurwitz</strong>, that is, the real part of every eigenvalue is negative. The <strong>Routh stability test</strong> helps us determine if a polynomial is stable or not. Consider the following polynomial:</p>
+<p>We saw in class that a continuous-time linear system is asymptotically stable if and only if its system matrix is <strong>Hurwitz</strong>, i.e., every eigenvalue has a strictly negative real part. Equivalently, its characteristic polynomial is Hurwitz. The <strong>Routh stability test</strong> determines the number of roots of a real polynomial in the open right half-plane without explicitly calculating its roots. Consider the polynomial</p>
 <div class="math notranslate nohighlight">
 \[p(s) = a_n s^n + a_{n-1} s^{n-1} + \dots + a_1 s + a_0.\]</div>
-<p>We build the following table:</p>
+<p>Assume <span class="math notranslate nohighlight">\(a_n\ne0\)</span> and take <span class="math notranslate nohighlight">\(a_n&gt;0\)</span> (multiplying the entire polynomial by <span class="math notranslate nohighlight">\(-1\)</span> if necessary). We build the following Routh table:</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}\begin{array}{c|cccc}
     s^n     &amp; a_n     &amp; a_{n-2} &amp; a_{n-4} &amp; \dots \\
@@ -611,57 +617,54 @@
     s^1 &amp; j_1 \\
     s^0 &amp; k_1
 \end{array}\end{split}\]</div>
-<p>If <span class="math notranslate nohighlight">\(n\)</span> is even (odd), then the first row consists of the coefficients of all even (odd) powers, and the second row consists of the coefficients of all odd (even) powers. All other values are calculated recursively.</p>
+<p>If <span class="math notranslate nohighlight">\(n\)</span> is even (odd), the first row consists of the coefficients of the even (odd) powers in descending order, and the second row consists of the coefficients of the odd (even) powers. Missing coefficients are set to zero. All other entries are calculated recursively.</p>
 <div class="math notranslate nohighlight">
-\[c_1 = \frac{a_{n-1} a_{n-2} - a_n a_{n-3}}{a_{n-1}}, \quad
-c_2 = \frac{a_{n-1} a_{n-4} - a_n a_{n-5}}{a_{n-1}}, \quad
-c_3 = \frac{a_{n-1} a_{n-6} - a_n a_{n-7}}{a_{n-1}}.\]</div>
+\[\begin{split}\begin{aligned}
+c_1 &amp; = \frac{a_{n-1} a_{n-2} - a_n a_{n-3}}{a_{n-1}},\\
+c_2 &amp; = \frac{a_{n-1} a_{n-4} - a_n a_{n-5}}{a_{n-1}},\\
+c_3 &amp; = \frac{a_{n-1} a_{n-6} - a_n a_{n-7}}{a_{n-1}}.
+\end{aligned}\end{split}\]</div>
 <div class="math notranslate nohighlight">
-\[d_1 = \frac{c_1 a_{n-3} - a_{n-1} c_2}{c_1}, \quad
-d_2 = \frac{c_1 a_{n-5} - a_{n-1} c_3}{c_1}, \quad
-d_3 = \frac{c_1 a_{n-7} - a_{n-1} c_4}{c_1}.\]</div>
-<p>We carry on in this way, computing new rows, which get shorter and shorter. Note that
-the table has in total <span class="math notranslate nohighlight">\(n+1\)</span> rows. The last row will contain only one element that is
-possibly non-zero.</p>
+\[\begin{split}\begin{aligned}
+d_1 &amp; = \frac{c_1 a_{n-3} - a_{n-1} c_2}{c_1},\\
+d_2 &amp; = \frac{c_1 a_{n-5} - a_{n-1} c_3}{c_1},\\
+d_3 &amp; = \frac{c_1 a_{n-7} - a_{n-1} c_4}{c_1}.
+\end{aligned}\end{split}\]</div>
+<p>We continue in this way, computing successive rows. The table has <span class="math notranslate nohighlight">\(n+1\)</span> rows, with trailing zeros omitted where convenient. The final row has only one potentially nonzero entry.</p>
 <div class="tip admonition">
 <p class="admonition-title">Key Insight</p>
-<p>The <strong>number of sign changes in the first column</strong> is the number of right-handed roots of <span class="math notranslate nohighlight">\(p(s)\)</span>.</p>
+<p>After treating the special cases described below, the <strong>number of sign changes in the first column</strong> equals the number of roots of <span class="math notranslate nohighlight">\(p(s)\)</span> in the <strong>open right half-plane</strong>, counted with multiplicity. To conclude that <span class="math notranslate nohighlight">\(p(s)\)</span> is Hurwitz, we must also rule out roots on the imaginary axis (including the origin).</p>
 </div>
 <section id="properties">
 <h3>Properties<a class="headerlink" href="#properties" title="Link to this heading">#</a></h3>
 <ul class="simple">
-<li><p>We may multiply all the elements of a row by a <strong>positive constant</strong>.</p></li>
-<li><p>If an element in the first column is <strong>zero</strong>, and there are other non-zero elements in the same row, then we can do one of the following:</p>
+<li><p>We may multiply all the entries of a row by a <strong>positive constant</strong>.</p></li>
+<li><p>If the first entry of a row is <strong>zero</strong>, but at least one other entry in that row is nonzero, replace the first entry with <span class="math notranslate nohighlight">\(\varepsilon&gt;0\)</span>, complete the table, and determine the signs in the limit <span class="math notranslate nohighlight">\(\varepsilon\to0^+\)</span>. This is the standard small-<span class="math notranslate nohighlight">\(\varepsilon\)</span> procedure.</p></li>
+<li><p>If <span class="math notranslate nohighlight">\(p(s)\)</span> has a root at the origin, factor out the corresponding power of <span class="math notranslate nohighlight">\(s\)</span> first. Its exponent gives the multiplicity of the root at the origin.</p></li>
+<li><p>If there is a <strong>row in which all entries are zero</strong>, we:</p>
 <ul>
-<li><p>Take a small <span class="math notranslate nohighlight">\(\epsilon\)</span>, obtain a new polynomial, and check its stability.</p></li>
-<li><p>Divide the polynomial by <span class="math notranslate nohighlight">\((s + \epsilon)\)</span> where <span class="math notranslate nohighlight">\(\epsilon\)</span> is small, and check its stability.</p></li>
-<li><p>Replace the zero with <span class="math notranslate nohighlight">\(\epsilon\)</span>, and continue as usual, where we only care about the sign changes.</p></li>
+<li><p>Build the auxiliary polynomial from the preceding row, using the powers associated with that row.</p></li>
+<li><p>Differentiate the auxiliary polynomial.</p></li>
+<li><p>Replace the row of zeros with the coefficients of that derivative, then continue filling in the table.</p></li>
 </ul>
 </li>
-<li><p>If there is a <strong>row in which all elements are zero</strong>, we:</p>
-<ul>
-<li><p>Build a polynomial from the row above it.</p></li>
-<li><p>Differentiate it.</p></li>
-<li><p>Substitute its coefficients in place of the row of zeros.</p></li>
-</ul>
-</li>
-<li><p>The polynomial above the row of zeros <strong>divides the original polynomial</strong>; the roots of this polynomial are also the roots of the original polynomial.</p></li>
+<li><p>The auxiliary polynomial <strong>divides the original polynomial</strong> (up to a nonzero scaling factor), and its roots are also roots of the original polynomial. These roots are symmetric about the origin; they may include imaginary-axis roots.</p></li>
 </ul>
 </section>
 <section id="exercise-1-zero-element-in-the-first-column">
-<h3>Exercise 1 - zero element in the first column<a class="headerlink" href="#exercise-1-zero-element-in-the-first-column" title="Link to this heading">#</a></h3>
+<h3>Exercise 1 — Zero element in the first column<a class="headerlink" href="#exercise-1-zero-element-in-the-first-column" title="Link to this heading">#</a></h3>
 <p>Consider the polynomial:</p>
 <div class="math notranslate nohighlight">
 \[p(s) = s^5 + s^4+ 2s^3+ 2s^2 + 3s + 15.\]</div>
-<p>Find the number of right-handed roots of <span class="math notranslate nohighlight">\(p(s)\)</span> using the Routh table.
-The Routh table will be:</p>
+<p>Find the number of right-half-plane roots of <span class="math notranslate nohighlight">\(p(s)\)</span> using the Routh table.
+The first rows of the Routh table are</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}\begin{array}{c|cccc}
     s^5 &amp; 1 &amp; 2 &amp; 3 \\
     s^4 &amp; 1 &amp; 2 &amp; 15 \\
     s^3 &amp; 0 &amp; -12
 \end{array}\end{split}\]</div>
-<p>We replace <span class="math notranslate nohighlight">\(0\)</span> by <span class="math notranslate nohighlight">\(\varepsilon\)</span>, and continue:</p>
+<p>We replace the leading zero with <span class="math notranslate nohighlight">\(\varepsilon&gt;0\)</span> and continue, taking <span class="math notranslate nohighlight">\(\varepsilon\to0^+\)</span> when determining signs:</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}\begin{array}{c|cccc}
     s^5 &amp; 1 &amp; 2 &amp; 3 \\
@@ -694,15 +697,15 @@ d_2 = \frac{15\varepsilon}{\varepsilon}=15.\]</div>
     s^0 &amp; f_1&gt;0
 \end{array}\end{split}\]</div>
 </div>
-<p>There are <strong>two sign variations</strong> in the first column, so we have <strong>two right-handed roots</strong>. A system with <span class="math notranslate nohighlight">\(p(s)\)</span> as its denominator is <strong>not stable</strong>.</p>
+<p>There are <strong>two sign changes</strong> in the first column, so <span class="math notranslate nohighlight">\(p(s)\)</span> has <strong>two right-half-plane roots</strong>. Therefore, <span class="math notranslate nohighlight">\(p(s)\)</span> is not Hurwitz, and a proper transfer function having <span class="math notranslate nohighlight">\(p(s)\)</span> as its denominator after any pole-zero cancellations is not BIBO stable.</p>
 </section>
-<section id="exercise-row-of-zeros">
-<h3>Exercise - row of zeros<a class="headerlink" href="#exercise-row-of-zeros" title="Link to this heading">#</a></h3>
+<section id="exercise-2-row-of-zeros">
+<h3>Exercise 2 — Row of zeros<a class="headerlink" href="#exercise-2-row-of-zeros" title="Link to this heading">#</a></h3>
 <p>Consider the polynomial:</p>
 <div class="math notranslate nohighlight">
 \[p(s) = s^6 + s^5 - 2s^4 - 3s^3 - 7s^2 - 4s - 4.\]</div>
-<p>We find the number of right-handed roots of <span class="math notranslate nohighlight">\(p(s)\)</span>.</p>
-<p>The Routh table will be:</p>
+<p>Find the number of right-half-plane roots of <span class="math notranslate nohighlight">\(p(s)\)</span>.</p>
+<p>The first rows of the Routh table are</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}\begin{array}{c|cccc}
     s^6 &amp; 1 &amp; -2 &amp; -7 &amp; -4 \\
@@ -712,13 +715,20 @@ d_2 = \frac{15\varepsilon}{\varepsilon}=15.\]</div>
 \end{array}\end{split}\]</div>
 <div class="seealso dropdown admonition">
 <p class="admonition-title">Click here for the derivation of the table elements</p>
-<p>Here:</p>
+<p>Here, we denote the coefficients of <span class="math notranslate nohighlight">\(p(s)\)</span> by <span class="math notranslate nohighlight">\(a_6,\ldots,a_0\)</span>.</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}c_1 &amp;= \frac{b_5b_4 - b_6b_3}{b_5} = \frac{1 \cdot -2 - (1 \cdot -3)}{1} = \frac{1}{1} = 1, \\
-c_2 &amp;= \frac{b_5b_2 - b_6b_1}{b_5} = \frac{1 \cdot -7 - (1 \cdot -4)}{1} = \frac{-3}{1} = -3, \\
-c_3 &amp;= \frac{b_1b_0 - b_6 \cdot 0}{b_5} = \frac{-4}{1} = -4, \\
-d_1 &amp;= \frac{c_1b_3 - b_6c_2}{c_1} = \frac{1 \cdot -3 - (1 \cdot -3)}{1} = 0, \\
-d_2 &amp;= \frac{c_1b_1 - b_5c_2}{c_1} = \frac{1 \cdot -4 - (1 \cdot -4)}{1} = 0.\end{split}\]</div>
+\[\begin{split}\begin{aligned}
+c_1 &amp;= \frac{a_5a_4-a_6a_3}{a_5}
+     =\frac{1(-2)-1(-3)}{1}=1,\\
+c_2 &amp;= \frac{a_5a_2-a_6a_1}{a_5}
+     =\frac{1(-7)-1(-4)}{1}=-3,\\
+c_3 &amp;= \frac{a_5a_0-a_6\cdot0}{a_5}
+     =\frac{1(-4)-1(0)}{1}=-4,\\
+d_1 &amp;= \frac{c_1a_3-a_5c_2}{c_1}
+     =\frac{1(-3)-1(-3)}{1}=0,\\
+d_2 &amp;= \frac{c_1a_1-a_5c_3}{c_1}
+     =\frac{1(-4)-1(-4)}{1}=0.
+\end{aligned}\end{split}\]</div>
 </div>
 <p>We have:</p>
 <div class="math notranslate nohighlight">
@@ -728,13 +738,13 @@ d_2 &amp;= \frac{c_1b_1 - b_5c_2}{c_1} = \frac{1 \cdot -4 - (1 \cdot -4)}{1} = 0
     s^4 &amp; 1 &amp; -3 &amp; -4 &amp; 0 \\
     s^3 &amp; 0 &amp; 0
 \end{array}\end{split}\]</div>
-<p>Since we obtained a row of zeros, we use the coefficients of the row <span class="math notranslate nohighlight">\(s^4\)</span> to generate a new polynomial:</p>
+<p>Since we obtained a row of zeros, we use the coefficients of the preceding row, <span class="math notranslate nohighlight">\(s^4\)</span>, to construct the auxiliary polynomial:</p>
 <div class="math notranslate nohighlight">
-\[q(s) = s^4 - 3s^2 - 4s^0.\]</div>
+\[q(s)=s^4-3s^2-4.\]</div>
 <p>Differentiating with respect to <span class="math notranslate nohighlight">\(s\)</span>:</p>
 <div class="math notranslate nohighlight">
 \[q'(s) = 4s^3 - 6s.\]</div>
-<p>We replace the coefficients of <span class="math notranslate nohighlight">\(q'(s)\)</span> with the zeros in the Routh table:</p>
+<p>We replace the zero row of the Routh table with the coefficients of <span class="math notranslate nohighlight">\(q'(s)\)</span>:</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}\begin{array}{c|cccc}
     s^6 &amp; 1 &amp; -2 &amp; -7 &amp; -4 \\
@@ -749,10 +759,16 @@ d_2 &amp;= \frac{c_1b_1 - b_5c_2}{c_1} = \frac{1 \cdot -4 - (1 \cdot -4)}{1} = 0
 <p class="admonition-title">Click here for the derivation of the table elements</p>
 <p>Here,</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}e_1 &amp;= \frac{d_1c_2 - c_1d_2}{d_1} = \frac{4 \cdot -3 - (1 \cdot -6)}{4} = -\frac{6}{4}, \\
-e_2 &amp;= \frac{d_1c_3 - c_1d_3}{d_1} = \frac{-4 \cdot 4}{4} = -4, \\
-f_1 &amp;= \frac{e_1d_2 - e_2d_1}{e_1} = \frac{-(6/4) \cdot -6 - (4 \cdot -4)}{-6/4} = -\frac{50}{3}, \\
-g_1 &amp;= \frac{f_1e_2 - f_2e_1}{f_1} = \frac{-50/3 \cdot -4}{-50/3} = -4.\end{split}\]</div>
+\[\begin{split}\begin{aligned}
+e_1 &amp;= \frac{d_1c_2-c_1d_2}{d_1}
+     =\frac{4(-3)-1(-6)}4=-\frac32,\\
+e_2 &amp;= \frac{d_1c_3-c_1d_3}{d_1}
+     =\frac{4(-4)-1(0)}4=-4,\\
+f_1 &amp;= \frac{e_1d_2-d_1e_2}{e_1}
+     =\frac{(-3/2)(-6)-4(-4)}{-3/2}=-\frac{50}{3},\\
+g_1 &amp;= \frac{f_1e_2-e_1f_2}{f_1}
+     =\frac{(-50/3)(-4)-(-3/2)(0)}{-50/3}=-4.
+\end{aligned}\end{split}\]</div>
 <p>Thus, the final Routh table is:</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}\begin{array}{c|cccc}
@@ -760,12 +776,16 @@ g_1 &amp;= \frac{f_1e_2 - f_2e_1}{f_1} = \frac{-50/3 \cdot -4}{-50/3} = -4.\end{
     s^5 &amp; 1 &amp; -3 &amp; -4 &amp; 0 \\
     s^4 &amp; 1 &amp; -3 &amp; -4 &amp; 0 \\
     s^3 &amp; 4 &amp; -6 \\
-    s^2 &amp; -6/4 &amp; -4 \\
+    s^2 &amp; -3/2 &amp; -4 \\
     s^1 &amp; -50/3 &amp; 0 \\
     s^0 &amp; -4
 \end{array}\end{split}\]</div>
 </div>
-<p>Here we have <strong>one sign variation</strong> in the first column, so there is <strong>one right-handed root</strong>. A system with <span class="math notranslate nohighlight">\(p(s)\)</span> as its denominator is <strong>not stable</strong>.</p>
+<p>There is <strong>one sign change</strong> in the first column, so <span class="math notranslate nohighlight">\(p(s)\)</span> has <strong>one right-half-plane root</strong>. The polynomial is not Hurwitz, and a proper transfer function having <span class="math notranslate nohighlight">\(p(s)\)</span> as its denominator after any pole-zero cancellations is not BIBO stable.</p>
+<p>Because the table contains a row of zeros, we can also examine the auxiliary polynomial to identify its symmetric roots:</p>
+<div class="math notranslate nohighlight">
+\[q(s)=s^4-3s^2-4=(s^2-4)(s^2+1).\]</div>
+<p>Thus <span class="math notranslate nohighlight">\(p(s)\)</span> has the roots <span class="math notranslate nohighlight">\(s=\pm2\)</span> and <span class="math notranslate nohighlight">\(s=\pm i\)</span>, including two roots on the imaginary axis. The root <span class="math notranslate nohighlight">\(s=2\)</span> agrees with the count of one right-half-plane root obtained from the Routh table.</p>
 </section>
 </section>
 </section>
@@ -836,7 +856,7 @@ g_1 &amp;= \frac{f_1e_2 - f_2e_1}{f_1} = \frac{-50/3 \cdot -4}{-50/3} = -4.\end{
   <nav class="bd-toc-nav page-toc">
     <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#transfer-functions">Transfer Functions</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#important-laplace-transformations">Important Laplace Transformations</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#important-laplace-transforms">Important Laplace Transforms</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#stability-theorems-for-transfer-functions">Stability Theorems for Transfer Functions</a><ul class="nav section-nav flex-column">
@@ -847,8 +867,8 @@ g_1 &amp;= \frac{f_1e_2 - f_2e_1}{f_1} = \frac{-50/3 \cdot -4}{-50/3} = -4.\end{
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#routh-stability-test">Routh Stability Test</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#properties">Properties</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-1-zero-element-in-the-first-column">Exercise 1 - zero element in the first column</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-row-of-zeros">Exercise - row of zeros</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-1-zero-element-in-the-first-column">Exercise 1 — Zero element in the first column</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-2-row-of-zeros">Exercise 2 — Row of zeros</a></li>
 </ul>
 </li>
 </ul>

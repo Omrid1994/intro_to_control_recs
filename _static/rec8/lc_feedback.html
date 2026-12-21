@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LC circuit and feedback</title>
+<style>
+:root{--ink:#162c3c;--muted:#536b7c;--blue:#297bb2;--teal:#147b77;--red:#b8423b;--purple:#795ca3;--line:#d7e2e9;--soft:#f4f8fa;--gold:#b77928}
+*{box-sizing:border-box}body{margin:0;background:white;color:var(--ink);font:15px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}button,input{font:inherit}button,input[type=range]{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #50a9bb;outline-offset:3px}.lab{padding:16px;border:1px solid #aacbd6;border-radius:12px;background:#f6fafb;max-width:1300px;margin:auto}.lab h2{margin:0 0 5px;font-size:1.28rem;line-height:1.25}.lab header p{margin:0;color:var(--muted);font-size:.88rem}.mode-switch{display:flex;border:1px solid #b7cbd5;border-radius:8px;overflow:hidden;margin:14px 0 10px;background:white}.mode-switch button{flex:1;border:0;font-weight:650;font-size:.84rem;border-right:1px solid #b7cbd5;background:white;color:var(--ink);padding:10px 4px}.mode-switch button:last-child{border-right:none}.mode-switch button[aria-pressed=true]{background:#19506a;color:white}.settings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.control{background:white;padding:8px 10px;border:1px solid var(--line);border-radius:9px;min-width:0}.control label{display:flex;justify-content:space-between;gap:7px;font-size:.81rem;font-weight:650}.control output{color:#195b7d;white-space:nowrap;font-variant-numeric:tabular-nums}.control input{width:100%;accent-color:#195b7d;margin:8px 0 0}.hidden{display:none!important}.model{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.model-card,.plot-card{background:white;border:1px solid var(--line);border-radius:10px;padding:10px;min-width:0}.small{font-size:.76rem;color:var(--muted);font-weight:650}.formula{font:1.06rem "Cambria Math","STIX Two Math",Georgia,serif;display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin:6px 0}.matrix{position:relative;display:inline-grid;gap:2px 11px;padding:3px 9px;font-variant-numeric:tabular-nums;text-align:center;align-items:center;font-size:1.05rem}.matrix:before,.matrix:after{content:"";position:absolute;top:0;bottom:0;width:6px;border:1.5px solid #38586a}.matrix:before{left:0;border-right:0}.matrix:after{right:0;border-left:0}.status{border-left:4px solid var(--teal);background:#e9f5ed;border-radius:7px;padding:9px 11px;font-size:.83rem}.status[data-state=marginal]{border-color:var(--gold);background:#fff5e5}.status[data-state=unstable]{border-color:var(--red);background:#fbece8}.status strong{display:block;margin-bottom:3px;font-size:.93rem}.plots{display:grid;grid-template-columns:1fr 1fr;gap:10px}.plot-card h3{font-size:.93rem;margin:0 0 4px}.plot-card canvas{display:block;width:100%;height:280px}.wide{grid-column:1/-1}.wide canvas{height:270px}.legend{display:flex;flex-wrap:wrap;gap:10px 13px;color:var(--muted);font-size:.75rem;margin:4px 0 0;align-items:center}.key{display:inline-block;width:15px;height:3px;background:var(--blue);vertical-align:middle;margin-right:5px}.key.dot{width:9px;height:9px;border-radius:50%}.key.cross{height:auto;background:none;color:var(--red);font-size:16px;line-height:10px;text-align:center}.caption{font-size:.78rem;color:var(--muted);margin:4px 0 0}.controls-time{display:flex;align-items:center;gap:10px;margin-top:11px;flex-wrap:wrap}.controls-time button{background:white;color:var(--ink);border:1px solid #b7cbd5;border-radius:7px;padding:7px 12px;font-size:.83rem;font-weight:650}.controls-time button:hover{background:#e5eff3}.controls-time input{flex:1;min-width:100px;accent-color:#195b7d}.controls-time output{font-size:.82rem;font-variant-numeric:tabular-nums}.readout{display:flex;gap:7px 16px;font-size:.8rem;color:var(--ink);font-variant-numeric:tabular-nums;flex-wrap:wrap;margin-top:8px}.readout span{font-weight:650}.note{margin:10px 0 0;color:var(--muted);font-size:.78rem}.root-values{font-size:.82rem;font-variant-numeric:tabular-nums;color:var(--ink);margin-top:3px;min-height:21px}
+@media(max-width:680px){.lab{padding:10px}.settings{grid-template-columns:repeat(2,minmax(0,1fr))}.plots{grid-template-columns:1fr}.model{grid-template-columns:1fr}.plot-card canvas{height:255px}.wide canvas{height:250px}.mode-switch button{font-size:.75rem}.formula{font-size:1rem}}@media(max-width:360px){.lab{padding:7px}.control{padding:6px}.control label{font-size:.75rem}.mode-switch button{font-size:.68rem}}
+</style>
+</head>
+<body>
+<section class="lab">
+<header><h2>LC circuit and feedback</h2><p>Homogeneous response for L = 1 H and C<sub>cap</sub> = 1 F. The applied voltage (open loop) or reference (feedback) is zero.</p></header>
+<div class="mode-switch" aria-label="System type">
+<button data-mode="open" aria-pressed="true">Open loop</button><button data-mode="prop" aria-pressed="false">Proportional</button><button data-mode="integ" aria-pressed="false">Integral</button>
+</div>
+<div class="settings">
+<div class="control hidden" id="k-card"><label for="k">Proportional gain k <output id="k-out">1.00</output></label><input id="k" type="range" min="-1" max="4" value="1" step=".05"></div>
+<div class="control"><label for="v0">v<sub>C</sub>(0) <output id="v0-out">1.0 V</output></label><input id="v0" type="range" min="-2" max="2" value="1" step=".1"></div>
+<div class="control"><label for="i0">i<sub>L</sub>(0) <output id="i0-out">0.0 A</output></label><input id="i0" type="range" min="-2" max="2" value="0" step=".1"></div>
+<div class="control hidden" id="z-card"><label for="z0">x<sub>c</sub>(0) <output id="z0-out">0.0 V</output></label><input id="z0" type="range" min="-2" max="2" value="0" step=".1"></div>
+</div>
+<div class="model">
+<div class="model-card">
+<div class="small">State matrix and state dimension</div>
+<div class="formula"><span id="matrix-label">A =</span><span id="mat" class="matrix" aria-label="State matrix"></span></div>
+<div id="state-desc" class="caption"></div>
+</div>
+<div class="status" data-state="marginal" id="status" aria-live="polite"><strong id="status-title"></strong><span id="status-detail"></span></div>
+</div>
+<div class="plots">
+<section class="plot-card"><h3>Eigenvalues of the state matrix</h3><canvas id="poles" aria-label="Complex plane showing eigenvalues" role="img"></canvas><div class="root-values" id="root-values"></div><div class="legend"><span><i class="key cross">×</i>Eigenvalue</span><span><i class="key" style="background:#d8eee4"></i>Open left half-plane</span></div></section>
+<section class="plot-card"><h3 id="phase-title">State-space trajectory</h3><canvas id="phase" aria-label="Capacitor voltage and inductor current trajectory" role="img"></canvas><div class="legend"><span><i class="key" style="background:var(--teal)"></i>Trajectory</span><span><i class="key dot" style="background:var(--gold)"></i>Initial state</span><span><i class="key dot" style="background:var(--teal)"></i>State at selected time</span></div><p class="caption" id="phase-caption">The voltage and current are the two states.</p></section>
+<section class="plot-card wide"><h3>Time response</h3><canvas id="response" aria-label="State components as functions of time" role="img"></canvas><div class="legend"><span><i class="key"></i>v<sub>C</sub> [V]</span><span><i class="key" style="background:var(--gold)"></i>i<sub>L</sub> [A]</span><span id="z-legend" class="hidden"><i class="key" style="background:var(--purple)"></i>x<sub>c</sub> [V]</span></div><div class="caption">State components on a shared numerical vertical scale (units indicated in the legend).</div></section>
+</div>
+<div class="controls-time"><button id="play">▶ Play</button><button id="reset">Reset</button><label for="time" class="small">Time</label><input id="time" type="range" min="0" max="15" value="15" step=".025" aria-label="Time cursor in seconds"><output id="time-out">15.00 s</output></div>
+<div class="readout" id="readout"></div>
+<p class="note" id="note">The ideal LC circuit has no damping; it preserves stored energy when u = 0.</p>
+</section>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const colors={ink:'#243b4a',muted:'#5a7180',grid:'#e0e8eb',axis:'#89a2b0',blue:'#297bb2',teal:'#147b77',red:'#b8423b',gold:'#b77928',purple:'#795ca3'};
+const TMAX=15, N=600;
+let mode='open',data=[],roots=[],anim=0,lastFrame=null,playing=false,params;
+function fixed(x,n=2){return (Math.abs(x)<0.5*10**(-n)?0:x).toFixed(n).replace('-','−')}
+function eigenvalues(m,k){
+ if(m==='open')return [[0,1],[0,-1]];
+ if(m==='integ')return [[0,0],[0,Math.SQRT2],[0,-Math.SQRT2]];
+ const q=k/2,d=q*q-1;
+ return d>=0?[[-q+Math.sqrt(d),0],[-q-Math.sqrt(d),0]]:[[-q,Math.sqrt(-d)],[-q,-Math.sqrt(-d)]];
+}
+function sample(m,k,v0,i0,z0,t){
+ if(m==='integ'){
+  const eq=(v0+z0)/2,w=Math.SQRT2,a=v0-eq,c=Math.cos(w*t),s=Math.sin(w*t);
+  const v=eq+a*c+i0*s/w,i=-w*a*s+i0*c;
+  return [v,i,v0+z0-v];
+ }
+ const q=m==='prop'?k/2:0,d=1-q*q;
+ let c,s;
+ if(Math.abs(d)<1e-12){c=1;s=t}
+ else if(d>0){const w=Math.sqrt(d);c=Math.cos(w*t);s=Math.sin(w*t)/w}
+ else{const w=Math.sqrt(-d);c=Math.cosh(w*t);s=Math.sinh(w*t)/w}
+ const f=Math.exp(-q*t);
+ return [f*(v0*c+(i0+q*v0)*s),f*(i0*c-(v0+q*i0)*s)];
+}
+function readParams(){return {k:+$('k').value,v0:+$('v0').value,i0:+$('i0').value,z0:+$('z0').value}}
+function updateModel(){
+ params=readParams();
+ const {k,v0,i0,z0}=params;
+ $('k-out').textContent=fixed(k);$('v0-out').textContent=fixed(v0,1)+' V';$('i0-out').textContent=fixed(i0,1)+' A';$('z0-out').textContent=fixed(z0,1)+' V';
+ $('k-card').classList.toggle('hidden',mode!=='prop');$('z-card').classList.toggle('hidden',mode!=='integ');$('z-legend').classList.toggle('hidden',mode!=='integ');
+ const matrix=mode==='integ'?[[0,1,0],[-1,0,1],[0,-1,0]]:[[0,1],[-1,mode==='prop'?-k:0]];
+ $('matrix-label').innerHTML=mode==='open'?'A =':'A<sub>cl</sub> =';
+ $('mat').style.gridTemplateColumns='repeat('+matrix.length+', auto)';
+ $('mat').replaceChildren(...matrix.flat().map(x=>{let e=document.createElement('span');e.textContent=Number.isInteger(x)?fixed(x,0):fixed(x,2);return e}));
+ $('mat').setAttribute('aria-label','State matrix: '+matrix.map(r=>r.join(', ')).join('; '));
+ $('state-desc').textContent=mode==='integ'?'3 states: capacitor voltage, inductor current, controller state.':'2 states: capacitor voltage and inductor current.';
+ const type=mode==='prop'&&k>0?'stable':mode==='prop'&&k<0?'unstable':'marginal';
+ const title=type==='stable'?'Asymptotically stable':type==='unstable'?'Unstable':'Not asymptotically stable';
+ const details=mode==='integ'?'Eigenvalues at 0 and ±j√2. A constant mode and oscillatory modes are present.':mode==='open'?'Eigenvalues at ±j. The ideal circuit oscillates without damping.':k>0?'Both eigenvalues lie in the open LHP. Every zero-reference trajectory converges to the origin.':k<0?'Eigenvalues have positive real parts. Nonzero homogeneous responses grow.':'The zero-gain system has the same homogeneous dynamics as the open-loop circuit.';
+ $('status').dataset.state=type;$('status-title').textContent=title;$('status-detail').textContent=details;
+ $('phase-title').textContent=mode==='integ'?'Projection onto plant states':'State-space trajectory';
+ $('phase-caption').textContent=mode==='integ'?'The full state is three-dimensional; the plot shows only (v_C, i_L).':'The voltage and current are the two states.';
+ $('note').textContent=mode==='integ'?'For zero reference, v_C + x_c is constant. The eigenvalue at zero does not appear as a pole of the reference-to-output transfer function.':mode==='prop'?'Positive k acts as damping (negative k acts as negative damping). At k = 2 the two eigenvalues coincide at −1.':'The ideal LC circuit has no damping; it preserves stored energy when u = 0.';
+ roots=eigenvalues(mode,k);
+ $('root-values').textContent='λ = '+roots.map(([re,im])=>Math.abs(im)<1e-10?fixed(re):Math.abs(re)<1e-10?(im>=0?'j':'−j')+fixed(Math.abs(im)):fixed(re)+(im>=0?' + j':' − j')+fixed(Math.abs(im))).join(', ');
+ data=Array.from({length:N+1},(_,j)=>({t:j*TMAX/N,x:sample(mode,k,v0,i0,z0,j*TMAX/N)}));
+ draw();
+}
+function initCanvas(id){
+ const canvas=$(id); const w=Math.max(1,canvas.clientWidth),h=Math.max(1,canvas.clientHeight),dpr=Math.min(2,window.devicePixelRatio||1);
+ if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr)}
+ const c=canvas.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,w,h);c.lineJoin='round';c.lineCap='round';return {c,w,h};
+}
+function niceStep(v){
+ if(v<=0||!isFinite(v))return 1;const pow=10**Math.floor(Math.log10(v)),x=v/pow;return (x<1.6?1:x<3.2?2:x<7?5:10)*pow;
+}
+function tick(v){return Math.abs(v)<1e-9?'0':Math.abs(v)>=1e4?Number(v).toExponential(1).replace('-','−'):Number(v.toPrecision(3)).toString().replace('-','−')}
+function plotAxes(id,xmin,xmax,ymin,ymax,opt={}){
+ const {c,w,h}=initCanvas(id),m={l:48,r:14,t:14,b:34};
+ let pw=w-m.l-m.r,ph=h-m.t-m.b;
+ if(opt.equal){const scale=Math.min(pw/(xmax-xmin),ph/(ymax-ymin));const npw=scale*(xmax-xmin),nph=scale*(ymax-ymin);m.l+=(pw-npw)/2;m.t+=(ph-nph)/2;pw=npw;ph=nph}
+ const X=v=>m.l+(v-xmin)/(xmax-xmin)*pw,Y=v=>m.t+ph-(v-ymin)/(ymax-ymin)*ph;
+ if(opt.shade){c.fillStyle='#ebf6ef';c.fillRect(m.l,m.t,X(0)-m.l,ph)}
+ c.font='11px system-ui';c.fillStyle=colors.muted;c.strokeStyle=colors.grid;c.lineWidth=1;
+ const dx=opt.dx||niceStep((xmax-xmin)/5),dy=opt.dy||niceStep((ymax-ymin)/4);
+ c.textAlign='center';c.textBaseline='top';
+ for(let x=Math.ceil(xmin/dx-1e-8)*dx;x<=xmax+dx*1e-7;x+=dx){const px=X(x);c.beginPath();c.moveTo(px,m.t);c.lineTo(px,m.t+ph);c.stroke();c.fillText(tick(x),px,m.t+ph+5)}
+ c.textAlign='right';c.textBaseline='middle';
+ for(let y=Math.ceil(ymin/dy-1e-8)*dy;y<=ymax+dy*1e-7;y+=dy){const py=Y(y);c.beginPath();c.moveTo(m.l,py);c.lineTo(m.l+pw,py);c.stroke();c.fillText(tick(y),m.l-6,py)}
+ c.strokeStyle=colors.axis;c.lineWidth=1.15;c.strokeRect(m.l,m.t,pw,ph);
+ if(xmin<=0&&xmax>=0){c.beginPath();c.moveTo(X(0),m.t);c.lineTo(X(0),m.t+ph);c.stroke()}
+ if(ymin<=0&&ymax>=0){c.beginPath();c.moveTo(m.l,Y(0));c.lineTo(m.l+pw,Y(0));c.stroke()}
+ c.fillStyle=colors.ink;c.font='600 11px system-ui';c.textAlign='center';c.textBaseline='bottom';c.fillText(opt.xlabel||'',m.l+pw/2,h-1);
+ if(opt.ylabel){c.save();c.translate(Math.max(10,m.l-39),m.t+ph/2);c.rotate(-Math.PI/2);c.fillText(opt.ylabel,0,0);c.restore()}
+ return {c,w,h,X,Y,l:m.l,t:m.t,pw,ph};
+}
+function clip(p,fn){const c=p.c;c.save();c.beginPath();c.rect(p.l,p.t,p.pw,p.ph);c.clip();fn();c.restore()}
+function line(p,points,col,lw=2,dashed=false){
+ const c=p.c;c.strokeStyle=col;c.lineWidth=lw;c.setLineDash(dashed?[5,4]:[]);c.beginPath();points.forEach(([x,y],j)=>j?c.lineTo(p.X(x),p.Y(y)):c.moveTo(p.X(x),p.Y(y)));c.stroke();c.setLineDash([]);
+}
+function marker(p,x,y,color,r=4){const c=p.c;c.beginPath();c.arc(p.X(x),p.Y(y),r,0,Math.PI*2);c.fillStyle=color;c.fill();c.strokeStyle='white';c.lineWidth=1.2;c.stroke()}
+function cross(p,x,y){const c=p.c,cx=p.X(x),cy=p.Y(y);c.strokeStyle=colors.red;c.lineWidth=2.5;c.beginPath();c.moveTo(cx-5,cy-5);c.lineTo(cx+5,cy+5);c.moveTo(cx-5,cy+5);c.lineTo(cx+5,cy-5);c.stroke()}
+function draw(){
+ if(!data.length)return;
+ const t=+$('time').value, {k,v0,i0,z0}=params, cur=sample(mode,k,v0,i0,z0,t);
+ const pp=plotAxes('poles',-4.2,1.25,-1.8,1.8,{equal:true,shade:true,dx:1,dy:1,xlabel:'Real part',ylabel:'Imaginary part'});
+ roots.forEach(([r,i])=>cross(pp,r,i));if(mode==='prop'&&Math.abs(k-2)<1e-10){pp.c.fillStyle=colors.red;pp.c.font='11px system-ui';pp.c.textAlign='left';pp.c.fillText('×2',pp.X(-1)+9,pp.Y(0)-9)}
+ const a=Math.max(0.25,...data.flatMap(d=>[Math.abs(d.x[0]),Math.abs(d.x[1])]))*1.08;
+ const pq=plotAxes('phase',-a,a,-a,a,{equal:true,xlabel:'v_C [V]',ylabel:'i_L [A]'});
+ clip(pq,()=>{line(pq,data.map(d=>[d.x[0],d.x[1]]),'#b8d6d1',1.5);
+ const past=data.filter(d=>d.t<=t).map(d=>[d.x[0],d.x[1]]);past.push([cur[0],cur[1]]);line(pq,past,colors.teal,2.2);
+ marker(pq,v0,i0,colors.gold,4.5);marker(pq,cur[0],cur[1],colors.teal,4.5)});
+ const b=Math.max(.25,...data.flatMap(d=>d.x.map(Math.abs)))*1.08;
+ const pr=plotAxes('response',0,TMAX,-b,b,{dx:3,xlabel:'Time [s]',ylabel:'State component'});
+ clip(pr,()=>{[colors.blue,colors.gold,colors.purple].slice(0,cur.length).forEach((col,i)=>line(pr,data.map(d=>[d.t,d.x[i]]),col,1.9));const c=pr.c;c.strokeStyle='#688597';c.lineWidth=1.3;c.setLineDash([4,4]);c.beginPath();c.moveTo(pr.X(t),pr.t);c.lineTo(pr.X(t),pr.t+pr.ph);c.stroke();c.setLineDash([]);cur.forEach((x,i)=>marker(pr,t,x,[colors.blue,colors.gold,colors.purple][i],3.5))});
+ $('time-out').textContent=fixed(t)+' s';
+ $('readout').innerHTML='<span>v<sub>C</sub> = '+fixed(cur[0],3)+' V</span><span>i<sub>L</sub> = '+fixed(cur[1],3)+' A</span>'+(mode==='integ'?'<span>x<sub>c</sub> = '+fixed(cur[2],3)+' V</span>':'');
+}
+function stop(){if(anim)cancelAnimationFrame(anim);anim=0;playing=false;lastFrame=null;$('play').textContent='▶ Play'}
+// Store continuous animation time separately so the slider's discrete step never stalls animation.
+let animationTime=0;
+function frame(ts){if(!playing)return;if(lastFrame===null)lastFrame=ts;animationTime=Math.min(TMAX,animationTime+2*Math.min(.1,(ts-lastFrame)/1000));lastFrame=ts;$('time').value=animationTime;draw();if(animationTime>=TMAX)stop();else anim=requestAnimationFrame(frame)}
+function changeMode(m){stop();mode=m;document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===m)));updateModel()}
+document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>changeMode(b.dataset.mode)));
+['k','v0','i0','z0'].forEach(id=>$(id).addEventListener('input',()=>{stop();updateModel()}));
+$('time').addEventListener('input',()=>{stop();draw()});
+$('play').addEventListener('click',()=>{if(playing){stop();return}animationTime=+$('time').value>=TMAX?0:+$('time').value;$('time').value=animationTime;playing=true;lastFrame=null;$('play').textContent='❚❚ Pause';anim=requestAnimationFrame(frame)});
+$('reset').addEventListener('click',()=>{stop();$('k').value=1;$('v0').value=1;$('i0').value=0;$('z0').value=0;$('time').value=TMAX;changeMode('open')});
+window.addEventListener('resize',draw);
+updateModel();
+</script>
+</body></html>

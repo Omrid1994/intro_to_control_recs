@@ -34,9 +34,9 @@
     <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=a3416100" />
     <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=13237357" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css?v=be8a1c11" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
-    <link rel="stylesheet" type="text/css" href="_static/proof.css" />
+    <link rel="stylesheet" type="text/css" href="_static/proof.css?v=b4b7a797" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
   
   <!-- So that users can add custom icons -->
@@ -395,15 +395,15 @@
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#feedback-connection">Feedback Connection</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#stability-analysis-of-a-closed-loop-system-using-rouths-criterion">Stability Analysis of a Closed Loop System using Routh’s Criterion</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise">Exercise</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#stability-analysis-of-a-closed-loop-system-using-rouths-criterion">Stability Analysis of a Closed-Loop System Using Routh’s Criterion</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-1">Exercise 1</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#solution">Solution</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">Exercise</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">Solution</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-2">Exercise 2</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Solution</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-block-diagrams">Exercise – Block Diagrams</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">Solution</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-block-diagrams">Exercise — Block Diagrams</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Solution</a></li>
 </ul>
             </nav>
         </div>
@@ -421,149 +421,162 @@
 <h2>Block Diagrams<a class="headerlink" href="#block-diagrams" title="Link to this heading">#</a></h2>
 <section id="basic-block">
 <h3>Basic Block<a class="headerlink" href="#basic-block" title="Link to this heading">#</a></h3>
-<p>Systems with transfer function <span class="math notranslate nohighlight">\( G(s) \)</span>, input <span class="math notranslate nohighlight">\( \hat{u}(s) \)</span>, and output <span class="math notranslate nohighlight">\( \hat{y}(s) \)</span> are described in the following manner:</p>
-<figure class="align-default" id="id1">
+<p>A system with transfer function <span class="math notranslate nohighlight">\(G(s)\)</span>, input <span class="math notranslate nohighlight">\(\hat{u}(s)\)</span>, and output <span class="math notranslate nohighlight">\(\hat{y}(s)\)</span> is represented as follows:</p>
+<figure class="align-default" id="fig-rec2-basic-block">
 <a class="reference internal image-reference" href="_images/1.png"><img alt="_images/1.png" src="_images/1.png" style="width: 70%;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 2 </span><span class="caption-text">A basic block.</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 2 </span><span class="caption-text">A basic block.</span><a class="headerlink" href="#fig-rec2-basic-block" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
-<p>Here</p>
+<p>Assuming zero initial conditions, we have</p>
 <div class="math notranslate nohighlight">
 \[
-\hat{y}(s) = G(s)\hat{u}(s),
+    \hat{y}(s)=G(s)\hat{u}(s),
 \]</div>
-<p>and</p>
+<p>and hence</p>
 <div class="math notranslate nohighlight">
 \[
-G(s) = \frac{\hat{y}(s)}{\hat{u}(s)}.
+    G(s)=\frac{\hat{y}(s)}{\hat{u}(s)}.
 \]</div>
 </section>
 <section id="series-connection">
 <h3>Series Connection<a class="headerlink" href="#series-connection" title="Link to this heading">#</a></h3>
-<figure class="align-default" id="id2">
+<figure class="align-default" id="fig-rec2-series">
 <a class="reference internal image-reference" href="_images/2.png"><img alt="_images/2.png" src="_images/2.png" style="width: 70%;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 3 </span><span class="caption-text">Two blocks in series connection.</span><a class="headerlink" href="#id2" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 3 </span><span class="caption-text">Two blocks connected in series.</span><a class="headerlink" href="#fig-rec2-series" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
-<p>We want to relate the output <span class="math notranslate nohighlight">\( \hat{y}_2(s) \)</span> to the input <span class="math notranslate nohighlight">\( \hat{u}_1(s) \)</span>. From the first block:</p>
+<p>We want to relate the output <span class="math notranslate nohighlight">\(\hat{y}_2(s)\)</span> to the input <span class="math notranslate nohighlight">\(\hat{u}_1(s)\)</span>. From the first block,</p>
 <div class="math notranslate nohighlight">
-\[\hat{y}_1(s) = G_1(s) \hat{u}_1(s).\]</div>
-<p>From the second block</p>
+\[    \hat{y}_1(s)=G_1(s)\hat{u}_1(s).\]</div>
+<p>From the second block, whose input is the output of the first block,</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}
- \hat{y}_2(s)&amp;=G_2(s)\hat{y}_1(s)\\
- &amp;=G_2(s)G_1(s)\hat{u}_1(s).
+    \begin{aligned}
+        \hat{y}_2(s)&amp;=G_2(s)\hat{y}_1(s)\\
+                    &amp;=G_2(s)G_1(s)\hat{u}_1(s).
+    \end{aligned}
 \end{split}\]</div>
-<p>So finally we have:</p>
+<p>Thus, the equivalent transfer function is</p>
 <div class="math notranslate nohighlight">
 \[
-\frac{\hat{y}_2(s)}{\hat{u}_1(s)} = G_2(s) G_1(s).
+    \boxed{\frac{\hat{y}_2(s)}{\hat{u}_1(s)}=G_2(s)G_1(s)}.
 \]</div>
 </section>
 <section id="parallel-connection">
 <h3>Parallel Connection<a class="headerlink" href="#parallel-connection" title="Link to this heading">#</a></h3>
-<figure class="align-default" id="id3">
+<figure class="align-default" id="fig-rec2-parallel">
 <a class="reference internal image-reference" href="_images/3.png"><img alt="_images/3.png" src="_images/3.png" style="width: 70%;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 4 </span><span class="caption-text">Two blocks in parallel connection.</span><a class="headerlink" href="#id3" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 4 </span><span class="caption-text">Two blocks connected in parallel.</span><a class="headerlink" href="#fig-rec2-parallel" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
-<p>In this case</p>
+<p>In this case, the two blocks receive the same input and their outputs are added:</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}
-    \hat{y}(s)&amp;=\hat{y}_1(s)+\hat{y}_2(s)\\
-              &amp;=G_1(s)\hat{u}(s)+G_2(s)\hat{u}(s)\\
-              &amp;=\big(G_1(s)+G_2(s)\big)\hat{u}(s).
+    \begin{aligned}
+        \hat{y}(s)&amp;=\hat{y}_1(s)+\hat{y}_2(s)\\
+                  &amp;=G_1(s)\hat{u}(s)+G_2(s)\hat{u}(s)\\
+                  &amp;=[G_1(s)+G_2(s)]\hat{u}(s).
+    \end{aligned}
 \end{split}\]</div>
-<p>We have</p>
+<p>Thus, the equivalent transfer function is</p>
 <div class="math notranslate nohighlight">
 \[
-    \frac{\hat{y}(s)}{\hat{u}(s)}=G_1(s)+G_2(s).
+    \boxed{\frac{\hat{y}(s)}{\hat{u}(s)}=G_1(s)+G_2(s)}.
 \]</div>
 </section>
 <section id="feedback-connection">
 <h3>Feedback Connection<a class="headerlink" href="#feedback-connection" title="Link to this heading">#</a></h3>
 <p>Consider the negative feedback connection:</p>
-<figure class="align-default" id="id4">
+<figure class="align-default" id="fig-rec2-feedback">
 <a class="reference internal image-reference" href="_images/4.png"><img alt="_images/4.png" src="_images/4.png" style="width: 70%;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 5 </span><span class="caption-text">Two blocks in negative feedback connection.</span><a class="headerlink" href="#id4" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 5 </span><span class="caption-text">Two blocks in a negative feedback connection.</span><a class="headerlink" href="#fig-rec2-feedback" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>We have</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}
-    \hat{y}(s)&amp;=\hat{e}(s)G_1(s)\\
-              &amp;=G_1(s)\big(\hat{u}(s)-G_2(s)\hat{y}(s)\big),
+    \begin{aligned}
+        \hat{y}(s)&amp;=G_1(s)\hat{e}(s)\\
+                  &amp;=G_1(s)[\hat{u}(s)-G_2(s)\hat{y}(s)].
+    \end{aligned}
 \end{split}\]</div>
-<p>Thus,</p>
+<p>Rearranging,</p>
 <div class="math notranslate nohighlight">
 \[
-    \hat{y}(s)\big(1+G_1(s)G_2(s)\big)=G_1(s)\hat{u}(s).
+    [1+G_1(s)G_2(s)]\hat{y}(s)=G_1(s)\hat{u}(s).
 \]</div>
-<p>Finally we have</p>
+<p>Finally, the closed-loop transfer function is</p>
 <div class="math notranslate nohighlight">
 \[
-    \frac{\hat{y}(s)}{\hat{u}(s)}=T(s)=\frac{G_1(s)}{1+G_1(s)G_2(s)}.
+    \boxed{T(s)=\frac{\hat{y}(s)}{\hat{u}(s)}
+        =\frac{G_1(s)}{1+G_1(s)G_2(s)}}.
 \]</div>
 </section>
 </section>
 <section id="stability-analysis-of-a-closed-loop-system-using-rouths-criterion">
-<h2>Stability Analysis of a Closed Loop System using Routh’s Criterion<a class="headerlink" href="#stability-analysis-of-a-closed-loop-system-using-rouths-criterion" title="Link to this heading">#</a></h2>
-<section id="exercise">
-<h3>Exercise<a class="headerlink" href="#exercise" title="Link to this heading">#</a></h3>
-<p>Consider the following closed-loop system:</p>
-<figure class="align-default" id="feedback-connection-ex1">
+<h2>Stability Analysis of a Closed-Loop System Using Routh’s Criterion<a class="headerlink" href="#stability-analysis-of-a-closed-loop-system-using-rouths-criterion" title="Link to this heading">#</a></h2>
+<p>In the following exercises, we seek asymptotic stability of the closed-loop system by requiring its characteristic polynomial to be Hurwitz. As discussed in Recitation 1, for a proper rational transfer function BIBO stability is determined by its poles after any pole-zero cancellations; transfer-function stability alone does not rule out hidden unstable modes.</p>
+<section id="exercise-1">
+<h3>Exercise 1<a class="headerlink" href="#exercise-1" title="Link to this heading">#</a></h3>
+<p>Consider the following unity negative-feedback system:</p>
+<figure class="align-default" id="fig-rec2-feedback-ex1">
 <a class="reference internal image-reference" href="_images/Picture5.png"><img alt="_images/Picture5.png" src="_images/Picture5.png" style="width: 70%;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 6 </span><span class="caption-text">Negative feedback connection with loop-gain <span class="math notranslate nohighlight">\(G(s)\)</span>.</span><a class="headerlink" href="#feedback-connection-ex1" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 6 </span><span class="caption-text">Unity negative-feedback system with open-loop transfer function <span class="math notranslate nohighlight">\(G(s)\)</span>.</span><a class="headerlink" href="#fig-rec2-feedback-ex1" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
-<p>Where</p>
+<p>where</p>
 <div class="math notranslate nohighlight">
 \[
-G(s) = k\frac{(s+2)}{s(s+5)(s^2+2s+5)}.
+    G(s)=k\frac{s+2}{s(s+5)(s^2+2s+5)}.
 \]</div>
-<p>Find values of the gain <span class="math notranslate nohighlight">\( k \)</span> for which the closed-loop system is stable.</p>
+<p>Find the values of the real gain <span class="math notranslate nohighlight">\(k\)</span> for which the closed-loop system is asymptotically stable.</p>
 </section>
 <section id="solution">
 <h3>Solution<a class="headerlink" href="#solution" title="Link to this heading">#</a></h3>
-<p>We compute the transfer function of the closed-loop system:</p>
+<p>We compute the closed-loop transfer function:</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}
-    T(s)&amp;=\frac{G(s)}{1+G(s)}\\
-        &amp;=\frac{\frac{k(s+2)}{s(s+5)(s^2+2s+5)}}{1+\frac{k(s+2)}{s(s+5)(s^2+2s+5)}}\\
-        &amp;=\frac{k(s+2)}{s(s+5)(s^2+2s+5)+k(s+2)}.
+    \begin{aligned}
+        T(s)&amp;=\frac{G(s)}{1+G(s)}\\
+            &amp;=\frac{\dfrac{k(s+2)}{s(s+5)(s^2+2s+5)}}
+                    {1+\dfrac{k(s+2)}{s(s+5)(s^2+2s+5)}}\\
+            &amp;=\frac{k(s+2)}{s(s+5)(s^2+2s+5)+k(s+2)}.
+    \end{aligned}
 \end{split}\]</div>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
-<p>If we let <span class="math notranslate nohighlight">\(G(s)=\frac{n(s)}{d(s)}\)</span>, then</p>
+<p>If <span class="math notranslate nohighlight">\(G(s)=\frac{n(s)}{d(s)}\)</span>, then</p>
 <div class="math notranslate nohighlight">
 \[
-    T(s)=\frac{\frac{n(s)}{d(s)}}{1+\frac{n(s)}{d(s)}}=\frac{n(s)}{d(s)+n(s)}.
+    T(s)=\frac{\dfrac{n(s)}{d(s)}}{1+\dfrac{n(s)}{d(s)}}
+         =\frac{n(s)}{d(s)+n(s)}.
 \]</div>
+<p>For the unity negative-feedback realization considered here, using its characteristic denominator <span class="math notranslate nohighlight">\(d(s)\)</span> before cancellations, the characteristic polynomial is <span class="math notranslate nohighlight">\(d(s)+n(s)\)</span>.</p>
 </div>
-<p>The transfer function of the closed loop system is</p>
+<p>Expanding the denominator, we obtain</p>
 <div class="math notranslate nohighlight">
 \[
-T(s) = \frac{k(s+2)}{s^4+7s^3 + 15s^2 +(25+k)s + 2k}.
+    T(s)=\frac{k(s+2)}{s^4+7s^3+15s^2+(25+k)s+2k}.
 \]</div>
-<p>The poles of the system are the roots of the polynomial:</p>
+<p>The closed-loop characteristic polynomial is</p>
 <div class="math notranslate nohighlight">
 \[
-p(s)=s^4+7s^3 + 15s^2 +(25+k)s + 2k.
+    p(s)=s^4+7s^3+15s^2+(25+k)s+2k.
 \]</div>
-<p>We use the Routh stability test to determine the values of <span class="math notranslate nohighlight">\(k\)</span> for which all the roots of <span class="math notranslate nohighlight">\(p(s)\)</span> have a negative real value.</p>
+<p>We use the Routh stability test to determine the values of <span class="math notranslate nohighlight">\(k\)</span> for which all roots of <span class="math notranslate nohighlight">\(p(s)\)</span> have strictly negative real parts.</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}
 \begin{array}{c|ccc}
-s^4 &amp; 1 &amp; 15 &amp;2k\\
-s^3 &amp; 7 &amp; 25+k \\
-s^2 &amp; \frac{15\cdot 7-(25+k)}{7} &amp; 2k \\
-s^1 &amp; \frac{-k^2-43k+2000}{15\cdot 7-(25+k)}  \\
-s^0 &amp; 2k &amp;  
+    s^4&amp;1&amp;15&amp;2k\\
+    s^3&amp;7&amp;25+k&amp;0\\
+    s^2&amp;\dfrac{80-k}{7}&amp;2k&amp;0\\
+    s^1&amp;\dfrac{-k^2-43k+2000}{80-k}&amp;0&amp;0\\
+    s^0&amp;2k&amp;0&amp;0
 \end{array}
 \end{split}\]</div>
 <div class="seealso dropdown admonition">
@@ -572,103 +585,141 @@ s^0 &amp; 2k &amp;
 <div class="math notranslate nohighlight">
 \[\begin{split}
 \begin{array}{c|ccc}
-s^4 &amp; 1 &amp; 15 &amp;2k\\
-s^3 &amp; 7 &amp; 25+k \\
-s^2 &amp; b_1 &amp; b_2 \\
-s^1 &amp; c_1  \\
-s^0 &amp; d_2 &amp;  
+    s^4&amp;1&amp;15&amp;2k\\
+    s^3&amp;7&amp;25+k&amp;0\\
+    s^2&amp;b_1&amp;b_2&amp;0\\
+    s^1&amp;c_1&amp;0&amp;0\\
+    s^0&amp;d_1&amp;0&amp;0
 \end{array}
 \end{split}\]</div>
-<p>In this case:</p>
+<p>In this case,</p>
 <div class="math notranslate nohighlight">
-\[b_1 = \frac{7\cdot 15-1\cdot(25+k)}{7}, \quad
-b_2 = \frac{7\cdot 2k-1\cdot0}{7}=2k.\]</div>
+\[    b_1=\frac{7\cdot15-1\cdot(25+k)}{7}=\frac{80-k}{7},
+    \qquad
+    b_2=\frac{7\cdot2k-1\cdot0}{7}=2k.\]</div>
 <p>Moreover,</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}
-c_1&amp;=\frac{\frac{15\cdot 7-(25+k)}{7}\cdot(25+k)-14k}{\frac{15\cdot 7-(25+k)}{7}}\\
-   &amp;=\frac{\big(15\cdot 7-(25+k)\big)\cdot(25+k)-7\cdot 14k}{15\cdot 7-(25+k)}\\
-   &amp;=\frac{-k^2-43k+2000}{15\cdot 7-(25+k)}.
+    \begin{aligned}
+        c_1
+        &amp;=\frac{b_1(25+k)-7b_2}{b_1}\\
+        &amp;=\frac{\dfrac{80-k}{7}(25+k)-14k}{\dfrac{80-k}{7}}\\
+        &amp;=\frac{(80-k)(25+k)-98k}{80-k}\\
+        &amp;=\frac{-k^2-43k+2000}{80-k}.
+    \end{aligned}
 \end{split}\]</div>
-<p>Finally, we have:</p>
+<p>Finally, assuming the preceding pivots are nonzero,</p>
 <div class="math notranslate nohighlight">
-\[d_1 = \frac{\frac{-k^2-43k+2000}{15\cdot 7-(25+k)}\cdot 2k-0}{\frac{-k^2-43k+2000}{15\cdot 7-(25+k)}}=2k.\]</div>
+\[    d_1=\frac{c_1b_2-b_1\cdot0}{c_1}=b_2=2k.\]</div>
 </div>
-<p>Since the first two elements of the first column are positive, all other elements must also be positive. We obtain the following conditions:</p>
+<p>For <span class="math notranslate nohighlight">\(p(s)\)</span> to be Hurwitz, every entry in the first column must be strictly positive. Since the first two entries are positive, the conditions obtained from the remaining entries are as follows.</p>
+<p>First,</p>
 <div class="math notranslate nohighlight">
 \[
-    15\cdot 7-25-k&gt;0\rightarrow 80-k&gt;0\rightarrow k&lt;80.
+    \frac{80-k}{7}&gt;0
+    \quad\Longrightarrow\quad
+    \boxed{k&lt;80}.
 \]</div>
-<p>So far we have</p>
-<div class="math notranslate nohighlight">
-\[
-    \boxed{k&lt;80}
-\]</div>
-<p>Next, assuming <span class="math notranslate nohighlight">\(k&lt;80\)</span>, the denominator of <span class="math notranslate nohighlight">\(\frac{-k^2-43k+2000}{15\cdot 7-(25+k)}\)</span> is positive, so we can only focus on the numerator:</p>
+<p>Assuming <span class="math notranslate nohighlight">\(k&lt;80\)</span>, the denominator of the <span class="math notranslate nohighlight">\(s^1\)</span> entry is positive. Therefore, we only need to consider its numerator:</p>
 <div class="math notranslate nohighlight" id="equation-eq-inequality">
 <span class="eqno">(5)<a class="headerlink" href="#equation-eq-inequality" title="Link to this equation">#</a></span>\[    -k^2-43k+2000&gt;0.\]</div>
-<figure class="align-default" id="ex1">
+<figure class="align-default" id="fig-rec2-ex1-quadratic">
 <a class="reference internal image-reference" href="_images/output_(13).png"><img alt="_images/output_%2813%29.png" src="_images/output_%2813%29.png" style="width: 70%;" /></a>
+<figcaption>
+<p><span class="caption-number">Fig. 7 </span><span class="caption-text">The quadratic <span class="math notranslate nohighlight">\(f(k)=-k^2-43k+2000\)</span>.</span><a class="headerlink" href="#fig-rec2-ex1-quadratic" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
-<p>The value of <span class="math notranslate nohighlight">\(k\)</span> for which <a class="reference internal" href="#equation-eq-inequality">(5)</a> holds are the values for which the function <span class="math notranslate nohighlight">\(f(k)=-k^2-43k+2000\)</span> is positive. That is, the values of <span class="math notranslate nohighlight">\(k\)</span> which are between the roots of</p>
+<p>The values of <span class="math notranslate nohighlight">\(k\)</span> satisfying <a class="reference internal" href="#equation-eq-inequality">(5)</a> lie strictly between the roots of the quadratic equation</p>
 <div class="math notranslate nohighlight">
 \[
     -k^2-43k+2000=0.
 \]</div>
-<p>In this case,</p>
-<div class="math notranslate nohighlight">
-\[
-    -71.1\leq k\leq 28.1.
-\]</div>
-<p>Moreover, from the last row of the table we have</p>
-<div class="math notranslate nohighlight">
-\[
-    2k&gt;0\rightarrow k&gt;0.
-\]</div>
-<p>To summarize</p>
-<div class="math notranslate nohighlight">
-\[
-    \boxed{k&gt;0\quad \&amp; \quad k&lt;80\quad \&amp;\quad -71.1\leq k\leq 28.1}
-\]</div>
-<p>We take into account all inequality conditions</p>
-<figure class="align-default" id="ex1-1">
-<a class="reference internal image-reference" href="_images/inequalities1.png"><img alt="_images/inequalities1.png" src="_images/inequalities1.png" style="width: 70%;" /></a>
-</figure>
-<p>So the stability condition is <span class="math notranslate nohighlight">\(0&lt;k&lt;28.1\)</span>.</p>
-</section>
-<section id="id5">
-<h3>Exercise<a class="headerlink" href="#id5" title="Link to this heading">#</a></h3>
-<p>Consider the following feedback system:</p>
-<figure class="align-default" id="id6">
-<a class="reference internal image-reference" href="_images/Picture6.png"><img alt="_images/Picture6.png" src="_images/Picture6.png" style="width: 70%;" /></a>
-<figcaption>
-<p><span class="caption-number">Fig. 7 </span><span class="caption-text">Negative Feedback System with loop-gain <span class="math notranslate nohighlight">\(G(s)\)</span>.</span><a class="headerlink" href="#id6" title="Link to this image">#</a></p>
-</figcaption>
-</figure>
-<p>For which value of <span class="math notranslate nohighlight">\(k\)</span> is the closed loop system stable?</p>
-</section>
-<section id="id7">
-<h3>Solution<a class="headerlink" href="#id7" title="Link to this heading">#</a></h3>
-<p>The closed-loop system transfer function is</p>
+<p>Solving,</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}
- T(s)&amp;=\frac{G(s)}{1+G(s)}\\
- &amp;= \frac{k}{s(s^2+s+1)(s+2) + k}.
+    \begin{aligned}
+        k_{\pm}
+        &amp;=\frac{-43\pm\sqrt{43^2+4\cdot2000}}{2}\\
+        &amp;=\frac{-43\pm7\sqrt{201}}{2}.
+    \end{aligned}
 \end{split}\]</div>
-<p>The denominator of the closed-loop system transfer function is:</p>
+<p>Numerically, <span class="math notranslate nohighlight">\(k_-\approx-71.1211\)</span> and <span class="math notranslate nohighlight">\(k_+\approx28.1211\)</span>. Since the parabola opens downward,</p>
 <div class="math notranslate nohighlight">
 \[
-p(s)=s^4+3s^3+3s^2+2s+k.
+    \boxed{\frac{-43-7\sqrt{201}}{2}
+        &lt;k&lt;\frac{-43+7\sqrt{201}}{2}}.
 \]</div>
-<p>We use the Ruth stability test:</p>
+<p>The inequalities are strict because the numerator must be strictly positive.</p>
+<p>Finally, from the <span class="math notranslate nohighlight">\(s^0\)</span> row,</p>
+<div class="math notranslate nohighlight">
+\[
+    2k&gt;0\quad\Longrightarrow\quad\boxed{k&gt;0}.
+\]</div>
+<p>To summarize, the three conditions are</p>
+<div class="math notranslate nohighlight">
+\[
+    k&gt;0,\qquad k&lt;80,\qquad
+    \frac{-43-7\sqrt{201}}{2}&lt;k&lt;\frac{-43+7\sqrt{201}}{2}.
+\]</div>
+<p>We take the intersection of these intervals.</p>
+<figure class="align-default" id="fig-rec2-ex1-intervals">
+<a class="reference internal image-reference" href="_images/inequalities1.png"><img alt="_images/inequalities1.png" src="_images/inequalities1.png" style="width: 70%;" /></a>
+<figcaption>
+<p><span class="caption-number">Fig. 8 </span><span class="caption-text">Intersection of the stability inequalities. The endpoints of the resulting stability interval are excluded.</span><a class="headerlink" href="#fig-rec2-ex1-intervals" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>Therefore, the closed-loop system is asymptotically stable for</p>
+<div class="math notranslate nohighlight">
+\[
+    \boxed{0&lt;k&lt;\frac{-43+7\sqrt{201}}{2}}.
+\]</div>
+<p>The upper bound is approximately <span class="math notranslate nohighlight">\(28.1211\)</span>.</p>
+<p>At <span class="math notranslate nohighlight">\(k=0\)</span> the characteristic polynomial has a root at the origin, and at <span class="math notranslate nohighlight">\(k=k_+\)</span> the Routh table has a row of zeros and the characteristic polynomial has a pair of roots on the imaginary axis. Neither endpoint is asymptotically stable.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>At <span class="math notranslate nohighlight">\(k=0\)</span>, the transfer function from reference to output reduces to <span class="math notranslate nohighlight">\(T(s)=0\)</span>. Although this particular transfer function is BIBO stable, the characteristic polynomial still has a root at the origin. Hence this does not establish asymptotic stability of the feedback system.</p>
+</div>
+</section>
+<section id="exercise-2">
+<h3>Exercise 2<a class="headerlink" href="#exercise-2" title="Link to this heading">#</a></h3>
+<p>Consider the following unity negative-feedback system:</p>
+<figure class="align-default" id="fig-rec2-feedback-ex2">
+<a class="reference internal image-reference" href="_images/Picture6.png"><img alt="_images/Picture6.png" src="_images/Picture6.png" style="width: 70%;" /></a>
+<figcaption>
+<p><span class="caption-number">Fig. 9 </span><span class="caption-text">Unity negative-feedback system with open-loop transfer function <span class="math notranslate nohighlight">\(G(s)\)</span>.</span><a class="headerlink" href="#fig-rec2-feedback-ex2" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>The open-loop transfer function is</p>
+<div class="math notranslate nohighlight">
+\[
+    G(s)=\frac{k}{s(s^2+s+1)(s+2)}.
+\]</div>
+<p>For which values of the real gain <span class="math notranslate nohighlight">\(k\)</span> is the closed-loop system asymptotically stable?</p>
+</section>
+<section id="id1">
+<h3>Solution<a class="headerlink" href="#id1" title="Link to this heading">#</a></h3>
+<p>The closed-loop transfer function is</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+    \begin{aligned}
+        T(s)&amp;=\frac{G(s)}{1+G(s)}\\
+            &amp;=\frac{k}{s(s^2+s+1)(s+2)+k}.
+    \end{aligned}
+\end{split}\]</div>
+<p>The characteristic polynomial is</p>
+<div class="math notranslate nohighlight">
+\[
+    p(s)=s^4+3s^3+3s^2+2s+k.
+\]</div>
+<p>We use the Routh stability test:</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}
 \begin{array}{c|ccc}
-s^4&amp;1&amp;3&amp;k\\
-s^3 &amp; 3 &amp; 2 \\
-s^2 &amp; \frac{7}{3} &amp; k \\
-s^1 &amp; \frac{14-9k}{7}  \\
-s^0 &amp; k   
+    s^4&amp;1&amp;3&amp;k\\
+    s^3&amp;3&amp;2&amp;0\\
+    s^2&amp;\dfrac{7}{3}&amp;k&amp;0\\
+    s^1&amp;\dfrac{14-9k}{7}&amp;0&amp;0\\
+    s^0&amp;k&amp;0&amp;0
 \end{array}
 \end{split}\]</div>
 <div class="seealso dropdown admonition">
@@ -677,82 +728,125 @@ s^0 &amp; k
 <div class="math notranslate nohighlight">
 \[\begin{split}
 \begin{array}{c|ccc}
-s^4 &amp; 1 &amp; 3 &amp;k\\
-s^3 &amp; 3 &amp; 2 \\
-s^2 &amp; b_1 &amp; b_2 \\
-s^1 &amp; c_1  \\
-s^0 &amp; d_1 &amp;  
+    s^4&amp;1&amp;3&amp;k\\
+    s^3&amp;3&amp;2&amp;0\\
+    s^2&amp;b_1&amp;b_2&amp;0\\
+    s^1&amp;c_1&amp;0&amp;0\\
+    s^0&amp;d_1&amp;0&amp;0
 \end{array}
 \end{split}\]</div>
-<p>In this case:</p>
+<p>In this case,</p>
 <div class="math notranslate nohighlight">
-\[b_1 = \frac{3\cdot 3-1\cdot 2}{3}=\frac{9-2}{3}=\frac{7}{3}, \quad
-b_2 = \frac{3\cdot k-1\cdot0}{3}=k.\]</div>
+\[    b_1=\frac{3\cdot3-1\cdot2}{3}=\frac{7}{3},
+    \qquad b_2=\frac{3k-1\cdot0}{3}=k.\]</div>
 <p>Moreover,</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}
-c_1&amp;=\frac{2\cdot\frac{7}{3}-3\cdot k}{\frac{7}{3}}\\
-   &amp;=\frac{2\cdot 7-9\cdot k}{7}\\
-   &amp;=\frac{14-9k}{7}.
+    \begin{aligned}
+        c_1&amp;=\frac{b_1\cdot2-3b_2}{b_1}\\
+            &amp;=\frac{\dfrac73\cdot2-3k}{\dfrac73}\\
+            &amp;=\frac{14-9k}{7}.
+    \end{aligned}
 \end{split}\]</div>
-<p>Finally, we have:</p>
+<p>Finally, assuming the preceding pivots are nonzero,</p>
 <div class="math notranslate nohighlight">
-\[d_1 = \frac{\frac{14-9k}{7}\cdot k-0}{\frac{14-9k}{7}}=k.\]</div>
+\[    d_1=\frac{c_1b_2-b_1\cdot0}{c_1}=b_2=k.\]</div>
 </div>
-<p>Since the first three elements of the first column are positive, we need all the elements of the first column to be positive, thus:</p>
+<p>Since the first three entries of the first column are positive, the remaining entries must be strictly positive as well.</p>
+<p>From the <span class="math notranslate nohighlight">\(s^1\)</span> row,</p>
 <div class="math notranslate nohighlight">
 \[
-2-\frac{8}{7}k &gt; 0 \quad \rightarrow \quad k &lt; \frac{14}{9}.
+    \frac{14-9k}{7}&gt;0
+    \quad\Longleftrightarrow\quad
+    2-\frac97k&gt;0
+    \quad\Longrightarrow\quad
+    k&lt;\frac{14}{9}.
 \]</div>
-<p>From the last row:</p>
+<p>From the <span class="math notranslate nohighlight">\(s^0\)</span> row,</p>
 <div class="math notranslate nohighlight">
 \[
-k &gt; 0.
+    k&gt;0.
 \]</div>
-<p>Combining the inequalities we obtain that the system is stable for:</p>
+<p>Combining these inequalities, the closed-loop system is asymptotically stable for</p>
 <div class="math notranslate nohighlight">
 \[
-0&lt;k&lt;\frac{14}{9}.
+    \boxed{0&lt;k&lt;\frac{14}{9}}.
 \]</div>
+<p>As in Exercise 1, neither endpoint is included: at <span class="math notranslate nohighlight">\(k=0\)</span>, <span class="math notranslate nohighlight">\(p(s)\)</span> has a root at the origin, and at <span class="math notranslate nohighlight">\(k=14/9\)</span> it has a pair of imaginary-axis roots.</p>
 </section>
 </section>
 <section id="exercise-block-diagrams">
-<h2>Exercise – Block Diagrams<a class="headerlink" href="#exercise-block-diagrams" title="Link to this heading">#</a></h2>
-<p>Find the transfer function from input <span class="math notranslate nohighlight">\(u\)</span> to output <span class="math notranslate nohighlight">\(y\)</span> of the following diagram:</p>
-<figure class="align-default" id="ex3-1">
+<h2>Exercise — Block Diagrams<a class="headerlink" href="#exercise-block-diagrams" title="Link to this heading">#</a></h2>
+<p>Find the transfer function from input <span class="math notranslate nohighlight">\(u\)</span> to output <span class="math notranslate nohighlight">\(y\)</span> of the following block diagram:</p>
+<figure class="align-default" id="fig-rec2-ex3-original">
 <a class="reference internal image-reference" href="_images/Picture7.png"><img alt="_images/Picture7.png" src="_images/Picture7.png" style="width: 70%;" /></a>
+<figcaption>
+<p><span class="caption-number">Fig. 10 </span><span class="caption-text">The original block diagram.</span><a class="headerlink" href="#fig-rec2-ex3-original" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 </section>
-<section id="id8">
-<h2>Solution<a class="headerlink" href="#id8" title="Link to this heading">#</a></h2>
-<p>We recognize known structures in this diagram: We have two negative feedback loops, and a parallel connection.</p>
-<figure class="align-default" id="ex3-2">
+<section id="id2">
+<h2>Solution<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<p>We recognize three familiar structures in the diagram: two negative feedback loops and a parallel connection.</p>
+<figure class="align-default" id="fig-rec2-ex3-structures">
 <a class="reference internal image-reference" href="_images/Picture8.png"><img alt="_images/Picture8.png" src="_images/Picture8.png" style="width: 70%;" /></a>
+<figcaption>
+<p><span class="caption-number">Fig. 11 </span><span class="caption-text">Identifying the feedback loops and the parallel connection.</span><a class="headerlink" href="#fig-rec2-ex3-structures" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
-<p>We replace each block with its transfer function, starting with the inner feedback loop:</p>
-<figure class="align-default" id="ex3-3">
-<a class="reference internal image-reference" href="_images/Picture9.png"><img alt="_images/Picture9.png" src="_images/Picture9.png" style="width: 70%;" /></a>
-</figure>
-<p>Continuing with the parallel connection:</p>
-<figure class="align-default" id="ex3-4">
-<a class="reference internal image-reference" href="_images/Picture10.png"><img alt="_images/Picture10.png" src="_images/Picture10.png" style="width: 70%;" /></a>
-</figure>
-<p>The upper feedback loop and parallel connection are now in series, so we have:</p>
-<figure class="align-default" id="ex3-5">
-<a class="reference internal image-reference" href="_images/Picture11.png"><img alt="_images/Picture11.png" src="_images/Picture11.png" style="width: 70%;" /></a>
-</figure>
-<p>We are only left with a closed-loop feedback system, so:</p>
+<p>We replace each connection with its equivalent transfer function, starting with the inner negative feedback loop containing <span class="math notranslate nohighlight">\(G_1\)</span> and <span class="math notranslate nohighlight">\(H_1\)</span>:</p>
 <div class="math notranslate nohighlight">
 \[
-    G(s)=\frac{G_1\big(G_2+G_3\big)}{1+G_1H_1}.
+    \frac{G_1(s)}{1+G_1(s)H_1(s)}.
 \]</div>
-<p>Finally we have</p>
+<figure class="align-default" id="fig-rec2-ex3-inner">
+<a class="reference internal image-reference" href="_images/Picture9.png"><img alt="_images/Picture9.png" src="_images/Picture9.png" style="width: 70%;" /></a>
+<figcaption>
+<p><span class="caption-number">Fig. 12 </span><span class="caption-text">Reduction of the inner negative feedback loop.</span><a class="headerlink" href="#fig-rec2-ex3-inner" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>Continuing with the parallel connection, we obtain the equivalent transfer function</p>
+<div class="math notranslate nohighlight">
+\[
+    G_2(s)+G_3(s).
+\]</div>
+<figure class="align-default" id="fig-rec2-ex3-parallel">
+<a class="reference internal image-reference" href="_images/Picture10.png"><img alt="_images/Picture10.png" src="_images/Picture10.png" style="width: 70%;" /></a>
+<figcaption>
+<p><span class="caption-number">Fig. 13 </span><span class="caption-text">Reduction of the parallel connection.</span><a class="headerlink" href="#fig-rec2-ex3-parallel" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>The equivalent inner feedback block and the equivalent parallel block are now connected in series, so</p>
+<div class="math notranslate nohighlight">
+\[
+    G(s)=\frac{G_1(s)}{1+G_1(s)H_1(s)}[G_2(s)+G_3(s)].
+\]</div>
+<figure class="align-default" id="fig-rec2-ex3-series">
+<a class="reference internal image-reference" href="_images/Picture11.png"><img alt="_images/Picture11.png" src="_images/Picture11.png" style="width: 70%;" /></a>
+<figcaption>
+<p><span class="caption-number">Fig. 14 </span><span class="caption-text">Reduction to a single negative feedback loop.</span><a class="headerlink" href="#fig-rec2-ex3-series" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>The remaining outer negative feedback loop consists of the forward transfer function <span class="math notranslate nohighlight">\(G(s)\)</span> and the feedback transfer function <span class="math notranslate nohighlight">\(H_2(s)\)</span>. For compactness, we omit the argument <span class="math notranslate nohighlight">\(s\)</span> in the following algebra.</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}
-    T(s)&amp;=\frac{G(s)}{1+G(s)H_2(s)}\\
-        &amp;=\frac{\frac{G_1\big(G_2+G_3\big)}{1+G_1H_1}}{1+\frac{H_2H_1\big(G_2+G_3\big)}{1+G_1H_1}}\\
-        &amp;=\frac{G_1\big(G_2+G_3\big)}{1+G_1\Big(H_1+H_2\big(G_1+G_2\big)\Big)}.
+    \begin{aligned}
+        T(s)&amp;=\frac{G}{1+GH_2}\\
+            &amp;=\frac{\dfrac{G_1(G_2+G_3)}{1+G_1H_1}}
+                    {1+\dfrac{H_2G_1(G_2+G_3)}{1+G_1H_1}}\\
+            &amp;=\frac{G_1(G_2+G_3)}
+                    {1+G_1H_1+G_1H_2(G_2+G_3)}.
+    \end{aligned}
 \end{split}\]</div>
+<p>Hence the required transfer function from the input to the output is</p>
+<div class="math notranslate nohighlight">
+\[
+    \boxed{
+        \frac{\hat{y}(s)}{\hat{u}(s)}
+        =\frac{G_1(s)[G_2(s)+G_3(s)]}
+        {1+G_1(s)\big(H_1(s)+H_2(s)[G_2(s)+G_3(s)]\big)}
+    }.
+\]</div>
 </section>
 </section>
 
@@ -828,15 +922,15 @@ k &gt; 0.
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#feedback-connection">Feedback Connection</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#stability-analysis-of-a-closed-loop-system-using-rouths-criterion">Stability Analysis of a Closed Loop System using Routh’s Criterion</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise">Exercise</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#stability-analysis-of-a-closed-loop-system-using-rouths-criterion">Stability Analysis of a Closed-Loop System Using Routh’s Criterion</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-1">Exercise 1</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#solution">Solution</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">Exercise</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">Solution</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-2">Exercise 2</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Solution</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-block-diagrams">Exercise – Block Diagrams</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">Solution</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-block-diagrams">Exercise — Block Diagrams</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Solution</a></li>
 </ul>
   </nav></div>
 

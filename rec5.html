@@ -34,9 +34,9 @@
     <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=a3416100" />
     <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=13237357" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css?v=be8a1c11" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
-    <link rel="stylesheet" type="text/css" href="_static/proof.css" />
+    <link rel="stylesheet" type="text/css" href="_static/proof.css?v=b4b7a797" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
   
   <!-- So that users can add custom icons -->
@@ -565,7 +565,7 @@ The Root Locus leaves complex poles and enters complex zeros at specific angles.
 <figure class="align-default" id="fig-closed-system-1">
 <a class="reference internal image-reference" href="_images/angle_between_roots.png"><img alt="_images/angle_between_roots.png" src="_images/angle_between_roots.png" style="width: 70%;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 18 </span><span class="caption-text">Angle between <span class="math notranslate nohighlight">\(p_1\)</span> and <span class="math notranslate nohighlight">\(p_2\)</span>.</span><a class="headerlink" href="#fig-closed-system-1" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 25 </span><span class="caption-text">Angle between <span class="math notranslate nohighlight">\(p_1\)</span> and <span class="math notranslate nohighlight">\(p_2\)</span>.</span><a class="headerlink" href="#fig-closed-system-1" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 </section>
@@ -715,10 +715,10 @@ The denominator of the closed-loop is:</p></li>
 <figure class="align-default" id="fig-ex1rl">
 <a class="reference internal image-reference" href="_images/EX1_final.png"><img alt="_images/EX1_final.png" src="_images/EX1_final.png" style="width: 70%;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 19 </span><span class="caption-text">The Root Locus diagram of <span class="math notranslate nohighlight">\(G(s)=\frac{k}{s(s^2+4s+8)}\)</span>.</span><a class="headerlink" href="#fig-ex1rl" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 26 </span><span class="caption-text">The Root Locus diagram of <span class="math notranslate nohighlight">\(G(s)=\frac{k}{s(s^2+4s+8)}\)</span>.</span><a class="headerlink" href="#fig-ex1rl" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
-<p>We know the closed-loop system is stable if <strong>all</strong> the poles of the closed-loop system have a negative real part. Figure <a class="reference internal" href="#fig-ex1rl"><span class="std std-numref">Fig. 19</span></a> gives us all possible poles of the closed-loop system for <span class="math notranslate nohighlight">\(k&gt;0\)</span>. For <span class="math notranslate nohighlight">\(k=0\)</span> the poles are exactly the poles of the loop-gain. As we increase <span class="math notranslate nohighlight">\(k\)</span> the poles go along the root locus diagram. They will all have a negative real part until we intersect the imaginary axis. We know this happends for <span class="math notranslate nohighlight">\(k=32\)</span>. To conclude, the closed-loop system is stable for</p>
+<p>We know the closed-loop system is stable if <strong>all</strong> the poles of the closed-loop system have a negative real part. Figure <a class="reference internal" href="#fig-ex1rl"><span class="std std-numref">Fig. 26</span></a> gives us all possible poles of the closed-loop system for <span class="math notranslate nohighlight">\(k&gt;0\)</span>. For <span class="math notranslate nohighlight">\(k=0\)</span> the poles are exactly the poles of the loop-gain. As we increase <span class="math notranslate nohighlight">\(k\)</span> the poles go along the root locus diagram. They will all have a negative real part until we intersect the imaginary axis. We know this happends for <span class="math notranslate nohighlight">\(k=32\)</span>. To conclude, the closed-loop system is stable for</p>
 <div class="math notranslate nohighlight">
 \[
     0&lt;k&lt;32.
@@ -845,7 +845,7 @@ k_{s_{in}}=\Bigg|\frac{s(s+1)}{(s+2)(s+3)}\Bigg|_{s=-\frac{3}{2}-\frac{\sqrt{3}}
 <figure class="align-default" id="fig-ex2rl">
 <a class="reference internal image-reference" href="_images/RL_Rec5_Ex2.png"><img alt="_images/RL_Rec5_Ex2.png" src="_images/RL_Rec5_Ex2.png" style="width: 70%;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 20 </span><span class="caption-text">The Root Locus diagram of <span class="math notranslate nohighlight">\(G(s)=k\frac{(s+2)(s+3)}{s(s+1)}\)</span>.</span><a class="headerlink" href="#fig-ex2rl" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 27 </span><span class="caption-text">The Root Locus diagram of <span class="math notranslate nohighlight">\(G(s)=k\frac{(s+2)(s+3)}{s(s+1)}\)</span>.</span><a class="headerlink" href="#fig-ex2rl" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>The system is under-damped if <span class="math notranslate nohighlight">\(0&lt;\zeta&lt;1\)</span>. That is, if the pole of the closed-loop system has an imaginary component. A system is damped if <span class="math notranslate nohighlight">\(\zeta=0\)</span>. As <span class="math notranslate nohighlight">\(k\)</span> increases from 0 to <span class="math notranslate nohighlight">\(0.0718\)</span> the poles are on the real axis, so the system is damped for these values. For <span class="math notranslate nohighlight">\(0.0718&lt;k&lt;13.93\)</span> the poles are complex so the system is under-damped. For <span class="math notranslate nohighlight">\(13.93\leq k &lt;\infty\)</span> the poles are again real so the system is damped.</p>
@@ -983,7 +983,7 @@ d(s)+kn(s)=s^3+3s^2+3s-7+k.
 <figure class="align-default" id="fig-ex3">
 <a class="reference internal image-reference" href="_images/r5_ex3.6.png"><img alt="_images/r5_ex3.6.png" src="_images/r5_ex3.6.png" style="width: 70%;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 21 </span><span class="caption-text">Root Locus of <span class="math notranslate nohighlight">\(G(s)=k\frac{1}{(s-1)(s^2+4s+7)}\)</span>.</span><a class="headerlink" href="#fig-ex3" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 28 </span><span class="caption-text">Root Locus of <span class="math notranslate nohighlight">\(G(s)=k\frac{1}{(s-1)(s^2+4s+7)}\)</span>.</span><a class="headerlink" href="#fig-ex3" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p><strong>Stability Analysis</strong>:</p>

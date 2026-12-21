@@ -34,9 +34,9 @@
     <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=a3416100" />
     <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=13237357" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css?v=be8a1c11" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
-    <link rel="stylesheet" type="text/css" href="_static/proof.css" />
+    <link rel="stylesheet" type="text/css" href="_static/proof.css?v=b4b7a797" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
   
   <!-- So that users can add custom icons -->
@@ -429,10 +429,10 @@
 <figure class="align-default" id="fig-closed-loop-1">
 <a class="reference internal image-reference" href="_images/closed_loop1.png"><img alt="_images/closed_loop1.png" src="_images/closed_loop1.png" style="width: 70%;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 8 </span><span class="caption-text">The feedback connection of two SISO linear systems with transfer functions “Plant” and “Controller”.</span><a class="headerlink" href="#fig-closed-loop-1" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 15 </span><span class="caption-text">The feedback connection of two SISO linear systems with transfer functions “Plant” and “Controller”.</span><a class="headerlink" href="#fig-closed-loop-1" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
-<p>We list each element in <a class="reference internal" href="#fig-closed-loop-1"><span class="std std-numref">Fig. 8</span></a>:</p>
+<p>We list each element in <a class="reference internal" href="#fig-closed-loop-1"><span class="std std-numref">Fig. 15</span></a>:</p>
 <ul class="simple">
 <li><p><span class="math notranslate nohighlight">\(P\)</span> is the transfer function of the plant.</p></li>
 <li><p><span class="math notranslate nohighlight">\(C\)</span> is the transfer function of the controller.</p></li>
@@ -448,10 +448,10 @@
 <figure class="align-default" id="fig-alt-closed-loop">
 <a class="reference internal image-reference" href="_images/alt_closed_loop.png"><img alt="_images/alt_closed_loop.png" src="_images/alt_closed_loop.png" style="width: 70%;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 9 </span><span class="caption-text">The feedback connection of two SISO linear systems with transfer functions “Plant” and “Controller”.</span><a class="headerlink" href="#fig-alt-closed-loop" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 16 </span><span class="caption-text">The feedback connection of two SISO linear systems with transfer functions “Plant” and “Controller”.</span><a class="headerlink" href="#fig-alt-closed-loop" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
-<p>Is equivalent to the block diagram in <a class="reference internal" href="#fig-closed-loop-1"><span class="std std-numref">Fig. 8</span></a>, in the sense that the relations between all signals are the same, and all subsequent transfer functions are also the same.</p>
+<p>Is equivalent to the block diagram in <a class="reference internal" href="#fig-closed-loop-1"><span class="std std-numref">Fig. 15</span></a>, in the sense that the relations between all signals are the same, and all subsequent transfer functions are also the same.</p>
 </div>
 <p>We assume zero initial conditions, and denote the transfer function of the Plant by <span class="math notranslate nohighlight">\(P\)</span>, and the transfer function of the Controller by <span class="math notranslate nohighlight">\(C\)</span>. Then</p>
 <div class="math notranslate nohighlight">
@@ -589,7 +589,7 @@ entries of the matrix in <a class="reference internal" href="#equation-eq-closed
 </section>
 <section id="steady-state-error-due-to-reference-signal">
 <h2>Steady State Error due to Reference Signal<a class="headerlink" href="#steady-state-error-due-to-reference-signal" title="Link to this heading">#</a></h2>
-<p>In this section we assume <span class="math notranslate nohighlight">\(\hat{d}(s)=0\)</span>. For the system depicted in Figure <a class="reference internal" href="#fig-closed-loop-1"><span class="std std-numref">Fig. 8</span></a>,</p>
+<p>In this section we assume <span class="math notranslate nohighlight">\(\hat{d}(s)=0\)</span>. For the system depicted in Figure <a class="reference internal" href="#fig-closed-loop-1"><span class="std std-numref">Fig. 15</span></a>,</p>
 <div class="math notranslate nohighlight">
 \[
     \frac{\hat{e}(s)}{\hat{r}(s)}=S(s)=\frac{1}{1+P(s)C(s)}.

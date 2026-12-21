@@ -389,19 +389,43 @@
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lti-systems">LTI Systems</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise">Exercise</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#solution">Solution</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#introduction-to-the-state-space-representation">Introduction to the State-Space Representation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#general-state-space-representation">General State-Space Representation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#from-state-space-to-the-transfer-function">From State Space to the Transfer Function</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-the-transfer-function-of-the-lc-circuit">Exercise — The Transfer Function of the LC Circuit</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#solution">Solution</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#state-space-representation-of-a-feedback-system">State-Space Representation of a Feedback System</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-proportional-and-integral-controllers">Exercise — Proportional and Integral Controllers</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Solution</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-closed-loop-state-space-representation-of-the-lc-circuit">Exercise — Closed-Loop State-Space Representation of the LC Circuit</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Solution</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#solution-of-an-lti-system">Solution of an LTI System</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#computing-the-matrix-exponential">Computing the Matrix Exponential</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-time-response-of-the-lc-circuit">Exercise — Time Response of the LC Circuit</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">Solution</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#asymptotic-stability">Asymptotic Stability</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-stability-of-the-open-and-closed-loop-lc-systems">Exercise — Stability of the Open- and Closed-Loop LC Systems</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">Solution</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-transfer-function-of-the-integral-feedback-system">The transfer function of the integral feedback system</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#interactive-demonstration-lc-circuit-and-feedback">Interactive Demonstration — LC Circuit and Feedback</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#relationship-between-asymptotic-stability-and-bibo-stability">Relationship Between Asymptotic Stability and BIBO Stability</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#observability">Observability</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kalman-rank-condition-for-observability">Kalman Rank Condition for Observability</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#popov-belevitch-hautus-test-for-observability">Popov-Belevitch-Hautus Test for Observability</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Exercise</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Solution</a></li>
-</ul>
-</li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">Exercise</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">Solution</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-two-water-tanks">Exercise — Two Water Tanks</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">Solution</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-diagonal-state-matrix">Exercise — Diagonal State Matrix</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">Solution</a></li>
 </ul>
 </li>
 </ul>
@@ -419,228 +443,1051 @@
 <h1>Introduction to Control – Recitation 8<a class="headerlink" href="#introduction-to-control-recitation-8" title="Link to this heading">#</a></h1>
 <section id="lti-systems">
 <h2>LTI Systems<a class="headerlink" href="#lti-systems" title="Link to this heading">#</a></h2>
-<p>Consider the system</p>
+<section id="introduction-to-the-state-space-representation">
+<h3>Introduction to the State-Space Representation<a class="headerlink" href="#introduction-to-the-state-space-representation" title="Link to this heading">#</a></h3>
+<p>Consider the following series LC circuit, with input voltage <span class="math notranslate nohighlight">\(u(t)\)</span> and measured output <span class="math notranslate nohighlight">\(y(t)=i_L(t)\)</span>.</p>
+<figure class="align-default" id="fig-r8-lc-circuit">
+<a class="reference internal image-reference" href="_images/lc_state_space.png"><img alt="_images/lc_state_space.png" src="_images/lc_state_space.png" style="width: 85%;" /></a>
+<figcaption>
+<p><span class="caption-number">Fig. 54 </span><span class="caption-text">Series LC circuit, viewed as a dynamical system with voltage input and current output.</span><a class="headerlink" href="#fig-r8-lc-circuit" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>Here, <span class="math notranslate nohighlight">\(C_{\mathrm{cap}}&gt;0\)</span> denotes the capacitance, <span class="math notranslate nohighlight">\(L&gt;0\)</span> the inductance, <span class="math notranslate nohighlight">\(v_C(t)\)</span> the voltage across the capacitor, and <span class="math notranslate nohighlight">\(i_L(t)\)</span> the current through the inductor.</p>
+<p>Suppose that we know the input <span class="math notranslate nohighlight">\(u(t)\)</span> for <span class="math notranslate nohighlight">\(t\geq t_0\)</span>. What additional information do we need in order to determine the future behavior of the circuit? We need to know the capacitor voltage and the inductor current at time <span class="math notranslate nohighlight">\(t_0\)</span>. These two quantities describe the energy stored in the circuit and determine its internal state.</p>
+<p>By Kirchhoff’s voltage law,</p>
+<div class="math notranslate nohighlight">
+\[
+    u(t)=v_C(t)+L\frac{\mathrm{d}i_L(t)}{\mathrm{d}t}.
+\]</div>
+<p>Moreover, from the capacitor equation,</p>
+<div class="math notranslate nohighlight">
+\[
+    i_L(t)=C_{\mathrm{cap}}\frac{\mathrm{d}v_C(t)}{\mathrm{d}t}.
+\]</div>
+<p>Rearranging these two equations, we obtain</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+    \frac{\mathrm{d}v_C(t)}{\mathrm{d}t}
+        &amp;=\frac{1}{C_{\mathrm{cap}}}i_L(t),\\
+    \frac{\mathrm{d}i_L(t)}{\mathrm{d}t}
+        &amp;=-\frac{1}{L}v_C(t)+\frac{1}{L}u(t).
+\end{aligned}
+\end{split}\]</div>
+<p>We define the state vector</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+    x(t)=
+    \begin{bmatrix}x_1(t)\\x_2(t)\end{bmatrix}
+    =\begin{bmatrix}v_C(t)\\i_L(t)\end{bmatrix}.
+\end{split}\]</div>
+<p>With these state variables, the differential equations become</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+    \dot{x}_1(t)&amp;=\frac{1}{C_{\mathrm{cap}}}x_2(t),\\
+    \dot{x}_2(t)&amp;=-\frac{1}{L}x_1(t)+\frac{1}{L}u(t).
+\end{aligned}
+\end{split}\]</div>
+<p>Writing the equations in matrix form,</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+    \begin{bmatrix}\dot{x}_1(t)\\\dot{x}_2(t)\end{bmatrix}
+    =
+    \underbrace{\begin{bmatrix}
+      0&amp;1/C_{\mathrm{cap}}\\-1/L&amp;0
+    \end{bmatrix}}_{A}
+    \begin{bmatrix}x_1(t)\\x_2(t)\end{bmatrix}
+    +
+    \underbrace{\begin{bmatrix}0\\1/L\end{bmatrix}}_{B}u(t).
+\end{split}\]</div>
+<p>We still need an equation for the output. Since our measured quantity is the inductor current,</p>
+<div class="math notranslate nohighlight">
+\[
+    y(t)=i_L(t)=x_2(t)
+        =\underbrace{\begin{bmatrix}0&amp;1\end{bmatrix}}_{C}x(t)
+        +\underbrace{0}_{D}u(t).
+\]</div>
+<p>This is the state-space representation of the LC circuit.</p>
+</section>
+<section id="general-state-space-representation">
+<h3>General State-Space Representation<a class="headerlink" href="#general-state-space-representation" title="Link to this heading">#</a></h3>
+<p>In general, a continuous-time linear time-invariant (LTI) system is represented by</p>
 <div class="math notranslate nohighlight" id="equation-eq-state-space">
-<span class="eqno">(35)<a class="headerlink" href="#equation-eq-state-space" title="Link to this equation">#</a></span>\[\begin{split}  \dot x(t)&amp;=Ax(t)+B u(t),\\
-y(t)&amp;=C x(t)+D u(t).\end{split}\]</div>
-<p>Here, <span class="math notranslate nohighlight">\(x:[0,\infty)\to \mathbb{R}^n\)</span>
-is the state vector that describes the internal state of the system, <span class="math notranslate nohighlight">\(u:[0,\infty)\to\mathbb{R}^m\)</span>
-is the input, and <span class="math notranslate nohighlight">\(y:[0,\infty)\to \mathbb{R}^p\)</span> is the output. The dimensions of the matrices are then</p>
+<span class="eqno">(35)<a class="headerlink" href="#equation-eq-state-space" title="Link to this equation">#</a></span>\[\begin{split}\begin{aligned}
+    \dot{x}(t)&amp;=Ax(t)+Bu(t),\\
+    y(t)&amp;=Cx(t)+Du(t).
+\end{aligned}\end{split}\]</div>
+<p>Here,</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(x(t)\in\mathbb{R}^n\)</span> is the state vector, describing the internal state of the system.</p></li>
+<li><p><span class="math notranslate nohighlight">\(u(t)\in\mathbb{R}^m\)</span> is the input vector.</p></li>
+<li><p><span class="math notranslate nohighlight">\(y(t)\in\mathbb{R}^p\)</span> is the output vector.</p></li>
+</ul>
+<p>The state at a given time, together with the subsequent input, determines the future evolution of the system.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Matrix</p></th>
+<th class="head"><p>Dimensions</p></th>
+<th class="head"><p>Role</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(A\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(n\times n\)</span></p></td>
+<td><p>Specifies the influence of the state on its own rate of change.</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(B\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(n\times m\)</span></p></td>
+<td><p>Specifies how the input affects the rate of change of the state.</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(C\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(p\times n\)</span></p></td>
+<td><p>Specifies which linear combinations of the states are measured.</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(D\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(p\times m\)</span></p></td>
+<td><p>Specifies the direct influence of the input on the output.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<figure class="align-default" id="fig-r8-state-space-block">
+<a class="reference internal image-reference" href="_images/state_space_block_diagram.png"><img alt="_images/state_space_block_diagram.png" src="_images/state_space_block_diagram.png" style="width: 90%;" /></a>
+<figcaption>
+<p><span class="caption-number">Fig. 55 </span><span class="caption-text">General LTI state-space representation. The integrator generates the state <span class="math notranslate nohighlight">\(x(t)\)</span> from its derivative <span class="math notranslate nohighlight">\(\dot{x}(t)\)</span>, starting at <span class="math notranslate nohighlight">\(x(0)\)</span>.</span><a class="headerlink" href="#fig-r8-state-space-block" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>For the LC circuit, we have two state variables, one input, and one output. Thus, <span class="math notranslate nohighlight">\(n=2\)</span>, <span class="math notranslate nohighlight">\(m=p=1\)</span>.</p>
+</section>
+<section id="from-state-space-to-the-transfer-function">
+<h3>From State Space to the Transfer Function<a class="headerlink" href="#from-state-space-to-the-transfer-function" title="Link to this heading">#</a></h3>
+<p>Recall that, under zero initial conditions, the transfer function associated with <a class="reference internal" href="#equation-eq-state-space">(35)</a> is</p>
 <div class="math notranslate nohighlight">
 \[
-A\in\mathbb{R}^{n\times n},\; 
-B\in \mathbb{R}^{n\times m},\; 
-C\in \mathbb{R}^{p\times n},\; 
-D\in \mathbb{R}^{p\times m}.
+    \boxed{G(s)=C(sI_n-A)^{-1}B+D}.
 \]</div>
-<p>The solution of  is</p>
+<p>For a SISO system, <span class="math notranslate nohighlight">\(G(s)=\hat{y}(s)/\hat{u}(s)\)</span>.</p>
+<div class="admonition-remark-inverse-of-a-2-times-2-matrix admonition">
+<p class="admonition-title">Remark — Inverse of a <span class="math notranslate nohighlight">\(2\times 2\)</span> Matrix</p>
+<p>For a nonsingular <span class="math notranslate nohighlight">\(2\times 2\)</span> matrix (i.e., <span class="math notranslate nohighlight">\(ad-bc\neq 0\)</span>), recall that</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}
-    x(t)&amp;= e^{At}x(0)+\int_0^t e^{A(t-s)}Bu(s)ds,\\
-    y(t)&amp;= C \left  (e^{At}x(0)+\int_0^t e^{A(t-s)}Bu(s)ds \right )+Du(t),\nonumber
+    \boxed{
+    \begin{bmatrix}a&amp;b\\c&amp;d\end{bmatrix}^{-1}
+    =\frac{1}{ad-bc}
+    \begin{bmatrix}d&amp;-b\\-c&amp;a\end{bmatrix}.
+    }
 \end{split}\]</div>
-<p>where <span class="math notranslate nohighlight">\(e^A\)</span> is the matrix exponential of <span class="math notranslate nohighlight">\(A\)</span>. The Laplace representation of <a class="reference internal" href="rec9.html#equation-eq-state-space">(40)</a> is</p>
-<div class="math notranslate nohighlight">
-\[
-\boxed{\frac{\hat y(s)}{\hat u(s)}  = C (sI_n-A)^{-1} B+D}
-\]</div>
-<section id="exercise">
-<h3>Exercise<a class="headerlink" href="#exercise" title="Link to this heading">#</a></h3>
-<p>Consider the LTI system</p>
-<div class="math notranslate nohighlight">
-\[\begin{split}
-    \dot{x}_1(t)=a_{11}x_1(t)+b_11(t),\\
-    \dot{x}_2(t)=a_{22}x_2(t)+b_21(t),
-\end{split}\]</div>
-<p>with initial conditions <span class="math notranslate nohighlight">\(x_1(0)=x_1,\;x_2(0)=x_2\)</span>.</p>
+</div>
+<section id="exercise-the-transfer-function-of-the-lc-circuit">
+<h4>Exercise — The Transfer Function of the LC Circuit<a class="headerlink" href="#exercise-the-transfer-function-of-the-lc-circuit" title="Link to this heading">#</a></h4>
+<p>For the circuit in <a class="reference internal" href="#fig-r8-lc-circuit"><span class="std std-numref">Fig. 54</span></a>:</p>
 <ol class="arabic simple">
-<li><p>Write the equations in matrix form. What is <span class="math notranslate nohighlight">\(A,B\)</span>?</p></li>
-<li><p>Find the solution <span class="math notranslate nohighlight">\(x(t)\)</span>.</p></li>
+<li><p>Compute the transfer function <span class="math notranslate nohighlight">\(G(s)\)</span> using the state-space matrices.</p></li>
+<li><p>Find the poles of <span class="math notranslate nohighlight">\(G(s)\)</span>.</p></li>
+<li><p>Compute the eigenvalues of <span class="math notranslate nohighlight">\(A\)</span> and compare them with the poles of <span class="math notranslate nohighlight">\(G(s)\)</span>.</p></li>
 </ol>
 </section>
 <section id="solution">
-<h3>Solution<a class="headerlink" href="#solution" title="Link to this heading">#</a></h3>
-<ol class="arabic simple">
-<li></li>
-</ol>
+<h4>Solution<a class="headerlink" href="#solution" title="Link to this heading">#</a></h4>
+<p><strong>1. Computing the transfer function</strong></p>
+<p>From the state-space representation of the circuit,</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}
-        \begin{bmatrix}
-            \dot{x}_1(t)\\
-            \dot{x}_2(t)
-        \end{bmatrix}=\begin{bmatrix}
-            a_{11}&amp;0\\0&amp;a_{22}
-        \end{bmatrix}\begin{bmatrix}
-            x_1(t)\\x_2(t)
-        \end{bmatrix}+\begin{bmatrix}
-            b_1\\b_2
-        \end{bmatrix}1(t).
+    A=\begin{bmatrix}0&amp;1/C_{\mathrm{cap}}\\-1/L&amp;0\end{bmatrix},
+    \quad B=\begin{bmatrix}0\\1/L\end{bmatrix},
+    \quad C=\begin{bmatrix}0&amp;1\end{bmatrix},
+    \quad D=0.
 \end{split}\]</div>
-<p>In this case,</p>
+<p>First,</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}
-        A=\begin{bmatrix}
-            a_{11}&amp;0\\0&amp;a_{22}
-        \end{bmatrix},\quad B=\begin{bmatrix}
-            b_1\\b_2
-        \end{bmatrix},\quad u(t)=1(t).
+    sI_2-A=\begin{bmatrix}s&amp;-1/C_{\mathrm{cap}}\\1/L&amp;s\end{bmatrix}.
 \end{split}\]</div>
-<p>The initial condition is <span class="math notranslate nohighlight">\(\vec{x}(0)=\begin{bmatrix}
-        x_1\\x_2
-    \end{bmatrix}\)</span>.</p>
-<ol class="arabic simple" start="2">
-<li><p>First we compute the matrix exponential <span class="math notranslate nohighlight">\(e^{At}\)</span>. Since <span class="math notranslate nohighlight">\(A\)</span> is diagonal,</p></li>
-</ol>
+<p>Taking the inverse,</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}
-        e^{At}=\begin{bmatrix}
-            e^{a_{11}t}&amp;0\\0&amp;e^{a_{22}t}
-        \end{bmatrix}
+    (sI_2-A)^{-1}
+    =\frac{1}{s^2+\dfrac{1}{LC_{\mathrm{cap}}}}
+    \begin{bmatrix}s&amp;1/C_{\mathrm{cap}}\\-1/L&amp;s\end{bmatrix}.
 \end{split}\]</div>
-<p>Next, we have</p>
+<p>Substituting into the formula for <span class="math notranslate nohighlight">\(G(s)\)</span>,</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}
-        e^{A(t-s)}Bu(s)&amp;=\begin{bmatrix}
-            e^{a_{11}(t-s)}&amp;0\\0&amp;e^{a_{22}(t-s)}
-        \end{bmatrix}\begin{bmatrix}
-            b_1\\b_2
-        \end{bmatrix}1(t)\\
-        &amp;=\begin{bmatrix}
-            b_1e^{a_{11}(t-s)}\\
-            b_2e^{a_{22}(t-s)}
-        \end{bmatrix}1(t).
+\begin{aligned}
+    G(s)
+    &amp;=C(sI_2-A)^{-1}B\\
+    &amp;=\frac{1}{s^2+\dfrac{1}{LC_{\mathrm{cap}}}}
+      \begin{bmatrix}0&amp;1\end{bmatrix}
+      \begin{bmatrix}s&amp;1/C_{\mathrm{cap}}\\-1/L&amp;s\end{bmatrix}
+      \begin{bmatrix}0\\1/L\end{bmatrix}\\
+    &amp;=\frac{1}{s^2+\dfrac{1}{LC_{\mathrm{cap}}}}
+      \begin{bmatrix}-1/L&amp;s\end{bmatrix}
+      \begin{bmatrix}0\\1/L\end{bmatrix}.
+\end{aligned}
 \end{split}\]</div>
-<p>Since we integrate over <span class="math notranslate nohighlight">\(s\in[0,t]\)</span>, <span class="math notranslate nohighlight">\(1(s)=1\)</span>. We have:</p>
+<p>Thus,</p>
+<div class="math notranslate nohighlight">
+\[
+    \boxed{G(s)=\frac{s/L}{s^2+\dfrac{1}{LC_{\mathrm{cap}}}}}.
+\]</div>
+<p><strong>2. Poles of the transfer function</strong></p>
+<p>The poles are the roots of the denominator:</p>
+<div class="math notranslate nohighlight">
+\[
+    s^2+\frac{1}{LC_{\mathrm{cap}}}=0
+    \quad\Longrightarrow\quad
+    \boxed{s_{1,2}=\pm j\frac{1}{\sqrt{LC_{\mathrm{cap}}}}}.
+\]</div>
+<p><strong>3. Eigenvalues of the state matrix</strong></p>
+<p>The eigenvalues of <span class="math notranslate nohighlight">\(A\)</span> are the roots of its characteristic polynomial:</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}
-        \int_0^t e^{A(t-s)}Bu(s)ds&amp;=\int_0^t\begin{bmatrix}
-            b_1e^{a_{11}(t-s)}\\
-            b_2e^{a_{22}(t-s)}
-        \end{bmatrix}ds\\
-        &amp;=\begin{bmatrix}
-            -\frac{b_1}{a_{11}}e^{a_{11}(t-s)}\\
-            -\frac{b_2}{a_{22}}e^{a_{22}(t-s)}
-        \end{bmatrix}\Bigg|_{s=0}^{s=t}\\
-        &amp;=\begin{bmatrix}
-            \frac{b_1}{a_{11}}\big(e^{a_{11}t}-1\big)\\
-            \frac{b_2}{a_{22}}\big(e^{a_{22}t}-1\big)
-        \end{bmatrix}.
+\begin{aligned}
+    \det(\lambda I_2-A)
+    &amp;=\det\begin{bmatrix}\lambda&amp;-1/C_{\mathrm{cap}}\\1/L&amp;\lambda\end{bmatrix}\\
+    &amp;=\lambda^2+\frac{1}{LC_{\mathrm{cap}}}.
+\end{aligned}
 \end{split}\]</div>
-<p>Putting everything together, we have</p>
+<p>Therefore,</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}
-        x(t)&amp;= e^{At}x(0)+\int_0^t e^{A(t-s)}Bu(s)ds\\
-        &amp;=\begin{bmatrix}
-            e^{a_{11}t}&amp;0\\0&amp;e^{a_{22}t}
-        \end{bmatrix}\begin{bmatrix}
-            x_1\\x_2
-        \end{bmatrix}+\begin{bmatrix}
-            \frac{b_1}{a_{11}}\big(e^{a_{11}t}-1\big)\\
-            \frac{b_2}{a_{22}}\big(e^{a_{22}t}-1\big)
-        \end{bmatrix}\\
-        &amp;=\begin{bmatrix}
-            x_1e^{a_{11}t}+\frac{b_1}{a_{11}}\big(e^{a_{11}t}-1\big)\\
-            x_2e^{a_{22}t}+\frac{b_2}{a_{22}}\big(e^{a_{22}t}-1\big)
-        \end{bmatrix}.
-\end{split}\]</div>
-<center>
-<a href="https://mybinder.org/v2/gh/Omrid1994/intro_to_control_recs/main?urlpath=voila/render/interactive_system.ipynb" target="_blank">
-    <button style="font-size:18px; padding:10px 20px; background-color:#0078D4; color:white; border:none; border-radius:5px; cursor:pointer;">
-        ▶️ Click to Open Interactive System Plot
-    </button>
-</a>
-</center>
-<div class="proof remark admonition" id="remark-0">
-<p class="admonition-title"><span class="caption-number">Remark 25 </span></p>
-<section class="remark-content" id="proof-content">
-<p>Note that <span class="math notranslate nohighlight">\(\vec{x}(t)\xrightarrow{t\rightarrow\infty}0\)</span> if and only if <span class="math notranslate nohighlight">\(a_{11}&lt;0\)</span> and <span class="math notranslate nohighlight">\(a_{22}&lt;0\)</span>. This implies that an LTI system is asymptotically stable if and only if <span class="math notranslate nohighlight">\(\text{Re}(\lambda)&lt;0\)</span> for all <span class="math notranslate nohighlight">\(\lambda\in\sigma(A)\)</span>.</p>
+\[
+    \boxed{\lambda_{1,2}=\pm j\frac{1}{\sqrt{LC_{\mathrm{cap}}}}}.
+\]</div>
+<p>In this example, the poles of <span class="math notranslate nohighlight">\(G(s)\)</span> coincide with the eigenvalues of <span class="math notranslate nohighlight">\(A\)</span>.</p>
+<div class="admonition-remark-are-the-poles-always-the-eigenvalues admonition">
+<p class="admonition-title">Remark — Are the poles always the eigenvalues?</p>
+<p>Recall that</p>
+<div class="math notranslate nohighlight">
+\[
+    (sI_n-A)^{-1}=\frac{\operatorname{adj}(sI_n-A)}{\det(sI_n-A)}.
+\]</div>
+<p>Thus, the possible poles of <span class="math notranslate nohighlight">\(G(s)=C(sI_n-A)^{-1}B+D\)</span> are the roots of <span class="math notranslate nohighlight">\(\det(sI_n-A)\)</span>, i.e., the eigenvalues of <span class="math notranslate nohighlight">\(A\)</span>. However, some of these factors may cancel in the transfer function. In general,</p>
+<div class="math notranslate nohighlight">
+\[
+    \boxed{\{\text{poles of }G(s)\}\subseteq\sigma(A)}.
+\]</div>
+<p>Here, <span class="math notranslate nohighlight">\(\sigma(A)\)</span> denotes the set of eigenvalues of <span class="math notranslate nohighlight">\(A\)</span>. We will encounter an example in which the inclusion is strict.</p>
+</div>
 </section>
-</div></section>
+</section>
+<section id="state-space-representation-of-a-feedback-system">
+<h3>State-Space Representation of a Feedback System<a class="headerlink" href="#state-space-representation-of-a-feedback-system" title="Link to this heading">#</a></h3>
+<p>Recall the negative feedback connection of a controller <span class="math notranslate nohighlight">\(C(s)\)</span> and a plant <span class="math notranslate nohighlight">\(P(s)\)</span>.</p>
+<figure class="align-default" id="fig-r8-feedback-realization">
+<a class="reference internal image-reference" href="_images/feedback_state_space.png"><img alt="_images/feedback_state_space.png" src="_images/feedback_state_space.png" style="width: 100%;" /></a>
+<figcaption>
+<p><span class="caption-number">Fig. 56 </span><span class="caption-text">A negative-feedback connection: transfer-function representation (top) and state-space representation of the individual blocks (bottom).</span><a class="headerlink" href="#fig-r8-feedback-realization" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>The controller and plant may each be represented as an individual state-space system:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+    \dot{x}_c&amp;=A_c x_c+B_c e, &amp;
+    u&amp;=C_c x_c+D_c e,\\
+    \dot{x}_p&amp;=A_p x_p+B_p u, &amp;
+    y&amp;=C_p x_p+D_p u.
+\end{aligned}
+\end{split}\]</div>
+<p>Together with <span class="math notranslate nohighlight">\(e=r-y\)</span>, these equations describe the feedback connection (assuming it is well-posed). For a dynamic controller, the combined state consists of both the plant and controller states. A static controller does not introduce an additional state.</p>
+<section id="exercise-proportional-and-integral-controllers">
+<h4>Exercise — Proportional and Integral Controllers<a class="headerlink" href="#exercise-proportional-and-integral-controllers" title="Link to this heading">#</a></h4>
+<p>Find a state-space representation for each of the following SISO controllers:</p>
+<ol class="arabic simple">
+<li><p>A proportional controller <span class="math notranslate nohighlight">\(C(s)=k\)</span>.</p></li>
+<li><p>An integral controller <span class="math notranslate nohighlight">\(C(s)=1/s\)</span>.</p></li>
+</ol>
+</section>
+<section id="id1">
+<h4>Solution<a class="headerlink" href="#id1" title="Link to this heading">#</a></h4>
+<p><strong>1. Proportional controller</strong></p>
+<p>The relation between the input and output of the controller is</p>
+<div class="math notranslate nohighlight">
+\[
+    u(t)=ke(t).
+\]</div>
+<p>There is no internal state: the output depends directly on the current value of the input. Hence, the proportional controller is described solely by</p>
+<div class="math notranslate nohighlight">
+\[
+    \boxed{D_c=k}.
+\]</div>
+<p><strong>2. Integral controller</strong></p>
+<p>From <span class="math notranslate nohighlight">\(C(s)=1/s\)</span>, assuming zero initial conditions,</p>
+<div class="math notranslate nohighlight">
+\[
+    u(t)=\int_0^t e(\tau)\,\mathrm{d}\tau.
+\]</div>
+<p>We choose the controller state <span class="math notranslate nohighlight">\(x_c(t)=u(t)\)</span>. Differentiating,</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+    \dot{x}_c(t)&amp;=e(t),\\
+    u(t)&amp;=x_c(t).
+\end{aligned}
+\end{split}\]</div>
+<p>Therefore,</p>
+<div class="math notranslate nohighlight">
+\[
+    \boxed{A_c=0,\quad B_c=1,\quad C_c=1,\quad D_c=0}.
+\]</div>
+<p>Unlike the proportional controller, the integral controller has an internal state.</p>
+</section>
+<section id="exercise-closed-loop-state-space-representation-of-the-lc-circuit">
+<h4>Exercise — Closed-Loop State-Space Representation of the LC Circuit<a class="headerlink" href="#exercise-closed-loop-state-space-representation-of-the-lc-circuit" title="Link to this heading">#</a></h4>
+<p>Consider the LC circuit from <a class="reference internal" href="#fig-r8-lc-circuit"><span class="std std-numref">Fig. 54</span></a> as the plant in a unity negative-feedback connection.</p>
+<figure class="align-default" id="fig-r8-lc-feedback">
+<a class="reference internal image-reference" href="_images/lc_feedback_controllers.png"><img alt="_images/lc_feedback_controllers.png" src="_images/lc_feedback_controllers.png" style="width: 95%;" /></a>
+<figcaption>
+<p><span class="caption-number">Fig. 57 </span><span class="caption-text">The same LC plant connected to a proportional controller (top) and an integral controller (bottom).</span><a class="headerlink" href="#fig-r8-lc-feedback" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>Find the closed-loop state-space representation, with reference input <span class="math notranslate nohighlight">\(r(t)\)</span> and output <span class="math notranslate nohighlight">\(y(t)=i_L(t)\)</span>, for each of the two controllers:</p>
+<ol class="arabic simple">
+<li><p><span class="math notranslate nohighlight">\(C(s)=k\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(C(s)=1/s\)</span> (unity integral gain, in consistent units).</p></li>
+</ol>
+</section>
+<section id="id2">
+<h4>Solution<a class="headerlink" href="#id2" title="Link to this heading">#</a></h4>
+<p>The state-space equations of the plant are</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+    \dot{x}_1(t)&amp;=\frac{1}{C_{\mathrm{cap}}}x_2(t),\\
+    \dot{x}_2(t)&amp;=-\frac{1}{L}x_1(t)+\frac{1}{L}u(t),\\
+    y(t)&amp;=x_2(t).
+\end{aligned}
+\end{split}\]</div>
+<p><strong>1. Proportional controller</strong></p>
+<p>From the previous exercise and the feedback connection,</p>
+<div class="math notranslate nohighlight">
+\[
+    u(t)=ke(t)=k[r(t)-y(t)]=k[r(t)-x_2(t)].
+\]</div>
+<p>Substituting into the state equations of the plant,</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+    \dot{x}_1(t)&amp;=\frac{1}{C_{\mathrm{cap}}}x_2(t),\\
+    \dot{x}_2(t)
+    &amp;=-\frac{1}{L}x_1(t)+\frac{k}{L}[r(t)-x_2(t)]\\
+    &amp;=-\frac{1}{L}x_1(t)-\frac{k}{L}x_2(t)+\frac{k}{L}r(t).
+\end{aligned}
+\end{split}\]</div>
+<p>There is no additional controller state, so the closed-loop state is still <span class="math notranslate nohighlight">\(x(t)=[x_1(t)\;x_2(t)]^\top\)</span>.</p>
+<p>The closed-loop representation is</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\boxed{\begin{aligned}
+    \dot{x}(t)&amp;=
+      \begin{bmatrix}0&amp;1/C_{\mathrm{cap}}\\-1/L&amp;-k/L\end{bmatrix}x(t)
+      +\begin{bmatrix}0\\k/L\end{bmatrix}r(t),\\
+    y(t)&amp;=\begin{bmatrix}0&amp;1\end{bmatrix}x(t).
+\end{aligned}}
+\end{split}\]</div>
+<p>Equivalently,</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+    A_{\mathrm{cl}}&amp;=\begin{bmatrix}0&amp;1/C_{\mathrm{cap}}\\-1/L&amp;-k/L\end{bmatrix},
+    &amp; B_{\mathrm{cl}}&amp;=\begin{bmatrix}0\\k/L\end{bmatrix},\\
+    C_{\mathrm{cl}}&amp;=\begin{bmatrix}0&amp;1\end{bmatrix},
+    &amp; D_{\mathrm{cl}}&amp;=0.
+\end{aligned}
+\end{split}\]</div>
+<p><strong>2. Integral controller</strong></p>
+<p>The controller is dynamic, with</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+    \dot{x}_c(t)&amp;=e(t)=r(t)-x_2(t),\\
+    u(t)&amp;=x_c(t).
+\end{aligned}
+\end{split}\]</div>
+<p>Substituting into the plant equations,</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+    \dot{x}_1(t)&amp;=\frac{1}{C_{\mathrm{cap}}}x_2(t),\\
+    \dot{x}_2(t)&amp;=-\frac{1}{L}x_1(t)+\frac{1}{L}x_c(t),\\
+    \dot{x}_c(t)&amp;=-x_2(t)+r(t).
+\end{aligned}
+\end{split}\]</div>
+<p>We use the augmented state vector</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+    z(t)=\begin{bmatrix}x_1(t)\\x_2(t)\\x_c(t)\end{bmatrix}.
+\end{split}\]</div>
+<p>Writing the equations in matrix form gives</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\boxed{\begin{aligned}
+    \dot{z}(t)&amp;=
+      \begin{bmatrix}
+      0&amp;1/C_{\mathrm{cap}}&amp;0\\
+      -1/L&amp;0&amp;1/L\\
+      0&amp;-1&amp;0
+      \end{bmatrix}z(t)
+      +\begin{bmatrix}0\\0\\1\end{bmatrix}r(t),\\
+    y(t)&amp;=\begin{bmatrix}0&amp;1&amp;0\end{bmatrix}z(t).
+\end{aligned}}
+\end{split}\]</div>
+<p>Thus,</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+    A_{\mathrm{cl}}&amp;=\begin{bmatrix}
+      0&amp;1/C_{\mathrm{cap}}&amp;0\\
+      -1/L&amp;0&amp;1/L\\
+      0&amp;-1&amp;0
+      \end{bmatrix},
+    &amp; B_{\mathrm{cl}}&amp;=\begin{bmatrix}0\\0\\1\end{bmatrix},\\
+    C_{\mathrm{cl}}&amp;=\begin{bmatrix}0&amp;1&amp;0\end{bmatrix},
+    &amp; D_{\mathrm{cl}}&amp;=0.
+\end{aligned}
+\end{split}\]</div>
+<p>Notice the difference: the proportional feedback system has two states, whereas the integral feedback system has three states.</p>
+</section>
+</section>
+<section id="solution-of-an-lti-system">
+<h3>Solution of an LTI System<a class="headerlink" href="#solution-of-an-lti-system" title="Link to this heading">#</a></h3>
+<p>Recall the solution of <a class="reference internal" href="#equation-eq-state-space">(35)</a>:</p>
+<div class="math notranslate nohighlight">
+\[
+\boxed{x(t)=
+    \underbrace{e^{At}x(0)}_{\text{Zero-input response}}+
+    \underbrace{\int_0^t e^{A(t-\tau)}Bu(\tau)\,\mathrm{d}\tau}_{\text{Zero-state response}}}.
+\]</div>
+<p>The output is obtained by substituting <span class="math notranslate nohighlight">\(x(t)\)</span> into <span class="math notranslate nohighlight">\(y(t)=Cx(t)+Du(t)\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[
+    y(t)=Ce^{At}x(0)+C\int_0^t e^{A(t-\tau)}Bu(\tau)\,\mathrm{d}\tau+Du(t).
+\]</div>
+<p>The first term in the state solution describes the response to the initial condition with zero input. The second describes the response to the input with zero initial condition.</p>
+<section id="computing-the-matrix-exponential">
+<h4>Computing the Matrix Exponential<a class="headerlink" href="#computing-the-matrix-exponential" title="Link to this heading">#</a></h4>
+<p>The matrix exponential is defined by</p>
+<div class="math notranslate nohighlight">
+\[
+    e^{At}=I_n+At+\frac{A^2t^2}{2!}+\frac{A^3t^3}{3!}+\cdots.
+\]</div>
+<p>Suppose that <span class="math notranslate nohighlight">\(A\)</span> is diagonalizable, with eigenvalues <span class="math notranslate nohighlight">\(\lambda_1,\ldots,\lambda_n\)</span> and corresponding linearly independent eigenvectors <span class="math notranslate nohighlight">\(v_1,\ldots,v_n\)</span>.</p>
+<p>Then</p>
+<div class="math notranslate nohighlight">
+\[
+    A=T\Lambda T^{-1},
+\]</div>
+<p>where</p>
+<div class="math notranslate nohighlight">
+\[
+    T=\begin{bmatrix}v_1&amp;\cdots&amp;v_n\end{bmatrix},
+    \qquad
+    \Lambda=\operatorname{diag}(\lambda_1,\ldots,\lambda_n).
+\]</div>
+<p>Consequently,</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+    \boxed{e^{At}=Te^{\Lambda t}T^{-1}},
+    \qquad
+    e^{\Lambda t}=
+       \begin{bmatrix}
+          e^{\lambda_1t}&amp;&amp;0\\
+          &amp;\ddots&amp;\\
+          0&amp;&amp;e^{\lambda_nt}
+       \end{bmatrix}.
+\end{split}\]</div>
+<p>To compute the matrix exponential of a diagonalizable matrix:</p>
+<ol class="arabic simple">
+<li><p>Find the eigenvalues of <span class="math notranslate nohighlight">\(A\)</span> and construct <span class="math notranslate nohighlight">\(\Lambda\)</span>.</p></li>
+<li><p>Find a corresponding basis of eigenvectors and construct <span class="math notranslate nohighlight">\(T\)</span> in the same order.</p></li>
+<li><p>Compute <span class="math notranslate nohighlight">\(Te^{\Lambda t}T^{-1}\)</span>.</p></li>
+</ol>
+<p>For the homogeneous system <span class="math notranslate nohighlight">\(\dot{x}=Ax\)</span>, let <span class="math notranslate nohighlight">\(c=T^{-1}x(0)\)</span>, where <span class="math notranslate nohighlight">\(c_i\)</span> is the <span class="math notranslate nohighlight">\(i\)</span>-th entry of <span class="math notranslate nohighlight">\(c\)</span>. Then</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+    x_h(t)&amp;=e^{At}x(0)\\
+          &amp;=Te^{\Lambda t}T^{-1}x(0)\\
+          &amp;=Te^{\Lambda t}c\\
+          &amp;=\sum_{i=1}^n c_i e^{\lambda_i t}v_i.
+\end{aligned}
+\end{split}\]</div>
+<p>In other words, the homogeneous response is a combination of modes:</p>
+<div class="math notranslate nohighlight">
+\[
+    \boxed{x_h(t)=\sum_{i=1}^n c_i e^{\lambda_i t}v_i}.
+\]</div>
+<p>The eigenvalues determine the time dependence of the modes, the eigenvectors determine their directions (or complex spatial structure), and the initial condition determines the modal coefficients.</p>
+</section>
+<section id="exercise-time-response-of-the-lc-circuit">
+<h4>Exercise — Time Response of the LC Circuit<a class="headerlink" href="#exercise-time-response-of-the-lc-circuit" title="Link to this heading">#</a></h4>
+<p>Consider the open-loop LC circuit with <span class="math notranslate nohighlight">\(L=1\,\mathrm{H}\)</span>, <span class="math notranslate nohighlight">\(C_{\mathrm{cap}}=1\,\mathrm{F}\)</span>, initial state <span class="math notranslate nohighlight">\(x(0)=[v_0\;i_0]^\top\)</span>, and constant input voltage <span class="math notranslate nohighlight">\(u(t)=u_0\)</span> for <span class="math notranslate nohighlight">\(t\geq0\)</span>.</p>
+<ol class="arabic simple">
+<li><p>Compute <span class="math notranslate nohighlight">\(e^{At}\)</span> using eigendecomposition.</p></li>
+<li><p>Find the state and output for zero input.</p></li>
+<li><p>Find the state and output for the constant input <span class="math notranslate nohighlight">\(u_0\)</span>.</p></li>
+</ol>
+</section>
+<section id="id3">
+<h4>Solution<a class="headerlink" href="#id3" title="Link to this heading">#</a></h4>
+<p>For these component values,</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+    A=\begin{bmatrix}0&amp;1\\-1&amp;0\end{bmatrix},\qquad
+    B=\begin{bmatrix}0\\1\end{bmatrix}.
+\end{split}\]</div>
+<p><strong>1. Matrix exponential</strong></p>
+<p>The eigenvalues and corresponding eigenvectors are</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+    \lambda_1=j,\quad v_1=\begin{bmatrix}1\\j\end{bmatrix},
+    \qquad
+    \lambda_2=-j,\quad v_2=\begin{bmatrix}1\\-j\end{bmatrix}.
+\end{split}\]</div>
+<p>Therefore,</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+    T=\begin{bmatrix}1&amp;1\\j&amp;-j\end{bmatrix},
+    \quad
+    T^{-1}=\frac{1}{2}\begin{bmatrix}1&amp;-j\\1&amp;j\end{bmatrix},
+    \quad
+    \Lambda=\begin{bmatrix}j&amp;0\\0&amp;-j\end{bmatrix}.
+\end{split}\]</div>
+<p>Substitution yields</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+    e^{At}
+    &amp;=\frac{1}{2}\begin{bmatrix}1&amp;1\\j&amp;-j\end{bmatrix}
+        \begin{bmatrix}e^{jt}&amp;0\\0&amp;e^{-jt}\end{bmatrix}
+        \begin{bmatrix}1&amp;-j\\1&amp;j\end{bmatrix}\\
+    &amp;=\frac{1}{2}\begin{bmatrix}
+        e^{jt}+e^{-jt}&amp;-j(e^{jt}-e^{-jt})\\
+        j(e^{jt}-e^{-jt})&amp;e^{jt}+e^{-jt}
+        \end{bmatrix}.
+\end{aligned}
+\end{split}\]</div>
+<p>Using Euler’s formula,</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+    \boxed{e^{At}=\begin{bmatrix}
+      \cos t&amp;\sin t\\-\sin t&amp;\cos t
+    \end{bmatrix}}.
+\end{split}\]</div>
+<p>Although we used complex eigenvectors, the matrix exponential is real, as expected.</p>
+<p><strong>2. Zero-input response</strong></p>
+<p>For <span class="math notranslate nohighlight">\(u_0=0\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+    x_h(t)
+        &amp;=e^{At}x(0)\\
+        &amp;=\begin{bmatrix}\cos t&amp;\sin t\\-\sin t&amp;\cos t\end{bmatrix}
+          \begin{bmatrix}v_0\\i_0\end{bmatrix}\\
+        &amp;=\begin{bmatrix}v_0\cos t+i_0\sin t\\-v_0\sin t+i_0\cos t\end{bmatrix}.
+\end{aligned}
+\end{split}\]</div>
+<p>The output is the second state,</p>
+<div class="math notranslate nohighlight">
+\[
+    y_h(t)=-v_0\sin t+i_0\cos t.
+\]</div>
+<p>The state and output oscillate indefinitely for any nonzero initial state.</p>
+<p><strong>3. Constant input</strong></p>
+<p>The zero-state component is</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+    x_{\mathrm{zs}}(t)
+    &amp;=\int_0^t e^{A(t-\tau)}Bu_0\,\mathrm{d}\tau\\
+    &amp;=u_0\int_0^t
+      \begin{bmatrix}\sin(t-\tau)\\\cos(t-\tau)\end{bmatrix}\mathrm{d}\tau\\
+    &amp;=u_0\begin{bmatrix}1-\cos t\\\sin t\end{bmatrix}.
+\end{aligned}
+\end{split}\]</div>
+<p>Adding the zero-input and zero-state components, we obtain</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+    \boxed{x(t)=
+      \begin{bmatrix}
+          v_0\cos t+i_0\sin t+u_0(1-\cos t)\\
+          -v_0\sin t+i_0\cos t+u_0\sin t
+      \end{bmatrix}}.
+\end{split}\]</div>
+<p>The output is</p>
+<div class="math notranslate nohighlight">
+\[
+    \boxed{y(t)=(u_0-v_0)\sin t+i_0\cos t}.
+\]</div>
+<p>For a constant input voltage, the state oscillates around the equilibrium <span class="math notranslate nohighlight">\(x_{\mathrm{eq}}=[u_0\;0]^\top\)</span> unless initialized exactly at that equilibrium.</p>
+</section>
+</section>
+<section id="asymptotic-stability">
+<h3>Asymptotic Stability<a class="headerlink" href="#asymptotic-stability" title="Link to this heading">#</a></h3>
+<p>Consider the homogeneous LTI system</p>
+<div class="math notranslate nohighlight">
+\[
+    \dot{x}=Ax,\qquad x(t)=e^{At}x(0).
+\]</div>
+<div class="proof theorem admonition" id="thm:r8_asymptotic_stability">
+<p class="admonition-title"><span class="caption-number">Theorem 1 </span></p>
+<section class="theorem-content" id="proof-content">
+<p>The equilibrium <span class="math notranslate nohighlight">\(x=0\)</span> of the system <span class="math notranslate nohighlight">\(\dot{x}=Ax\)</span> is asymptotically stable if and only if <span class="math notranslate nohighlight">\(A\)</span> is a Hurwitz matrix, i.e.,</p>
+<div class="math notranslate nohighlight">
+\[
+    \boxed{\operatorname{Re}(\lambda)&lt;0\quad\text{for all }\lambda\in\sigma(A)}.
+\]</div>
+</section>
+</div><p>For diagonalizable <span class="math notranslate nohighlight">\(A\)</span>, the result follows naturally from the modal representation derived above:</p>
+<div class="math notranslate nohighlight">
+\[
+    x(t)=\sum_{i=1}^n c_i e^{\lambda_i t}v_i.
+\]</div>
+<p>If <span class="math notranslate nohighlight">\(\operatorname{Re}(\lambda_i)&lt;0\)</span> for every <span class="math notranslate nohighlight">\(i\)</span>, then <span class="math notranslate nohighlight">\(e^{At}\)</span> is uniformly bounded and every exponential mode tends to zero. The uniform bound ensures Lyapunov stability, and</p>
+<div class="math notranslate nohighlight">
+\[
+    x(t)\xrightarrow[t\to\infty]{}0
+    \quad\text{for every }x(0).
+\]</div>
+<p>Conversely, if an eigenvalue has a nonnegative real part, a nondecaying or growing mode can be excited by a suitable initial condition (using a real combination of conjugate modes when necessary). Hence, convergence to zero for every initial condition is impossible.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Asymptotic stability concerns the homogeneous system (<span class="math notranslate nohighlight">\(u=0\)</span>). A Hurwitz state matrix does not imply that <span class="math notranslate nohighlight">\(x(t)\)</span> converges to zero under an arbitrary nonzero input. For example, under a constant input <span class="math notranslate nohighlight">\(\bar{u}\)</span>, the steady state of a Hurwitz LTI system is <span class="math notranslate nohighlight">\(-A^{-1}B\bar{u}\)</span>, which need not be zero.</p>
+</div>
+<section id="exercise-stability-of-the-open-and-closed-loop-lc-systems">
+<h4>Exercise — Stability of the Open- and Closed-Loop LC Systems<a class="headerlink" href="#exercise-stability-of-the-open-and-closed-loop-lc-systems" title="Link to this heading">#</a></h4>
+<p>For the LC circuit and its two feedback connections, determine whether the homogeneous systems are asymptotically stable.</p>
+</section>
+<section id="id4">
+<h4>Solution<a class="headerlink" href="#id4" title="Link to this heading">#</a></h4>
+<p><strong>1. Open-loop LC circuit</strong></p>
+<p>As calculated previously,</p>
+<div class="math notranslate nohighlight">
+\[
+    \lambda_{1,2}=\pm j\frac{1}{\sqrt{LC_{\mathrm{cap}}}}.
+\]</div>
+<p>Both eigenvalues lie on the imaginary axis and are distinct, so the zero-input state oscillates without decay. The system is not asymptotically stable.</p>
+<p><strong>2. Proportional feedback</strong></p>
+<p>We use the closed-loop matrix derived earlier:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+    A_{\mathrm{cl}}=\begin{bmatrix}
+      0&amp;1/C_{\mathrm{cap}}\\-1/L&amp;-k/L
+    \end{bmatrix}.
+\end{split}\]</div>
+<p>Its characteristic polynomial is</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+    \det(sI_2-A_{\mathrm{cl}})
+    &amp;=\det\begin{bmatrix}s&amp;-1/C_{\mathrm{cap}}\\1/L&amp;s+k/L\end{bmatrix}\\
+    &amp;=s^2+\frac{k}{L}s+\frac{1}{LC_{\mathrm{cap}}}.
+\end{aligned}
+\end{split}\]</div>
+<p>Since <span class="math notranslate nohighlight">\(L,C_{\mathrm{cap}}&gt;0\)</span>, the second-order polynomial is Hurwitz if and only if <span class="math notranslate nohighlight">\(k&gt;0\)</span>. Hence,</p>
+<div class="math notranslate nohighlight">
+\[
+    \boxed{k&gt;0}.
+\]</div>
+<p>The proportional controller introduces damping: a positive gain causes the homogeneous state to converge to the origin.</p>
+<p><strong>3. Integral feedback</strong></p>
+<p>For the integral controller, the closed-loop characteristic polynomial is</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+    \det(sI_3-A_{\mathrm{cl}})
+    &amp;=\det\begin{bmatrix}
+      s&amp;-1/C_{\mathrm{cap}}&amp;0\\
+      1/L&amp;s&amp;-1/L\\
+      0&amp;1&amp;s
+    \end{bmatrix}\\
+    &amp;=s\left(s^2+\frac{1}{LC_{\mathrm{cap}}}+\frac{1}{L}\right).
+\end{aligned}
+\end{split}\]</div>
+<p>Thus,</p>
+<div class="math notranslate nohighlight">
+\[
+    \boxed{\lambda_1=0,\qquad
+    \lambda_{2,3}=\pm j\sqrt{\frac{1}{LC_{\mathrm{cap}}}+\frac{1}{L}}}.
+\]</div>
+<p>The system is not asymptotically stable. There is a mode at the origin as well as an undamped oscillatory pair.</p>
+<div class="seealso dropdown admonition">
+<p class="admonition-title">Remark — Physical Interpretation of Proportional and Integral Feedback</p>
+<p><strong>1. Proportional feedback</strong></p>
+<p>A constant controller gain <span class="math notranslate nohighlight">\(C(s)=k\)</span> does not mean a constant applied voltage. Recall that the measured output is the current <span class="math notranslate nohighlight">\(i_L(t)\)</span>. For the homogeneous system (<span class="math notranslate nohighlight">\(r(t)=0\)</span>),</p>
+<div class="math notranslate nohighlight">
+\[
+    u(t)=k[r(t)-i_L(t)]=-ki_L(t).
+\]</div>
+<p>Substituting into Kirchhoff’s voltage law,</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+    L\dot{i}_L(t)+v_C(t)&amp;=u(t)\\
+    &amp;=-ki_L(t),
+\end{aligned}
+\end{split}\]</div>
+<p>we obtain</p>
+<div class="math notranslate nohighlight">
+\[
+    \boxed{L\dot{i}_L(t)+ki_L(t)+v_C(t)=0.}
+\]</div>
+<p>This is exactly the equation of a series RLC circuit with resistance <span class="math notranslate nohighlight">\(R=k\)</span>. <strong>The proportional controller behaves like a resistor in series with the LC circuit.</strong></p>
+<p>Indeed, the energy stored in the LC circuit is</p>
+<div class="math notranslate nohighlight">
+\[
+    E(t)=\frac{1}{2}Li_L^2(t)+\frac{1}{2}C_{\mathrm{cap}}v_C^2(t).
+\]</div>
+<p>Using the circuit equations,</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+    \dot E(t)
+    &amp;=Li_L(t)\dot{i}_L(t)+C_{\mathrm{cap}}v_C(t)\dot v_C(t)\\
+    &amp;=i_L(t)[L\dot{i}_L(t)+v_C(t)]\\
+    &amp;=u(t)i_L(t).
+\end{aligned}
+\end{split}\]</div>
+<p>Under proportional feedback,</p>
+<div class="math notranslate nohighlight">
+\[
+    \boxed{\dot E(t)=-ki_L^2(t)\leq 0,\qquad k&gt;0.}
+\]</div>
+<p>Thus, a positive proportional gain in the negative-feedback loop extracts energy from the circuit, just as a resistor does. The circuit may still oscillate, but any oscillations decay with time. This explains why the closed-loop system is asymptotically stable for every <span class="math notranslate nohighlight">\(k&gt;0\)</span>.</p>
+<p><strong>2. Integral feedback</strong></p>
+<p>Write the integral controller as <span class="math notranslate nohighlight">\(C(s)=K_I/s\)</span>, where <span class="math notranslate nohighlight">\(K_I&gt;0\)</span> and <span class="math notranslate nohighlight">\(K_I=1\)</span> in our exercise. For the homogeneous system,</p>
+<div class="math notranslate nohighlight">
+\[
+    u(t)=u(0)-K_I\int_0^t i_L(\tau)\,\mathrm{d}\tau.
+\]</div>
+<p>Recall that integrating current over time gives the transferred electric charge. Thus, whereas the proportional controller produces a voltage proportional to the instantaneous current, the integral controller produces a voltage change proportional to the transferred charge.</p>
+<p>Differentiating,</p>
+<div class="math notranslate nohighlight">
+\[
+    \dot u(t)=-K_I i_L(t).
+\]</div>
+<p>Define an equivalent capacitor voltage <span class="math notranslate nohighlight">\(v_{\mathrm{eq}}(t)=-u(t)\)</span>. Then</p>
+<div class="math notranslate nohighlight">
+\[
+    i_L(t)=\frac{1}{K_I}\dot v_{\mathrm{eq}}(t).
+\]</div>
+<p>This is precisely the constitutive equation of a capacitor of capacitance</p>
+<div class="math notranslate nohighlight">
+\[
+    \boxed{C_{\mathrm{eq}}=\frac{1}{K_I}.}
+\]</div>
+<p>Moreover, Kirchhoff’s voltage law becomes</p>
+<div class="math notranslate nohighlight">
+\[
+    L\dot i_L(t)+v_C(t)+v_{\mathrm{eq}}(t)=0.
+\]</div>
+<p><strong>The integral controller behaves like an additional capacitor in series with the LC circuit.</strong> Unlike a resistor, a capacitor does not dissipate energy; it stores and releases it.</p>
+<p>The natural frequency of the equivalent circuit is therefore</p>
+<div class="math notranslate nohighlight">
+\[
+    \omega_I=\sqrt{\frac{1/C_{\mathrm{cap}}+1/C_{\mathrm{eq}}}{L}}
+            =\sqrt{\frac{1}{LC_{\mathrm{cap}}}+\frac{K_I}{L}}.
+\]</div>
+<p>For <span class="math notranslate nohighlight">\(K_I=1\)</span>, this is exactly the frequency obtained from the eigenvalue analysis above. The oscillations do not decay.</p>
+<p>The zero eigenvalue also has a physical interpretation: the two capacitor voltages may balance each other while the current is zero. Consequently, the closed-loop system may remain at a nonzero equilibrium.</p>
+<p>These equivalences describe the homogeneous closed-loop dynamics; the resistor and the additional capacitor are emulated by the controllers, rather than physically added to the circuit.</p>
+</div>
+</section>
+<section id="the-transfer-function-of-the-integral-feedback-system">
+<h4>The transfer function of the integral feedback system<a class="headerlink" href="#the-transfer-function-of-the-integral-feedback-system" title="Link to this heading">#</a></h4>
+<p>From the previous recitations, the closed-loop transfer function from reference to output is</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+    T(s)
+    &amp;=\frac{C(s)P(s)}{1+C(s)P(s)}\\
+    &amp;=\frac{\dfrac{1}{s}\dfrac{s/L}{s^2+1/(LC_{\mathrm{cap}})}}
+            {1+\dfrac{1}{s}\dfrac{s/L}{s^2+1/(LC_{\mathrm{cap}})}}\\
+    &amp;=\frac{1/L}{s^2+\dfrac{1}{LC_{\mathrm{cap}}}+\dfrac{1}{L}}.
+\end{aligned}
+\end{split}\]</div>
+<p>The eigenvalue at zero does not appear as a pole of <span class="math notranslate nohighlight">\(T(s)\)</span> because of the pole-zero cancellation at <span class="math notranslate nohighlight">\(s=0\)</span> in the loop gain. The other two eigenvalues are poles of <span class="math notranslate nohighlight">\(T(s)\)</span>.</p>
+<p>In particular, the state-space representation has three states, while the transfer function is second-order. This is a concrete example showing that not every eigenvalue of the state matrix necessarily appears as a pole of the transfer function.</p>
+</section>
+</section>
+<section id="interactive-demonstration-lc-circuit-and-feedback">
+<h3>Interactive Demonstration — LC Circuit and Feedback<a class="headerlink" href="#interactive-demonstration-lc-circuit-and-feedback" title="Link to this heading">#</a></h3>
+<p>Compare the open-loop LC circuit, proportional feedback, and integral feedback. The demonstration uses <span class="math notranslate nohighlight">\(L=1\,\mathrm{H}\)</span> and <span class="math notranslate nohighlight">\(C_{\mathrm{cap}}=1\,\mathrm{F}\)</span> and shows the homogeneous response (zero applied input or reference). Change the initial states and the proportional gain to see how the eigenvalues determine the behavior of the system.</p>
+<p><a href="_static/rec8/lc_feedback.html" target="_blank" rel="noopener">Open the interactive demonstration in a full browser tab</a></p>
+<iframe src="_static/rec8/lc_feedback.html" title="LC circuit and feedback: eigenvalues, state trajectory, and time response" width="100%" height="1200" style="width:100%;border:0;display:block;" loading="lazy" onload="try{const el=this;const d=el.contentDocument;const lab=d.querySelector('.lab');const resize=()=>{el.style.height=Math.ceil(lab.getBoundingClientRect().height+4)+'px';};resize();new ResizeObserver(resize).observe(lab);}catch(e){}"></iframe></section>
+<section id="relationship-between-asymptotic-stability-and-bibo-stability">
+<h3>Relationship Between Asymptotic Stability and BIBO Stability<a class="headerlink" href="#relationship-between-asymptotic-stability-and-bibo-stability" title="Link to this heading">#</a></h3>
+<div class="proof proposition admonition" id="prop:r8_asymptotic_bibo">
+<p class="admonition-title"><span class="caption-number">Proposition 2 </span></p>
+<section class="proposition-content" id="proof-content">
+<p>If an LTI state-space system is asymptotically stable, its transfer function is BIBO stable.</p>
+</section>
+</div><p>Asymptotic stability implies that every eigenvalue of <span class="math notranslate nohighlight">\(A\)</span> lies in the open left half-plane. Since all poles of <span class="math notranslate nohighlight">\(G(s)=C(sI-A)^{-1}B+D\)</span> are eigenvalues of <span class="math notranslate nohighlight">\(A\)</span>, every pole of <span class="math notranslate nohighlight">\(G(s)\)</span> also lies in the open left half-plane.</p>
+<p>Therefore, the proper rational transfer function is BIBO stable.</p>
+<div class="seealso dropdown admonition">
+<p class="admonition-title">Alternative proof using the state-space solution</p>
+<p>Since <span class="math notranslate nohighlight">\(A\)</span> is Hurwitz, constants <span class="math notranslate nohighlight">\(M,\alpha&gt;0\)</span> exist such that, for a compatible matrix norm,</p>
+<div class="math notranslate nohighlight">
+\[
+    \|e^{At}\|\leq Me^{-\alpha t},\qquad t\geq0.
+\]</div>
+<p>For diagonalizable <span class="math notranslate nohighlight">\(A\)</span>, this bound follows directly from <span class="math notranslate nohighlight">\(e^{At}=Te^{\Lambda t}T^{-1}\)</span> and the strictly negative real parts of the eigenvalues. The same exponential bound holds for Hurwitz matrices that are not diagonalizable.</p>
+<p>Consider zero initial conditions and a bounded input, i.e., <span class="math notranslate nohighlight">\(\|u(t)\|\leq u_{\max}\)</span> for all <span class="math notranslate nohighlight">\(t\geq0\)</span>. Using the state-space solution,</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+    \|x(t)\|
+    &amp;\leq\int_0^t\|e^{A(t-\tau)}\|\,\|B\|\,\|u(\tau)\|\,\mathrm{d}\tau\\
+    &amp;\leq M\|B\|u_{\max}\int_0^t e^{-\alpha(t-\tau)}\,\mathrm{d}\tau\\
+    &amp;=\frac{M\|B\|u_{\max}}{\alpha}(1-e^{-\alpha t})\\
+    &amp;\leq\frac{M\|B\|u_{\max}}{\alpha}.
+\end{aligned}
+\end{split}\]</div>
+<p>Since <span class="math notranslate nohighlight">\(y(t)=Cx(t)+Du(t)\)</span>, we have</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+    \|y(t)\|&amp;\leq\|C\|\,\|x(t)\|+\|D\|\,\|u(t)\|\\
+    &amp;\leq\left(\frac{M\|C\|\|B\|}{\alpha}+\|D\|\right)u_{\max}.
+\end{aligned}
+\end{split}\]</div>
+<p>Hence every bounded input produces a bounded output from zero initial conditions, establishing BIBO stability.</p>
+</div>
+<p>The converse, however, is not generally true. Consider the system</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+    \dot{x}&amp;=\begin{bmatrix}-1&amp;0\\0&amp;1\end{bmatrix}x+
+              \begin{bmatrix}1\\0\end{bmatrix}u,\\
+    y&amp;=\begin{bmatrix}1&amp;0\end{bmatrix}x.
+\end{aligned}
+\end{split}\]</div>
+<p>The transfer function is <span class="math notranslate nohighlight">\(G(s)=1/(s+1)\)</span>, so it is BIBO stable. But the state matrix has an eigenvalue at <span class="math notranslate nohighlight">\(1\)</span>, and the state <span class="math notranslate nohighlight">\(x_2(t)=e^t x_2(0)\)</span> can grow without bound. The input-output description does not reveal this unstable internal mode.</p>
+<div class="math notranslate nohighlight">
+\[
+    \boxed{\text{Asymptotic stability}\;\Longrightarrow\;\text{BIBO stability}}
+\]</div>
+<p>Can we determine the internal state of a dynamical system using only its known input and measured output? This question leads to observability.</p>
+</section>
 </section>
 <section id="observability">
 <h2>Observability<a class="headerlink" href="#observability" title="Link to this heading">#</a></h2>
-<p>Consider the system <a class="reference internal" href="rec9.html#equation-eq-state-space">(40)</a> is called observable on the time interval <span class="math notranslate nohighlight">\([0,T]\)</span> if it is possible to uniquely determine <span class="math notranslate nohighlight">\(x(0)\)</span> from observing <span class="math notranslate nohighlight">\(u(t),y(t)\)</span> for <span class="math notranslate nohighlight">\(t\in[0,T]\)</span>. Since we assume that the input is known, it is enough to consider the system:</p>
-<div class="math notranslate nohighlight" id="equation-eq-system-obsvr">
-<span class="eqno">(36)<a class="headerlink" href="#equation-eq-system-obsvr" title="Link to this equation">#</a></span>\[\begin{split}        \dot{x}(t)&amp;=Ax(t),\\
-        y(t)&amp;=Cx(t).\end{split}\]</div>
-<p>Note that this implies that</p>
-<div class="math notranslate nohighlight" id="equation-eq-yt-obser">
-<span class="eqno">(37)<a class="headerlink" href="#equation-eq-yt-obser" title="Link to this equation">#</a></span>\[  y(t)=Ce^{At}x(0)\neq0 \text{ for all } t\geq0.   \]</div>
-<div class="proof definition admonition" id="definition-1">
-<p class="admonition-title"><span class="caption-number">Definition 7 </span></p>
-<section class="definition-content" id="proof-content">
-<p>The system <a class="reference internal" href="#equation-eq-system-obsvr">(36)</a> is called observable on the time interval <span class="math notranslate nohighlight">\([0,T]\)</span> if it is possible to uniquely determine <span class="math notranslate nohighlight">\(x(0)\)</span> from   observing <span class="math notranslate nohighlight">\( y(t)\)</span> for <span class="math notranslate nohighlight">\(t\in[0,T]\)</span>.</p>
-</section>
-</div><p>Since the system is defined by the pair of matrices <span class="math notranslate nohighlight">\((A,C)\)</span>,  we will sometimes use the terminology <span class="math notranslate nohighlight">\((A,C)\)</span> is observable rather than <a class="reference internal" href="#equation-eq-system-obsvr">(36)</a> is observable.</p>
-<p>Define the <span class="math notranslate nohighlight">\(L_2\)</span> norm of the vector <span class="math notranslate nohighlight">\(y(t)\in\mathbb{R}^p\)</span> by</p>
+<p>The system <a class="reference internal" href="#equation-eq-state-space">(35)</a> is called observable on the time interval <span class="math notranslate nohighlight">\([0,T]\)</span>, where <span class="math notranslate nohighlight">\(T&gt;0\)</span>, if the initial state <span class="math notranslate nohighlight">\(x(0)\)</span> can be uniquely determined from the known input <span class="math notranslate nohighlight">\(u(t)\)</span> and measured output <span class="math notranslate nohighlight">\(y(t)\)</span> for <span class="math notranslate nohighlight">\(t\in[0,T]\)</span>.</p>
+<p>Since the input is known, its contribution to the output can be computed and subtracted:</p>
 <div class="math notranslate nohighlight">
 \[
-| y(t)  |_2 : =(|y_1(t)|^2+|y_2(t)|^2+\cdots+|y_p(t)|^2)^{1/2}.
+    y(t)-C\int_0^t e^{A(t-\tau)}Bu(\tau)\,\mathrm{d}\tau-Du(t)
+    =Ce^{At}x(0).
+\]</div>
+<p>Therefore, it is sufficient to consider the homogeneous system:</p>
+<div class="math notranslate nohighlight" id="equation-eq-system-obsvr">
+<span class="eqno">(36)<a class="headerlink" href="#equation-eq-system-obsvr" title="Link to this equation">#</a></span>\[\begin{split}\begin{aligned}
+    \dot{x}(t)&amp;=Ax(t),\\
+    y(t)&amp;=Cx(t).
+\end{aligned}\end{split}\]</div>
+<p>The corresponding output is</p>
+<div class="math notranslate nohighlight" id="equation-eq-yt-obser">
+<span class="eqno">(37)<a class="headerlink" href="#equation-eq-yt-obser" title="Link to this equation">#</a></span>\[    y(t)=Ce^{At}x(0).\]</div>
+<div class="proof definition admonition" id="definition-2">
+<p class="admonition-title"><span class="caption-number">Definition 7 </span></p>
+<section class="definition-content" id="proof-content">
+<p>The system <a class="reference internal" href="#equation-eq-system-obsvr">(36)</a> is called observable on the time interval <span class="math notranslate nohighlight">\([0,T]\)</span>, <span class="math notranslate nohighlight">\(T&gt;0\)</span>, if it is possible to uniquely determine <span class="math notranslate nohighlight">\(x(0)\)</span> from observing <span class="math notranslate nohighlight">\(y(t)\)</span> for <span class="math notranslate nohighlight">\(t\in[0,T]\)</span>.</p>
+</section>
+</div><p>Since observability depends on the matrices <span class="math notranslate nohighlight">\(A\)</span> and <span class="math notranslate nohighlight">\(C\)</span>, we will sometimes say that the pair <span class="math notranslate nohighlight">\((A,C)\)</span> is observable.</p>
+<div class="admonition-remark-intuition-behind-observability admonition">
+<p class="admonition-title">Remark — Intuition Behind Observability</p>
+<p>Although we may not measure all the state variables directly, the dynamics of the system may cause the unmeasured state variables to influence the measured output over time.</p>
+<p><strong>What we actually require</strong></p>
+<p>Suppose two initial conditions produce exactly the same measured output:</p>
+<div class="math notranslate nohighlight">
+\[
+    Ce^{At}x_0=Ce^{At}\tilde x_0,
+    \qquad \forall t\in[0,T].
+\]</div>
+<p>Then,</p>
+<div class="math notranslate nohighlight">
+\[
+    Ce^{At}(x_0-\tilde x_0)=0,
+    \qquad \forall t\in[0,T].
+\]</div>
+<p>For the system to be observable, we require that this necessarily implies</p>
+<div class="math notranslate nohighlight">
+\[
+    x_0=\tilde x_0.
+\]</div>
+<p>Equivalently, denoting the difference between the two initial conditions by <span class="math notranslate nohighlight">\(z=x_0-\tilde x_0\)</span>, we require</p>
+<div class="math notranslate nohighlight">
+\[
+    \boxed{Ce^{At}z\equiv 0\quad\Longrightarrow\quad z=0}
+\]</div>
+<p>for every <span class="math notranslate nohighlight">\(z\in\mathbb{R}^n\)</span>, where the identity holds over <span class="math notranslate nohighlight">\([0,T]\)</span>.</p>
+<p>That is, <strong>no nonzero initial condition can produce an identically zero output over the entire observation interval.</strong></p>
+<p>The output need not be nonzero at every instant. What matters is that every nonzero initial condition produces some nonzero output during the observation interval. Thus, observing the output over time allows us to uniquely reconstruct the initial state.</p>
+</div>
+<p>Define the Euclidean norm of the vector <span class="math notranslate nohighlight">\(y(t)\in\mathbb{R}^p\)</span> by</p>
+<div class="math notranslate nohighlight">
+\[
+    \|y(t)\|_2:=\big(|y_1(t)|^2+\cdots+|y_p(t)|^2\big)^{1/2}.
 \]</div>
 <div class="proof proposition admonition" id="prop:obser_y2">
-<p class="admonition-title"><span class="caption-number">Proposition 2 </span></p>
+<p class="admonition-title"><span class="caption-number">Proposition 3 </span></p>
 <section class="proposition-content" id="proof-content">
-<p>The system <a class="reference internal" href="#equation-eq-system-obsvr">(36)</a> is  observable on <span class="math notranslate nohighlight">\([0,T]\)</span> if and only if for every <span class="math notranslate nohighlight">\(x(0)\in\mathbb{R}^n\)</span>, <span class="math notranslate nohighlight">\(x(0)\neq0\)</span>, the output <span class="math notranslate nohighlight">\(y\)</span> that corresponds to the initial state <span class="math notranslate nohighlight">\(x(0)\)</span> satisfies
-<span class="math notranslate nohighlight">\(\int_0^T | y(t) |_2^2 dt&gt;0\)</span>.</p>
+<p>The system <a class="reference internal" href="#equation-eq-system-obsvr">(36)</a> is observable on <span class="math notranslate nohighlight">\([0,T]\)</span>, where <span class="math notranslate nohighlight">\(T&gt;0\)</span>, if and only if for every nonzero initial state <span class="math notranslate nohighlight">\(x(0)\in\mathbb{R}^n\)</span>, the corresponding output satisfies</p>
+<div class="math notranslate nohighlight">
+\[
+    \int_0^T \|y(t)\|_2^2\,\mathrm{d}t&gt;0.
+\]</div>
 </section>
-</div><p>In other words, <span class="math notranslate nohighlight">\(y(t)\)</span> is not zero on   the entire time   interval <span class="math notranslate nohighlight">\(t\in[0,T]\)</span>.</p>
+</div><div class="admonition-remark admonition">
+<p class="admonition-title">Remark</p>
+<p>The integrand <span class="math notranslate nohighlight">\(\|y(t)\|_2^2\)</span> is continuous and nonnegative. Thus, the integral is zero if and only if the output is identically zero on <span class="math notranslate nohighlight">\([0,T]\)</span>.</p>
+<p>The proposition therefore says that every nonzero initial state must produce some nonzero output during the observation interval.</p>
+</div>
 <section id="kalman-rank-condition-for-observability">
 <h3>Kalman Rank Condition for Observability<a class="headerlink" href="#kalman-rank-condition-for-observability" title="Link to this heading">#</a></h3>
 <p>We define the observability matrix of <a class="reference internal" href="#equation-eq-system-obsvr">(36)</a> as</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}
-\mathcal O(A,C):= \begin{bmatrix} 
-C\\CA\\CA^2\\ \vdots\\CA^{n-1}
-\end{bmatrix}.
+    \mathcal{O}(A,C):=
+    \begin{bmatrix}
+        C\\
+        CA\\
+        CA^2\\
+        \vdots\\
+        CA^{n-1}
+    \end{bmatrix}.
 \end{split}\]</div>
-<p>Note that <span class="math notranslate nohighlight">\(\mathcal{O}(A,C)\)</span> has dimensions <span class="math notranslate nohighlight">\((np) \times n\)</span>.</p>
-<div class="proof theorem admonition" id="theorem-3">
-<p class="admonition-title"><span class="caption-number">Theorem 1 </span></p>
-<section class="theorem-content" id="proof-content">
-<p>The system <a class="reference internal" href="#equation-eq-system-obsvr">(36)</a> is observable if and only if</p>
-<div class="math notranslate nohighlight">
-\[
-   \text{rank}( \mathcal{O} (A,C))=n. 
-\]</div>
-</section>
-</div></section>
-<section id="popov-belevitch-hautus-test-for-observability">
-<h3>Popov-Belevitch-Hautus Test for Observability<a class="headerlink" href="#popov-belevitch-hautus-test-for-observability" title="Link to this heading">#</a></h3>
-<p>Another important way to verify  observability is the Popov-Belevitch-Hautus (PBH) test for observability.</p>
+<p>Note that <span class="math notranslate nohighlight">\(\mathcal{O}(A,C)\)</span> has dimensions <span class="math notranslate nohighlight">\((np)\times n\)</span>.</p>
 <div class="proof theorem admonition" id="theorem-4">
 <p class="admonition-title"><span class="caption-number">Theorem 2 </span></p>
 <section class="theorem-content" id="proof-content">
-<p>(PBH Test for Observability) Consider the system <a class="reference internal" href="#equation-eq-system-obsvr">(36)</a>.
-Let <span class="math notranslate nohighlight">\(\sigma(A)\)</span> denote the set of eigenvalues of <span class="math notranslate nohighlight">\(A\)</span>.
-Then <span class="math notranslate nohighlight">\((A,C)\)</span> is observable if and only if</p>
+<p>The system <a class="reference internal" href="#equation-eq-system-obsvr">(36)</a> is observable (on any interval <span class="math notranslate nohighlight">\([0,T]\)</span> with <span class="math notranslate nohighlight">\(T&gt;0\)</span>) if and only if</p>
+<div class="math notranslate nohighlight">
+\[
+    \boxed{\operatorname{rank}\big(\mathcal{O}(A,C)\big)=n}.
+\]</div>
+</section>
+</div><div class="admonition-remark-intuition-behind-the-kalman-rank-condition admonition">
+<p class="admonition-title">Remark — Intuition Behind the Kalman Rank Condition</p>
+<p>For the homogeneous system, <span class="math notranslate nohighlight">\(y(t)=Cx(t)\)</span>. Differentiating the output successively and using <span class="math notranslate nohighlight">\(\dot{x}(t)=Ax(t)\)</span>, we obtain</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+    y(t)&amp;=Cx(t),\\
+    \dot{y}(t)&amp;=C\dot{x}(t)=CAx(t),\\
+    \ddot{y}(t)&amp;=CA\dot{x}(t)=CA^2x(t),\\
+    &amp;\;\vdots\\
+    y^{(n-1)}(t)&amp;=CA^{n-1}x(t).
+\end{aligned}
+\end{split}\]</div>
+<p>Evaluating at <span class="math notranslate nohighlight">\(t=0\)</span> and stacking these equations,</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+    \begin{bmatrix}
+        y(0)\\
+        \dot{y}(0)\\
+        \ddot{y}(0)\\
+        \vdots\\
+        y^{(n-1)}(0)
+    \end{bmatrix}
+    =
+    \underbrace{\begin{bmatrix}
+        C\\
+        CA\\
+        CA^2\\
+        \vdots\\
+        CA^{n-1}
+    \end{bmatrix}}_{\mathcal{O}(A,C)}
+    x(0).
+\end{split}\]</div>
+<p>The output and its derivatives provide linear equations in the unknown entries of the initial state <span class="math notranslate nohighlight">\(x(0)\)</span>. If <span class="math notranslate nohighlight">\(\mathcal{O}(A,C)\)</span> has full column rank, these equations uniquely determine <span class="math notranslate nohighlight">\(x(0)\)</span>.</p>
+<p>If it does not have full column rank, there is a nonzero vector in its kernel. The Cayley–Hamilton theorem ensures that higher derivatives provide no additional independent equations, so that initial state cannot be distinguished from the zero initial state.</p>
+</div>
+</section>
+<section id="popov-belevitch-hautus-test-for-observability">
+<h3>Popov-Belevitch-Hautus Test for Observability<a class="headerlink" href="#popov-belevitch-hautus-test-for-observability" title="Link to this heading">#</a></h3>
+<p>Another important way to verify observability is the Popov-Belevitch-Hautus (PBH) test.</p>
+<div class="proof theorem admonition" id="theorem-5">
+<p class="admonition-title"><span class="caption-number">Theorem 3 </span></p>
+<section class="theorem-content" id="proof-content">
+<p>(PBH Test for Observability) Consider the system <a class="reference internal" href="#equation-eq-system-obsvr">(36)</a>. Let <span class="math notranslate nohighlight">\(\sigma(A)\)</span> denote the set of eigenvalues of <span class="math notranslate nohighlight">\(A\)</span>.</p>
+<p>Then <span class="math notranslate nohighlight">\((A,C)\)</span> is observable if and only if</p>
 <div class="math notranslate nohighlight" id="equation-eq-pbh-test">
-<span class="eqno">(38)<a class="headerlink" href="#equation-eq-pbh-test" title="Link to this equation">#</a></span>\[\begin{split}        rank\begin{bmatrix}
-            \lambda I_n-A\\
-            C
-        \end{bmatrix}=n,\text{ for any }\lambda\in\sigma(A).\end{split}\]</div>
+<span class="eqno">(38)<a class="headerlink" href="#equation-eq-pbh-test" title="Link to this equation">#</a></span>\[\begin{split}    \boxed{
+    \operatorname{rank}\begin{bmatrix}
+        \lambda I_n-A\\
+        C
+    \end{bmatrix}=n
+    \quad\forall\lambda\in\sigma(A).
+    }\end{split}\]</div>
 </section>
-</div><div class="proof remark admonition" id="remark-5">
-<p class="admonition-title"><span class="caption-number">Remark 26 </span></p>
-<section class="remark-content" id="proof-content">
-<p>Notice that the above tests depend only on the matrices <span class="math notranslate nohighlight">\( A \)</span> and <span class="math notranslate nohighlight">\( C \)</span>. Therefore, controllability is a property of the pair <span class="math notranslate nohighlight">\( (A, C) \)</span>. Since <span class="math notranslate nohighlight">\( A \)</span> and <span class="math notranslate nohighlight">\( C \)</span> are constant matrices in time-invariant systems, the controllability property does not change over time. If a system is controllable at a certain time, it is controllable at all times.</p>
+</div><div class="admonition-remark-intuition-behind-the-pbh-test admonition">
+<p class="admonition-title">Remark — Intuition Behind the PBH Test</p>
+<p>Recall that, for a diagonalizable matrix <span class="math notranslate nohighlight">\(A\)</span>, the initial state can be expressed in terms of its eigenvectors:</p>
+<div class="math notranslate nohighlight">
+\[
+    x_0=\sum_{i=1}^n c_i v_i.
+\]</div>
+<p>As we have already shown, the homogeneous state trajectory is</p>
+<div class="math notranslate nohighlight">
+\[
+    x(t)=e^{At}x_0=\sum_{i=1}^n c_i e^{\lambda_i t}v_i.
+\]</div>
+<p>Multiplying by <span class="math notranslate nohighlight">\(C\)</span>, we obtain the measured output:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+    y(t)&amp;=Ce^{At}x_0\\
+        &amp;=C\sum_{i=1}^n c_i e^{\lambda_i t}v_i\\
+        &amp;=\sum_{i=1}^n c_i e^{\lambda_i t}Cv_i.
+\end{aligned}
+\end{split}\]</div>
+<p>Suppose that for some eigenvector <span class="math notranslate nohighlight">\(v_j\)</span> we have <span class="math notranslate nohighlight">\(Cv_j=0\)</span>. Choosing an eigenvector basis that includes <span class="math notranslate nohighlight">\(v_j\)</span>, the output becomes</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+    y(t)
+    &amp;=\sum_{\substack{i=1\\i\neq j}}^n c_i e^{\lambda_i t}Cv_i
+      +\underbrace{c_j e^{\lambda_j t}Cv_j}_{=0}\\
+    &amp;=\sum_{\substack{i=1\\i\neq j}}^n c_i e^{\lambda_i t}Cv_i.
+\end{aligned}
+\end{split}\]</div>
+<p><strong>The mode associated with the eigenvector <span class="math notranslate nohighlight">\(v_j\)</span> has disappeared from the measured output.</strong> Regardless of the value of <span class="math notranslate nohighlight">\(c_j\)</span>, the output contains no information about this component of the initial state. Consequently, the direction <span class="math notranslate nohighlight">\(v_j\)</span> in the state space is invisible to the measurement, and we cannot uniquely reconstruct <span class="math notranslate nohighlight">\(x_0\)</span>.</p>
+<p>This is precisely what the PBH test checks. Since <span class="math notranslate nohighlight">\(Av_j=\lambda_j v_j\)</span> and <span class="math notranslate nohighlight">\(Cv_j=0\)</span>, we obtain</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+    \begin{bmatrix}
+        \lambda_j I_n-A\\
+        C
+    \end{bmatrix}v_j
+    =\begin{bmatrix}0\\0\end{bmatrix},
+    \qquad v_j\neq0.
+\end{split}\]</div>
+<p>Thus, the matrix in the PBH test does not have full column rank.</p>
+<p>Equivalently, <span class="math notranslate nohighlight">\((A,C)\)</span> is observable if and only if <span class="math notranslate nohighlight">\(Cv\neq0\)</span> for every nonzero eigenvector <span class="math notranslate nohighlight">\(v\)</span> of <span class="math notranslate nohighlight">\(A\)</span>, including complex eigenvectors. For a complex invisible eigenvector, a nonzero real or imaginary part is a real initial state that produces identically zero output. In particular, for a repeated eigenvalue we must check every nonzero direction in its eigenspace, not merely the individual vectors of one chosen eigenvector basis.</p>
+</div>
+<div class="admonition-remark admonition">
+<p class="admonition-title">Remark</p>
+<p>Both tests depend only on the matrices <span class="math notranslate nohighlight">\(A\)</span> and <span class="math notranslate nohighlight">\(C\)</span>. Therefore, observability is a property of the pair <span class="math notranslate nohighlight">\((A,C)\)</span>, independent of the input matrices <span class="math notranslate nohighlight">\(B\)</span> and <span class="math notranslate nohighlight">\(D\)</span> when the input is known. For a continuous-time LTI system, observability holds on every observation interval of positive length if it holds on any such interval.</p>
+</div>
 </section>
-</div></section>
-<section id="id1">
-<h3>Exercise<a class="headerlink" href="#id1" title="Link to this heading">#</a></h3>
+<section id="exercise-two-water-tanks">
+<h3>Exercise — Two Water Tanks<a class="headerlink" href="#exercise-two-water-tanks" title="Link to this heading">#</a></h3>
 <p>Consider the following system:</p>
 <figure class="align-default" id="fig-r8-ex1-fig">
 <a class="reference internal image-reference" href="_images/ex1fig.png"><img alt="_images/ex1fig.png" src="_images/ex1fig.png" style="width: 85%;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 47 </span><span class="caption-text">Water Level Control System.</span><a class="headerlink" href="#fig-r8-ex1-fig" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 58 </span><span class="caption-text">Water level control system.</span><a class="headerlink" href="#fig-r8-ex1-fig" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
-<p>Here <a class="reference internal" href="#fig-r8-ex1-fig"><span class="std std-numref">Fig. 47</span></a> describes a water level control system for two water tanks using inlet flow rates. The water levels are <span class="math notranslate nohighlight">\(h_1\)</span> and <span class="math notranslate nohighlight">\(h_2\)</span>. The inlet flow rates are <span class="math notranslate nohighlight">\(q_1\)</span> and <span class="math notranslate nohighlight">\(q_2\)</span>. We know that:
-Cross-sectional areas of the tanks:</p>
+<p><a class="reference internal" href="#fig-r8-ex1-fig"><span class="std std-numref">Fig. 58</span></a> shows a water level control system consisting of two tanks. The water levels are <span class="math notranslate nohighlight">\(h_1\)</span> and <span class="math notranslate nohighlight">\(h_2\)</span>. The inlet flow rates are <span class="math notranslate nohighlight">\(q_1\)</span> and <span class="math notranslate nohighlight">\(q_2\)</span>. The cross-sectional areas of the tanks are</p>
 <div class="math notranslate nohighlight">
 \[
   A_1=1,\quad A_2=0.5.
 \]</div>
-<p>Valve resistance coefficients:</p>
+<p>The valve resistance coefficients are</p>
 <div class="math notranslate nohighlight">
 \[
   R_1=R_2=1.
@@ -650,22 +1497,18 @@ Cross-sectional areas of the tanks:</p>
 \[
 q_{12}=\frac{h_1}{R_1}, \quad q_{out} = \frac{h_2}{R_2}.
 \]</div>
-<p>We treat the variables as deviation variables around some operating point, meaning that it is possible that <span class="math notranslate nohighlight">\(h&lt;0\)</span> and <span class="math notranslate nohighlight">\(q&lt;0\)</span>.</p>
+<p>We treat the variables as deviations from an operating point, so negative values of <span class="math notranslate nohighlight">\(h_i\)</span> and <span class="math notranslate nohighlight">\(q_i\)</span> are possible.</p>
 <ol class="arabic simple">
-<li><p>Write a physical realization of the system with state vectors <span class="math notranslate nohighlight">\(\vec{x}=\begin{bmatrix}h_1\\h_2\end{bmatrix}\)</span>  and inputs  <span class="math notranslate nohighlight">\(\vec{u}=\begin{bmatrix}q_1\\q_2\end{bmatrix}\)</span>.</p></li>
-</ol>
-<p>We want to determine whether the water levels in the tanks can be reconstructed (that is, if the system is observable) using:</p>
-<ol class="arabic simple" start="2">
-<li><p>A single measured outflow rate, <span class="math notranslate nohighlight">\( q_{1,2} \)</span>.</p></li>
-<li><p>A single measured outflow rate, <span class="math notranslate nohighlight">\(q_{out}\)</span>.</p></li>
-<li><p>Both measured outflow rates <span class="math notranslate nohighlight">\( q_{1,2} \)</span> and <span class="math notranslate nohighlight">\( q_{out} \)</span>.</p></li>
+<li><p>Find a state-space representation of the system with state vector <span class="math notranslate nohighlight">\(\vec{x}=\begin{bmatrix}h_1\\h_2\end{bmatrix}\)</span>  and inputs  <span class="math notranslate nohighlight">\(\vec{u}=\begin{bmatrix}q_1\\q_2\end{bmatrix}\)</span>.</p></li>
+<li><p>Determine observability if the inlet flow rates are known and only <span class="math notranslate nohighlight">\(q_{12}\)</span> is measured.</p></li>
+<li><p>Determine observability if the inlet flow rates are known and only <span class="math notranslate nohighlight">\(q_{out}\)</span> is measured.</p></li>
+<li><p>Determine observability if the inlet flow rates are known and both <span class="math notranslate nohighlight">\(q_{12}\)</span> and <span class="math notranslate nohighlight">\(q_{out}\)</span> are measured.</p></li>
 </ol>
 </section>
-<section id="id2">
-<h3>Solution<a class="headerlink" href="#id2" title="Link to this heading">#</a></h3>
-<ol class="arabic simple">
-<li><p>The difference between the inflow rate and the outflow rate equals the rate of change of the water volume in the tank. Therefore, the system equations are:</p></li>
-</ol>
+<section id="id5">
+<h3>Solution<a class="headerlink" href="#id5" title="Link to this heading">#</a></h3>
+<p><strong>1. State-space representation</strong></p>
+<p>The difference between the inflow rate and the outflow rate equals the rate of change of the water volume in the tank. Therefore, the system equations are:</p>
 <div class="math notranslate nohighlight">
 \[
 q_1-q_{12}=\dot{V}_1=A_1\dot{h}_1.
@@ -686,7 +1529,7 @@ q_{12}=\frac{h_1}{R_1}, \quad q_{out} = \frac{h_2}{R_2}.
 \]</div>
 <div class="math notranslate nohighlight">
 \[
-\dot{h}_2=\frac{1}{R_1A_2}h_1=\frac{1}{R_2A_2}h_2+\frac{1}{A_2}q_2=2h_1-2h_2+2q_2.
+\dot{h}_2=\frac{1}{R_1A_2}h_1-\frac{1}{R_2A_2}h_2+\frac{1}{A_2}q_2=2h_1-2h_2+2q_2.
 \]</div>
 <p>The state vector consists of the water levels:</p>
 <div class="math notranslate nohighlight">
@@ -698,7 +1541,7 @@ q_{12}=\frac{h_1}{R_1}, \quad q_{out} = \frac{h_2}{R_2}.
 \[\begin{split}
 \vec{u} = \begin{bmatrix} q_{1} \\ q_{2} \end{bmatrix}.
 \end{split}\]</div>
-<p>Thus, the physical realization of the system is:</p>
+<p>Thus, the state equation is:</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}
     \dot{\vec{x}}=A\vec{x}+B\vec{u}=\begin{bmatrix}
@@ -722,7 +1565,7 @@ q_{12}=\frac{h_1}{R_1}, \quad q_{out} = \frac{h_2}{R_2}.
 \[
 p_A(\lambda)=\det(\lambda I - A) .
 \]</div>
-<p>The eigenvalues of the system are the eigenvalues of <span class="math notranslate nohighlight">\(A\)</span>, which are the roots of <span class="math notranslate nohighlight">\(p_A(s)\)</span>.</p>
+<p>The eigenvalues of the system are the eigenvalues of <span class="math notranslate nohighlight">\(A\)</span>, which are the roots of <span class="math notranslate nohighlight">\(p_A(\lambda)\)</span>.</p>
 <p>We have</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}
@@ -735,18 +1578,17 @@ p_A(\lambda)=\det(\lambda I - A) .
 \[
     p_A(\lambda)=(\lambda+1)(\lambda+2).
 \]</div>
-<p>The roots are <span class="math notranslate nohighlight">\(\lambda_1=-1\)</span> and <span class="math notranslate nohighlight">\(\lambda_2=-2\)</span>, thus</p>
+<p>The roots are <span class="math notranslate nohighlight">\(\lambda_1=-1\)</span> and <span class="math notranslate nohighlight">\(\lambda_2=-2\)</span>. Thus,</p>
 <div class="math notranslate nohighlight">
 \[
     \sigma(A)=\{-1,\;-2\}.
 \]</div>
-<ol class="arabic simple" start="2">
-<li><p>We check observability with respect to the first outflow measurement, <span class="math notranslate nohighlight">\(q_{1,2}\)</span>.
-In this case</p></li>
-</ol>
+<p><strong>2. Measuring only the first outflow</strong></p>
+<p>We check observability with respect to the first outflow measurement, <span class="math notranslate nohighlight">\(q_{12}\)</span>.
+In this case</p>
 <div class="math notranslate nohighlight">
 \[
-y(t) = q_{1,2}=h_1=\begin{bmatrix}
+y(t) = q_{12}=h_1=\begin{bmatrix}
     1&amp;0
 \end{bmatrix}\vec{x}(t).
 \]</div>
@@ -768,7 +1610,7 @@ C=\begin{bmatrix}
         -1&amp;0
     \end{bmatrix}.
 \end{split}\]</div>
-<p>The observability matrix:</p>
+<p>The observability matrix is</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}
 \mathcal{O} = \begin{bmatrix} C \\ C A \end{bmatrix}=\begin{bmatrix}
@@ -795,10 +1637,9 @@ C=\begin{bmatrix}
         -1&amp;0\\-2&amp;0\\1&amp;0
     \end{bmatrix}.
 \end{split}\]</div>
-<p>The rank is <span class="math notranslate nohighlight">\(1\)</span> so the PBH test fails (the rank should be <span class="math notranslate nohighlight">\(2\)</span> for all eigenvalues of <span class="math notranslate nohighlight">\(A\)</span>). The system is not observable.</p>
-<ol class="arabic simple" start="3">
-<li><p>We check observability with respect to a single outflow measurement <span class="math notranslate nohighlight">\(q_{out}\)</span>.</p></li>
-</ol>
+<p>The rank is <span class="math notranslate nohighlight">\(1\)</span>, so the PBH test fails (the rank should be <span class="math notranslate nohighlight">\(2\)</span> for all eigenvalues of <span class="math notranslate nohighlight">\(A\)</span>). The system is not observable.</p>
+<p><strong>3. Measuring only the second outflow</strong></p>
+<p>We check observability with respect to the outflow measurement <span class="math notranslate nohighlight">\(q_{out}\)</span>.</p>
 <p>In this case:</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}
@@ -838,12 +1679,27 @@ y(t) = \underbrace{\begin{bmatrix}
         0&amp;1\\2&amp;-2
     \end{bmatrix}.
 \end{split}\]</div>
-<p>Evaluating the determinant:</p>
+<p>Evaluating the determinant, we obtain</p>
 <div class="math notranslate nohighlight">
 \[
-\det(\mathcal{O}) \neq 0.
+\det(\mathcal{O})=-2\neq0.
 \]</div>
-<p>Since the rank of <span class="math notranslate nohighlight">\( O \)</span> is equal to the state dimension, the system is observable. This result makes sense, as the outermost outflow includes information about both tank levels. Thus, given knowledge of the inflow, we can fully reconstruct the tank states.</p>
+<p>Since the rank of <span class="math notranslate nohighlight">\(\mathcal{O}\)</span> is equal to the state dimension, the system is observable. This result makes sense, as the second outflow contains information about both tank levels. Given the known inlet flows, we can fully reconstruct the tank states.</p>
+<div class="admonition-remark admonition">
+<p class="admonition-title">Remark</p>
+<p>To understand this result intuitively, recall that <span class="math notranslate nohighlight">\(y=h_2\)</span> and</p>
+<div class="math notranslate nohighlight">
+\[
+    \dot{y}=\dot{h}_2=2h_1-2h_2+2q_2.
+\]</div>
+<p>Rearranging, we obtain</p>
+<div class="math notranslate nohighlight">
+\[
+    \boxed{h_1=\frac{1}{2}\dot{y}+y-q_2},
+    \qquad h_2=y.
+\]</div>
+<p>Thus, knowledge of the second outflow trajectory and the known input <span class="math notranslate nohighlight">\(q_2\)</span> allows us to determine both water levels.</p>
+</div>
 <p>Using the PBH Test for Observability:</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}
@@ -862,7 +1718,7 @@ y(t) = \underbrace{\begin{bmatrix}
         0&amp;0\\-2&amp;1\\0&amp;1
     \end{bmatrix}.
 \end{split}\]</div>
-<p>Clearly the rank is <span class="math notranslate nohighlight">\(2\)</span> which is the order of the system. Moreover, we have</p>
+<p>Clearly, the rank is <span class="math notranslate nohighlight">\(2\)</span>, which equals the state dimension. Moreover, we have</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}
     \begin{bmatrix}
@@ -871,13 +1727,12 @@ y(t) = \underbrace{\begin{bmatrix}
         -1&amp;0\\-2&amp;0\\0&amp;1
     \end{bmatrix}.
 \end{split}\]</div>
-<p>In this case as well, the rank is <span class="math notranslate nohighlight">\(2\)</span> which is the order of the system. Then according to the PBH test, the system is observable.</p>
-<ol class="arabic simple" start="4">
-<li><p>We check observability with respect to both outflow measurements, <span class="math notranslate nohighlight">\(q_{1,2}\)</span> and <span class="math notranslate nohighlight">\(q_{out}\)</span>. In this case</p></li>
-</ol>
+<p>In this case as well, the rank is <span class="math notranslate nohighlight">\(2\)</span>. Therefore, the system is observable by the PBH test.</p>
+<p><strong>4. Measuring both outflows</strong></p>
+<p>We check observability with respect to both outflow measurements, <span class="math notranslate nohighlight">\(q_{12}\)</span> and <span class="math notranslate nohighlight">\(q_{out}\)</span>. In this case</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}
-y(t) = \begin{bmatrix} q_{1,2} \\ q_{out} \end{bmatrix}=\begin{bmatrix}
+y(t) = \begin{bmatrix} q_{12} \\ q_{out} \end{bmatrix}=\begin{bmatrix}
     h_1(t)\\h_2(t)
 \end{bmatrix}=\begin{bmatrix}
     1&amp;0\\0&amp;1
@@ -897,11 +1752,10 @@ C = I_2.
     1&amp;0\\0&amp;1\\-1&amp;0\\2&amp;-2
 \end{bmatrix}.
 \end{split}\]</div>
-<p>Clearly the rank is <span class="math notranslate nohighlight">\(2\)</span>.  Since the rank matches the state dimension, the system is observable (according to the Kalman test) when measuring both outflows.</p>
+<p>Clearly, the rank is <span class="math notranslate nohighlight">\(2\)</span>. Since the rank matches the state dimension, the system is observable when measuring both outflows. In fact, in this case both states are measured directly.</p>
 </section>
-</section>
-<section id="id3">
-<h2>Exercise<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<section id="exercise-diagonal-state-matrix">
+<h3>Exercise — Diagonal State Matrix<a class="headerlink" href="#exercise-diagonal-state-matrix" title="Link to this heading">#</a></h3>
 <p>Consider the system</p>
 <div class="math notranslate nohighlight">
 \[
@@ -916,16 +1770,17 @@ C = I_2.
         c_1&amp;c_2
     \end{bmatrix},
 \end{split}\]</div>
-<p>where <span class="math notranslate nohighlight">\(c_1,\;c_2\in\mathbb{R}\)</span>. The an initial condition is:</p>
+<p>where <span class="math notranslate nohighlight">\(c_1,\;c_2\in\mathbb{R}\)</span>. Let the initial condition be arbitrary:</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}
 \vec{x}(0) = \begin{bmatrix}
     x_1^0\\x_2^0
 \end{bmatrix},
 \end{split}\]</div>
-<p>where <span class="math notranslate nohighlight">\(x_1^0\neq x_2^0\)</span>. We seek to determine for which values of <span class="math notranslate nohighlight">\( c_1,c_2 \)</span> the system is observable using the definition of observability.</p>
-<section id="id4">
-<h3>Solution<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
+<p>Find the values of <span class="math notranslate nohighlight">\(c_1,c_2\)</span> for which the system is observable, using the definition of observability.</p>
+</section>
+<section id="id6">
+<h3>Solution<a class="headerlink" href="#id6" title="Link to this heading">#</a></h3>
 <p>To check observability, we compute <span class="math notranslate nohighlight">\( y(t) \)</span> explicitly. First, we find <span class="math notranslate nohighlight">\( e^{At} \)</span>. Since <span class="math notranslate nohighlight">\(A\)</span> is diagonal,</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}
@@ -933,9 +1788,10 @@ e^{At} = \begin{bmatrix}
     e^{-t}&amp;0\\0&amp;e^{-2t}
 \end{bmatrix},
 \end{split}\]</div>
-<p>where <span class="math notranslate nohighlight">\(-1,\;-2\)</span> are the eigenvalues of <span class="math notranslate nohighlight">\(A\)</span>. The homogeneous solution is:</p>
+<p>where <span class="math notranslate nohighlight">\(-1,-2\)</span> are the eigenvalues of <span class="math notranslate nohighlight">\(A\)</span>. The homogeneous solution is:</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}
+\begin{aligned}
 \vec{x}(t) &amp;= e^{At} \vec{x}(0)\\
            &amp;= \begin{bmatrix}
     e^{-t}&amp;0\\0&amp;e^{-2t}
@@ -945,55 +1801,59 @@ e^{At} = \begin{bmatrix}
 &amp;=\begin{bmatrix}
     x_1^0e^{-t}\\ x_2^0e^{-2t}
 \end{bmatrix}.
+\end{aligned}
 \end{split}\]</div>
 <p>The output equation gives:</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}
+\begin{aligned}
 y(t) &amp;= C e^{At} \vec{x}(0)\\
      &amp;=\begin{bmatrix}
          c_1&amp;c_2
      \end{bmatrix}\begin{bmatrix}
     x_1^0e^{-t}\\ x_2^0e^{-2t}
-\end{bmatrix}=c_1x_1^0e^{-t}+c_2x_2^0e^{-2t}.
+\end{bmatrix}\\
+     &amp;=c_1x_1^0e^{-t}+c_2x_2^0e^{-2t}.
+\end{aligned}
 \end{split}\]</div>
 <p>To check observability, we compute:</p>
 <div class="math notranslate nohighlight" id="equation-eq-ex2-observability">
-<span class="eqno">(39)<a class="headerlink" href="#equation-eq-ex2-observability" title="Link to this equation">#</a></span>\[\int_{t_0}^{t_f} y^T(t) y(t) dt.\]</div>
-<p>The system is observable if this expression is poisitive.
+<span class="eqno">(39)<a class="headerlink" href="#equation-eq-ex2-observability" title="Link to this equation">#</a></span>\[\int_0^T y^\top(t)y(t)\,\mathrm{d}t,\qquad T&gt;0.\]</div>
+<p>The system is observable if this expression is strictly positive for every nonzero initial condition.
 By direct computation</p>
 <div class="math notranslate nohighlight">
 \[
-    y^T(t)y(t)=c_1^2(x_1^0)^2e^{-2t}+2c_1c_2x_1^0x_2^0e^{-3t}+c_2^2(x_2^0)^2e^{-4t}.
+    y^\top(t)y(t)=c_1^2(x_1^0)^2e^{-2t}+2c_1c_2x_1^0x_2^0e^{-3t}+c_2^2(x_2^0)^2e^{-4t}.
 \]</div>
-<p>Since the integrand is positive, <a class="reference internal" href="#equation-eq-ex2-observability">(39)</a> is zero only if the integrand is equal to zero for all <span class="math notranslate nohighlight">\(t\in[t_0,t_f]\)</span>.</p>
+<p>Since the integrand is continuous and nonnegative, <a class="reference internal" href="#equation-eq-ex2-observability">(39)</a> equals zero if and only if the integrand is zero for all <span class="math notranslate nohighlight">\(t\in[0,T]\)</span>.</p>
 <p>We analyze when this condition holds. For <span class="math notranslate nohighlight">\(c_1=0\)</span>,</p>
 <div class="math notranslate nohighlight">
 \[
-    y^T(t)y(t)=c_2^2(x_2^0)^2e^{-4t}.
+    y^\top(t)y(t)=c_2^2(x_2^0)^2e^{-4t}.
 \]</div>
 <p>We emphasize that <a class="reference internal" href="#equation-eq-ex2-observability">(39)</a> must be positive for any non-zero initial condition. Take <span class="math notranslate nohighlight">\(\vec{x}(0)=\begin{bmatrix}
     1\\0
 \end{bmatrix},\)</span></p>
-<p>then <span class="math notranslate nohighlight">\(\vec{x}(0)\neq\vec{0}\)</span>, but <span class="math notranslate nohighlight">\(y^T(t)y(t)=0\)</span> for all <span class="math notranslate nohighlight">\(t\in[t_0,t_f]\)</span>.
+<p>then <span class="math notranslate nohighlight">\(\vec{x}(0)\neq\vec{0}\)</span>, but <span class="math notranslate nohighlight">\(y^\top(t)y(t)=0\)</span> for all <span class="math notranslate nohighlight">\(t\in[0,T]\)</span>.
 If <span class="math notranslate nohighlight">\(c_2=0\)</span>, then</p>
 <div class="math notranslate nohighlight">
 \[
-    y^T(t)y(t)=c_1^2(x_1^0)^2e^{-2t}.
+    y^\top(t)y(t)=c_1^2(x_1^0)^2e^{-2t}.
 \]</div>
 <p>Again, <a class="reference internal" href="#equation-eq-ex2-observability">(39)</a> must be positive for any non-zero initial condition. Take <span class="math notranslate nohighlight">\(\vec{x}(0)=\begin{bmatrix}
     0\\1
 \end{bmatrix},\)</span></p>
-<p>then <span class="math notranslate nohighlight">\(\vec{x}(0)\neq\vec{0}\)</span>, but <span class="math notranslate nohighlight">\(y^T(t)y(t)=0\)</span> for all <span class="math notranslate nohighlight">\(t\in[t_0,t_f]\)</span>. So if <span class="math notranslate nohighlight">\(c_1=0\)</span> or <span class="math notranslate nohighlight">\(c_2=0\)</span> the system is not observable. Exponents of different powers are linearly independent, so it is enough that</p>
+<p>then <span class="math notranslate nohighlight">\(\vec{x}(0)\neq\vec{0}\)</span>, but <span class="math notranslate nohighlight">\(y^\top(t)y(t)=0\)</span> for all <span class="math notranslate nohighlight">\(t\in[0,T]\)</span>. So if <span class="math notranslate nohighlight">\(c_1=0\)</span> or <span class="math notranslate nohighlight">\(c_2=0\)</span> the system is not observable. Conversely, if both coefficients are nonzero, the linear independence of <span class="math notranslate nohighlight">\(e^{-t}\)</span> and <span class="math notranslate nohighlight">\(e^{-2t}\)</span> implies that <span class="math notranslate nohighlight">\(y(t)\equiv0\)</span> only when <span class="math notranslate nohighlight">\(c_1x_1^0=c_2x_2^0=0\)</span>, i.e., only when <span class="math notranslate nohighlight">\(\vec{x}(0)=0\)</span>. Thus, the necessary and sufficient condition for observability is</p>
 <div class="math notranslate nohighlight">
 \[
-    c_1\neq0,\quad c_2\neq0,
+    c_1\neq0,\quad c_2\neq0.
 \]</div>
-<p>for observability. We confirm this result with the Kalman test for observability.</p>
+<p>We confirm this result using the Kalman rank condition.</p>
 <p>Here</p>
 <div class="math notranslate nohighlight">
 \[
     CA=\begin{bmatrix}
-        -2c_1&amp;c_2
+        -c_1&amp;-2c_2
     \end{bmatrix}.
 \]</div>
 <p>The observability matrix is</p>
@@ -1002,21 +1862,29 @@ If <span class="math notranslate nohighlight">\(c_2=0\)</span>, then</p>
     \mathcal{O}=\begin{bmatrix}
         C\\CA
     \end{bmatrix}=\begin{bmatrix}
-        c_1&amp;c_2\\-2c_1&amp;c_2.
-    \end{bmatrix}
+        c_1&amp;c_2\\-c_1&amp;-2c_2
+    \end{bmatrix}.
 \end{split}\]</div>
 <p>We know that <span class="math notranslate nohighlight">\(\text{rank}(\mathcal{O})=2\)</span> if and only if <span class="math notranslate nohighlight">\(\det(\mathcal{O})\neq0\)</span>.</p>
 <div class="math notranslate nohighlight">
 \[
-    \det(\mathcal{O})=c_1c_2+2c_1c_2=3c_1c_2.
+    \det(\mathcal{O})=-2c_1c_2+c_1c_2=-c_1c_2.
 \]</div>
-<p>Clearly if <span class="math notranslate nohighlight">\(c_1=0\)</span> or <span class="math notranslate nohighlight">\(c_2=0\)</span>, then <span class="math notranslate nohighlight">\(\det(\mathcal{O})=0\)</span> and the system is not observable.</p>
-<div class="proof remark admonition" id="remark-6">
-<p class="admonition-title"><span class="caption-number">Remark 27 </span></p>
-<section class="remark-content" id="proof-content">
-<p>If <span class="math notranslate nohighlight">\(A\)</span> is an invertible diagonal matrix, <span class="math notranslate nohighlight">\(C\)</span> is a vector (the system is SISO/MIMO), we can know of the system is observable by observing <span class="math notranslate nohighlight">\(C\)</span>. If <span class="math notranslate nohighlight">\(C\)</span> has a zero element, then the system is not observable.</p>
+<p>Therefore, <span class="math notranslate nohighlight">\(\operatorname{rank}(\mathcal{O})=2\)</span> if and only if <span class="math notranslate nohighlight">\(c_1c_2\neq0\)</span>, confirming the result:</p>
+<div class="math notranslate nohighlight">
+\[
+    \boxed{c_1\neq0,\qquad c_2\neq0}.
+\]</div>
+<div class="admonition-remark admonition">
+<p class="admonition-title">Remark</p>
+<p>If <span class="math notranslate nohighlight">\(A=\operatorname{diag}(\lambda_1,\ldots,\lambda_n)\)</span> has distinct diagonal entries and <span class="math notranslate nohighlight">\(C=[c_1\;\cdots\;c_n]\)</span> is a row vector, then <span class="math notranslate nohighlight">\((A,C)\)</span> is observable if and only if</p>
+<div class="math notranslate nohighlight">
+\[
+    c_i\neq0\quad\text{for every }i=1,\ldots,n.
+\]</div>
+<p>Indeed, the eigenvectors of <span class="math notranslate nohighlight">\(A\)</span> are scalar multiples of the coordinate vectors, and the PBH test therefore requires that each corresponding entry of <span class="math notranslate nohighlight">\(C\)</span> be nonzero. Invertibility of <span class="math notranslate nohighlight">\(A\)</span> is not required. If diagonal entries repeat, the condition on the entries of <span class="math notranslate nohighlight">\(C\)</span> alone is not sufficient for observability.</p>
+</div>
 </section>
-</div></section>
 </section>
 </section>
 
@@ -1086,19 +1954,43 @@ If <span class="math notranslate nohighlight">\(c_2=0\)</span>, then</p>
   <nav class="bd-toc-nav page-toc">
     <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lti-systems">LTI Systems</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise">Exercise</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#solution">Solution</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#introduction-to-the-state-space-representation">Introduction to the State-Space Representation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#general-state-space-representation">General State-Space Representation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#from-state-space-to-the-transfer-function">From State Space to the Transfer Function</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-the-transfer-function-of-the-lc-circuit">Exercise — The Transfer Function of the LC Circuit</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#solution">Solution</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#state-space-representation-of-a-feedback-system">State-Space Representation of a Feedback System</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-proportional-and-integral-controllers">Exercise — Proportional and Integral Controllers</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Solution</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-closed-loop-state-space-representation-of-the-lc-circuit">Exercise — Closed-Loop State-Space Representation of the LC Circuit</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Solution</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#solution-of-an-lti-system">Solution of an LTI System</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#computing-the-matrix-exponential">Computing the Matrix Exponential</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-time-response-of-the-lc-circuit">Exercise — Time Response of the LC Circuit</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">Solution</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#asymptotic-stability">Asymptotic Stability</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-stability-of-the-open-and-closed-loop-lc-systems">Exercise — Stability of the Open- and Closed-Loop LC Systems</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">Solution</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-transfer-function-of-the-integral-feedback-system">The transfer function of the integral feedback system</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#interactive-demonstration-lc-circuit-and-feedback">Interactive Demonstration — LC Circuit and Feedback</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#relationship-between-asymptotic-stability-and-bibo-stability">Relationship Between Asymptotic Stability and BIBO Stability</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#observability">Observability</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kalman-rank-condition-for-observability">Kalman Rank Condition for Observability</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#popov-belevitch-hautus-test-for-observability">Popov-Belevitch-Hautus Test for Observability</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Exercise</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Solution</a></li>
-</ul>
-</li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">Exercise</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">Solution</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-two-water-tanks">Exercise — Two Water Tanks</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">Solution</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-diagonal-state-matrix">Exercise — Diagonal State Matrix</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">Solution</a></li>
 </ul>
 </li>
 </ul>

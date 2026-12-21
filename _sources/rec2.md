@@ -8,26 +8,26 @@ title: Introduction to Control -- Recitation 2
 
 ### Basic Block
 
-Systems with transfer function $ G(s) $, input $ \hat{u}(s) $, and output $ \hat{y}(s) $ are described in the following manner:
+A system with transfer function $G(s)$, input $\hat{u}(s)$, and output $\hat{y}(s)$ is represented as follows:
 
 ```{figure} images/Rec2/1.png
 ---
 width: 70%
-name: Basic Block
+name: fig:rec2_basic_block
 ---
 A basic block.
 ```
 
-Here
+Assuming zero initial conditions, we have
 
 $$
-\hat{y}(s) = G(s)\hat{u}(s),
+    \hat{y}(s)=G(s)\hat{u}(s),
 $$
 
-and 
+and hence
 
 $$
-G(s) = \frac{\hat{y}(s)}{\hat{u}(s)}.
+    G(s)=\frac{\hat{y}(s)}{\hat{u}(s)}.
 $$
 
 ### Series Connection
@@ -35,30 +35,30 @@ $$
 ```{figure} images/Rec2/2.png
 ---
 width: 70%
-name: series_connection
+name: fig:rec2_series
 ---
-Two blocks in series connection.
+Two blocks connected in series.
 ```
 
-
-We want to relate the output $ \hat{y}_2(s) $ to the input $ \hat{u}_1(s) $. From the first block:
-
+We want to relate the output $\hat{y}_2(s)$ to the input $\hat{u}_1(s)$. From the first block,
 
 ```{math}
-\hat{y}_1(s) = G_1(s) \hat{u}_1(s).
+    \hat{y}_1(s)=G_1(s)\hat{u}_1(s).
 ```
 
-From the second block
+From the second block, whose input is the output of the first block,
 
 $$
- \hat{y}_2(s)&=G_2(s)\hat{y}_1(s)\\
- &=G_2(s)G_1(s)\hat{u}_1(s).
+    \begin{aligned}
+        \hat{y}_2(s)&=G_2(s)\hat{y}_1(s)\\
+                    &=G_2(s)G_1(s)\hat{u}_1(s).
+    \end{aligned}
 $$
 
-So finally we have:
+Thus, the equivalent transfer function is
 
 $$
-\frac{\hat{y}_2(s)}{\hat{u}_1(s)} = G_2(s) G_1(s).
+    \boxed{\frac{\hat{y}_2(s)}{\hat{u}_1(s)}=G_2(s)G_1(s)}.
 $$
 
 ### Parallel Connection
@@ -66,23 +66,25 @@ $$
 ```{figure} images/Rec2/3.png
 ---
 width: 70%
-name: Parallel_connection
+name: fig:rec2_parallel
 ---
-Two blocks in parallel connection.
+Two blocks connected in parallel.
 ```
 
-In this case
+In this case, the two blocks receive the same input and their outputs are added:
 
 $$
-    \hat{y}(s)&=\hat{y}_1(s)+\hat{y}_2(s)\\
-              &=G_1(s)\hat{u}(s)+G_2(s)\hat{u}(s)\\
-              &=\big(G_1(s)+G_2(s)\big)\hat{u}(s).
+    \begin{aligned}
+        \hat{y}(s)&=\hat{y}_1(s)+\hat{y}_2(s)\\
+                  &=G_1(s)\hat{u}(s)+G_2(s)\hat{u}(s)\\
+                  &=[G_1(s)+G_2(s)]\hat{u}(s).
+    \end{aligned}
 $$
 
-We have
+Thus, the equivalent transfer function is
 
 $$
-    \frac{\hat{y}(s)}{\hat{u}(s)}=G_1(s)+G_2(s).
+    \boxed{\frac{\hat{y}(s)}{\hat{u}(s)}=G_1(s)+G_2(s)}.
 $$
 
 ### Feedback Connection
@@ -92,95 +94,102 @@ Consider the negative feedback connection:
 ```{figure} images/Rec2/4.png
 ---
 width: 70%
-name: feedback_connection
+name: fig:rec2_feedback
 ---
-Two blocks in negative feedback connection.
+Two blocks in a negative feedback connection.
 ```
 
 We have
 
 $$
-    \hat{y}(s)&=\hat{e}(s)G_1(s)\\
-              &=G_1(s)\big(\hat{u}(s)-G_2(s)\hat{y}(s)\big),
+    \begin{aligned}
+        \hat{y}(s)&=G_1(s)\hat{e}(s)\\
+                  &=G_1(s)[\hat{u}(s)-G_2(s)\hat{y}(s)].
+    \end{aligned}
 $$
 
-Thus,  
+Rearranging,
 
 $$
-    \hat{y}(s)\big(1+G_1(s)G_2(s)\big)=G_1(s)\hat{u}(s).
+    [1+G_1(s)G_2(s)]\hat{y}(s)=G_1(s)\hat{u}(s).
 $$
 
-Finally we have
+Finally, the closed-loop transfer function is
 
 $$
-    \frac{\hat{y}(s)}{\hat{u}(s)}=T(s)=\frac{G_1(s)}{1+G_1(s)G_2(s)}.
+    \boxed{T(s)=\frac{\hat{y}(s)}{\hat{u}(s)}
+        =\frac{G_1(s)}{1+G_1(s)G_2(s)}}.
 $$
 
+## Stability Analysis of a Closed-Loop System Using Routh's Criterion
 
+In the following exercises, we seek asymptotic stability of the closed-loop system by requiring its characteristic polynomial to be Hurwitz. As discussed in Recitation 1, for a proper rational transfer function BIBO stability is determined by its poles after any pole-zero cancellations; transfer-function stability alone does not rule out hidden unstable modes.
 
-## Stability Analysis of a Closed Loop System using Routh’s Criterion
+### Exercise 1
 
-### Exercise
-
-Consider the following closed-loop system:
+Consider the following unity negative-feedback system:
 
 ```{figure} images/Rec2/Picture5.png
 ---
 width: 70%
-name: feedback_connection_ex1
+name: fig:rec2_feedback_ex1
 ---
-Negative feedback connection with loop-gain $G(s)$.
+Unity negative-feedback system with open-loop transfer function $G(s)$.
 ```
 
-
-Where
+where
 
 $$
-G(s) = k\frac{(s+2)}{s(s+5)(s^2+2s+5)}.
+    G(s)=k\frac{s+2}{s(s+5)(s^2+2s+5)}.
 $$
 
-Find values of the gain $ k $ for which the closed-loop system is stable.
+Find the values of the real gain $k$ for which the closed-loop system is asymptotically stable.
 
 ### Solution
 
-We compute the transfer function of the closed-loop system:
+We compute the closed-loop transfer function:
 
 $$
-    T(s)&=\frac{G(s)}{1+G(s)}\\
-        &=\frac{\frac{k(s+2)}{s(s+5)(s^2+2s+5)}}{1+\frac{k(s+2)}{s(s+5)(s^2+2s+5)}}\\
-        &=\frac{k(s+2)}{s(s+5)(s^2+2s+5)+k(s+2)}.
+    \begin{aligned}
+        T(s)&=\frac{G(s)}{1+G(s)}\\
+            &=\frac{\dfrac{k(s+2)}{s(s+5)(s^2+2s+5)}}
+                    {1+\dfrac{k(s+2)}{s(s+5)(s^2+2s+5)}}\\
+            &=\frac{k(s+2)}{s(s+5)(s^2+2s+5)+k(s+2)}.
+    \end{aligned}
 $$
 
 :::{tip}
-If we let $G(s)=\frac{n(s)}{d(s)}$, then
+If $G(s)=\frac{n(s)}{d(s)}$, then
 
 $$
-    T(s)=\frac{\frac{n(s)}{d(s)}}{1+\frac{n(s)}{d(s)}}=\frac{n(s)}{d(s)+n(s)}.
+    T(s)=\frac{\dfrac{n(s)}{d(s)}}{1+\dfrac{n(s)}{d(s)}}
+         =\frac{n(s)}{d(s)+n(s)}.
 $$
 
+For the unity negative-feedback realization considered here, using its characteristic denominator $d(s)$ before cancellations, the characteristic polynomial is $d(s)+n(s)$.
 :::
 
-The transfer function of the closed loop system is
+Expanding the denominator, we obtain
 
 $$
-T(s) = \frac{k(s+2)}{s^4+7s^3 + 15s^2 +(25+k)s + 2k}.
+    T(s)=\frac{k(s+2)}{s^4+7s^3+15s^2+(25+k)s+2k}.
 $$
 
-The poles of the system are the roots of the polynomial:
+The closed-loop characteristic polynomial is
 
 $$
-p(s)=s^4+7s^3 + 15s^2 +(25+k)s + 2k.
+    p(s)=s^4+7s^3+15s^2+(25+k)s+2k.
 $$
 
-We use the Routh stability test to determine the values of $k$ for which all the roots of $p(s)$ have a negative real value.
+We use the Routh stability test to determine the values of $k$ for which all roots of $p(s)$ have strictly negative real parts.
 
 $$
 \begin{array}{c|ccc}
-s^4 & 1 & 15 &2k\\
-s^3 & 7 & 25+k \\
-s^2 & \frac{15\cdot 7-(25+k)}{7} & 2k \\
-s^1 & \frac{-k^2-43k+2000}{15\cdot 7-(25+k)}  \\
-s^0 & 2k &  
+    s^4&1&15&2k\\
+    s^3&7&25+k&0\\
+    s^2&\dfrac{80-k}{7}&2k&0\\
+    s^1&\dfrac{-k^2-43k+2000}{80-k}&0&0\\
+    s^0&2k&0&0
 \end{array}
 $$
 
@@ -191,50 +200,52 @@ The general table is
 
 $$
 \begin{array}{c|ccc}
-s^4 & 1 & 15 &2k\\
-s^3 & 7 & 25+k \\
-s^2 & b_1 & b_2 \\
-s^1 & c_1  \\
-s^0 & d_2 &  
+    s^4&1&15&2k\\
+    s^3&7&25+k&0\\
+    s^2&b_1&b_2&0\\
+    s^1&c_1&0&0\\
+    s^0&d_1&0&0
 \end{array}
 $$
 
-In this case:
+In this case,
 
 ```{math}
-b_1 = \frac{7\cdot 15-1\cdot(25+k)}{7}, \quad
-b_2 = \frac{7\cdot 2k-1\cdot0}{7}=2k.
+    b_1=\frac{7\cdot15-1\cdot(25+k)}{7}=\frac{80-k}{7},
+    \qquad
+    b_2=\frac{7\cdot2k-1\cdot0}{7}=2k.
 ```
 
 Moreover,
 
 $$
-c_1&=\frac{\frac{15\cdot 7-(25+k)}{7}\cdot(25+k)-14k}{\frac{15\cdot 7-(25+k)}{7}}\\
-   &=\frac{\big(15\cdot 7-(25+k)\big)\cdot(25+k)-7\cdot 14k}{15\cdot 7-(25+k)}\\
-   &=\frac{-k^2-43k+2000}{15\cdot 7-(25+k)}.
+    \begin{aligned}
+        c_1
+        &=\frac{b_1(25+k)-7b_2}{b_1}\\
+        &=\frac{\dfrac{80-k}{7}(25+k)-14k}{\dfrac{80-k}{7}}\\
+        &=\frac{(80-k)(25+k)-98k}{80-k}\\
+        &=\frac{-k^2-43k+2000}{80-k}.
+    \end{aligned}
 $$
 
-Finally, we have:
+Finally, assuming the preceding pivots are nonzero,
 
 ```{math}
-d_1 = \frac{\frac{-k^2-43k+2000}{15\cdot 7-(25+k)}\cdot 2k-0}{\frac{-k^2-43k+2000}{15\cdot 7-(25+k)}}=2k.
+    d_1=\frac{c_1b_2-b_1\cdot0}{c_1}=b_2=2k.
 ```
-
 :::
 
-Since the first two elements of the first column are positive, all other elements must also be positive. We obtain the following conditions:
+For $p(s)$ to be Hurwitz, every entry in the first column must be strictly positive. Since the first two entries are positive, the conditions obtained from the remaining entries are as follows.
+
+First,
 
 $$
-    15\cdot 7-25-k>0\rightarrow 80-k>0\rightarrow k<80.
+    \frac{80-k}{7}>0
+    \quad\Longrightarrow\quad
+    \boxed{k<80}.
 $$
 
-So far we have
-
-$$
-    \boxed{k<80}
-$$
-
-Next, assuming $k<80$, the denominator of $\frac{-k^2-43k+2000}{15\cdot 7-(25+k)}$ is positive, so we can only focus on the numerator:
+Assuming $k<80$, the denominator of the $s^1$ entry is positive. Therefore, we only need to consider its numerator:
 
 ```{math}
 :label: eq:inequality
@@ -244,94 +255,119 @@ Next, assuming $k<80$, the denominator of $\frac{-k^2-43k+2000}{15\cdot 7-(25+k)
 ```{figure} images/Rec2/output_(13).png
 ---
 width: 70%
-name: ex1
+name: fig:rec2_ex1_quadratic
 ---
-
+The quadratic $f(k)=-k^2-43k+2000$.
 ```
 
-
-The value of $k$ for which {eq}`eq:inequality` holds are the values for which the function $f(k)=-k^2-43k+2000$ is positive. That is, the values of $k$ which are between the roots of
+The values of $k$ satisfying {eq}`eq:inequality` lie strictly between the roots of the quadratic equation
 
 $$
     -k^2-43k+2000=0.
 $$
 
-In this case,
+Solving,
 
 $$
-    -71.1\leq k\leq 28.1.
+    \begin{aligned}
+        k_{\pm}
+        &=\frac{-43\pm\sqrt{43^2+4\cdot2000}}{2}\\
+        &=\frac{-43\pm7\sqrt{201}}{2}.
+    \end{aligned}
 $$
 
-Moreover, from the last row of the table we have
+Numerically, $k_-\approx-71.1211$ and $k_+\approx28.1211$. Since the parabola opens downward,
 
 $$
-    2k>0\rightarrow k>0.
+    \boxed{\frac{-43-7\sqrt{201}}{2}
+        <k<\frac{-43+7\sqrt{201}}{2}}.
 $$
 
-To summarize
+The inequalities are strict because the numerator must be strictly positive.
+
+Finally, from the $s^0$ row,
 
 $$
-    \boxed{k>0\quad \& \quad k<80\quad \&\quad -71.1\leq k\leq 28.1}
+    2k>0\quad\Longrightarrow\quad\boxed{k>0}.
 $$
 
-We take into account all inequality conditions
+To summarize, the three conditions are
+
+$$
+    k>0,\qquad k<80,\qquad
+    \frac{-43-7\sqrt{201}}{2}<k<\frac{-43+7\sqrt{201}}{2}.
+$$
+
+We take the intersection of these intervals.
 
 ```{figure} images/Rec2/inequalities1.png
 ---
 width: 70%
-name: ex1.1
+name: fig:rec2_ex1_intervals
 ---
-
+Intersection of the stability inequalities. The endpoints of the resulting stability interval are excluded.
 ```
 
+Therefore, the closed-loop system is asymptotically stable for
 
+$$
+    \boxed{0<k<\frac{-43+7\sqrt{201}}{2}}.
+$$
 
-So the stability condition is $0<k<28.1$.
+The upper bound is approximately $28.1211$.
 
+At $k=0$ the characteristic polynomial has a root at the origin, and at $k=k_+$ the Routh table has a row of zeros and the characteristic polynomial has a pair of roots on the imaginary axis. Neither endpoint is asymptotically stable.
 
-### Exercise
+:::{note}
+At $k=0$, the transfer function from reference to output reduces to $T(s)=0$. Although this particular transfer function is BIBO stable, the characteristic polynomial still has a root at the origin. Hence this does not establish asymptotic stability of the feedback system.
+:::
 
-Consider the following feedback system:
+### Exercise 2
+
+Consider the following unity negative-feedback system:
 
 ```{figure} images/Rec2/Picture6.png
 ---
 width: 70%
-name: ex1.1
+name: fig:rec2_feedback_ex2
 ---
-Negative Feedback System with loop-gain $G(s)$.
+Unity negative-feedback system with open-loop transfer function $G(s)$.
 ```
 
+The open-loop transfer function is
 
-For which value of $k$ is the closed loop system stable?
+$$
+    G(s)=\frac{k}{s(s^2+s+1)(s+2)}.
+$$
+
+For which values of the real gain $k$ is the closed-loop system asymptotically stable?
 
 ### Solution
 
-The closed-loop system transfer function is
+The closed-loop transfer function is
 
 $$
- T(s)&=\frac{G(s)}{1+G(s)}\\
- &= \frac{k}{s(s^2+s+1)(s+2) + k}.
+    \begin{aligned}
+        T(s)&=\frac{G(s)}{1+G(s)}\\
+            &=\frac{k}{s(s^2+s+1)(s+2)+k}.
+    \end{aligned}
 $$
 
-
-
-
-
-The denominator of the closed-loop system transfer function is:
+The characteristic polynomial is
 
 $$
-p(s)=s^4+3s^3+3s^2+2s+k.
+    p(s)=s^4+3s^3+3s^2+2s+k.
 $$
 
-We use the Ruth stability test:
+We use the Routh stability test:
 
 $$
 \begin{array}{c|ccc}
-s^4&1&3&k\\
-s^3 & 3 & 2 \\
-s^2 & \frac{7}{3} & k \\
-s^1 & \frac{14-9k}{7}  \\
-s^0 & k   
+    s^4&1&3&k\\
+    s^3&3&2&0\\
+    s^2&\dfrac{7}{3}&k&0\\
+    s^1&\dfrac{14-9k}{7}&0&0\\
+    s^0&k&0&0
 \end{array}
 $$
 
@@ -342,128 +378,148 @@ The general table is
 
 $$
 \begin{array}{c|ccc}
-s^4 & 1 & 3 &k\\
-s^3 & 3 & 2 \\
-s^2 & b_1 & b_2 \\
-s^1 & c_1  \\
-s^0 & d_1 &  
+    s^4&1&3&k\\
+    s^3&3&2&0\\
+    s^2&b_1&b_2&0\\
+    s^1&c_1&0&0\\
+    s^0&d_1&0&0
 \end{array}
 $$
 
-In this case:
+In this case,
 
 ```{math}
-b_1 = \frac{3\cdot 3-1\cdot 2}{3}=\frac{9-2}{3}=\frac{7}{3}, \quad
-b_2 = \frac{3\cdot k-1\cdot0}{3}=k.
+    b_1=\frac{3\cdot3-1\cdot2}{3}=\frac{7}{3},
+    \qquad b_2=\frac{3k-1\cdot0}{3}=k.
 ```
 
 Moreover,
 
 $$
-c_1&=\frac{2\cdot\frac{7}{3}-3\cdot k}{\frac{7}{3}}\\
-   &=\frac{2\cdot 7-9\cdot k}{7}\\
-   &=\frac{14-9k}{7}.
+    \begin{aligned}
+        c_1&=\frac{b_1\cdot2-3b_2}{b_1}\\
+            &=\frac{\dfrac73\cdot2-3k}{\dfrac73}\\
+            &=\frac{14-9k}{7}.
+    \end{aligned}
 $$
 
-Finally, we have:
+Finally, assuming the preceding pivots are nonzero,
 
 ```{math}
-d_1 = \frac{\frac{14-9k}{7}\cdot k-0}{\frac{14-9k}{7}}=k.
+    d_1=\frac{c_1b_2-b_1\cdot0}{c_1}=b_2=k.
 ```
-
 :::
 
-Since the first three elements of the first column are positive, we need all the elements of the first column to be positive, thus:
+Since the first three entries of the first column are positive, the remaining entries must be strictly positive as well.
+
+From the $s^1$ row,
 
 $$
-2-\frac{8}{7}k > 0 \quad \rightarrow \quad k < \frac{14}{9}.
+    \frac{14-9k}{7}>0
+    \quad\Longleftrightarrow\quad
+    2-\frac97k>0
+    \quad\Longrightarrow\quad
+    k<\frac{14}{9}.
 $$
 
-From the last row:
+From the $s^0$ row,
 
 $$
-k > 0.
+    k>0.
 $$
 
-Combining the inequalities we obtain that the system is stable for:
+Combining these inequalities, the closed-loop system is asymptotically stable for
 
 $$
-0<k<\frac{14}{9}.
+    \boxed{0<k<\frac{14}{9}}.
 $$
 
+As in Exercise 1, neither endpoint is included: at $k=0$, $p(s)$ has a root at the origin, and at $k=14/9$ it has a pair of imaginary-axis roots.
 
-## Exercise -- Block Diagrams
+## Exercise — Block Diagrams
 
-Find the transfer function from input $u$ to output $y$ of the following diagram:
+Find the transfer function from input $u$ to output $y$ of the following block diagram:
 
 ```{figure} images/Rec2/Picture7.png
 ---
 width: 70%
-name: ex3.1
+name: fig:rec2_ex3_original
 ---
-
+The original block diagram.
 ```
-
-
 
 ## Solution
 
-We recognize known structures in this diagram: We have two negative feedback loops, and a parallel connection.
+We recognize three familiar structures in the diagram: two negative feedback loops and a parallel connection.
 
 ```{figure} images/Rec2/Picture8.png
 ---
 width: 70%
-name: ex3.2
+name: fig:rec2_ex3_structures
 ---
-
+Identifying the feedback loops and the parallel connection.
 ```
 
+We replace each connection with its equivalent transfer function, starting with the inner negative feedback loop containing $G_1$ and $H_1$:
 
-We replace each block with its transfer function, starting with the inner feedback loop:
+$$
+    \frac{G_1(s)}{1+G_1(s)H_1(s)}.
+$$
 
 ```{figure} images/Rec2/Picture9.png
 ---
 width: 70%
-name: ex3.3
+name: fig:rec2_ex3_inner
 ---
-
+Reduction of the inner negative feedback loop.
 ```
 
+Continuing with the parallel connection, we obtain the equivalent transfer function
 
-
-Continuing with the parallel connection:
+$$
+    G_2(s)+G_3(s).
+$$
 
 ```{figure} images/Rec2/Picture10.png
 ---
 width: 70%
-name: ex3.4
+name: fig:rec2_ex3_parallel
 ---
-
+Reduction of the parallel connection.
 ```
 
+The equivalent inner feedback block and the equivalent parallel block are now connected in series, so
 
-
-The upper feedback loop and parallel connection are now in series, so we have:
+$$
+    G(s)=\frac{G_1(s)}{1+G_1(s)H_1(s)}[G_2(s)+G_3(s)].
+$$
 
 ```{figure} images/Rec2/Picture11.png
 ---
 width: 70%
-name: ex3.5
+name: fig:rec2_ex3_series
 ---
-
+Reduction to a single negative feedback loop.
 ```
 
-
-We are only left with a closed-loop feedback system, so:
-
-$$
-    G(s)=\frac{G_1\big(G_2+G_3\big)}{1+G_1H_1}.
-$$
-
-Finally we have
+The remaining outer negative feedback loop consists of the forward transfer function $G(s)$ and the feedback transfer function $H_2(s)$. For compactness, we omit the argument $s$ in the following algebra.
 
 $$
-    T(s)&=\frac{G(s)}{1+G(s)H_2(s)}\\
-        &=\frac{\frac{G_1\big(G_2+G_3\big)}{1+G_1H_1}}{1+\frac{H_2H_1\big(G_2+G_3\big)}{1+G_1H_1}}\\
-        &=\frac{G_1\big(G_2+G_3\big)}{1+G_1\Big(H_1+H_2\big(G_1+G_2\big)\Big)}.
+    \begin{aligned}
+        T(s)&=\frac{G}{1+GH_2}\\
+            &=\frac{\dfrac{G_1(G_2+G_3)}{1+G_1H_1}}
+                    {1+\dfrac{H_2G_1(G_2+G_3)}{1+G_1H_1}}\\
+            &=\frac{G_1(G_2+G_3)}
+                    {1+G_1H_1+G_1H_2(G_2+G_3)}.
+    \end{aligned}
+$$
+
+Hence the required transfer function from the input to the output is
+
+$$
+    \boxed{
+        \frac{\hat{y}(s)}{\hat{u}(s)}
+        =\frac{G_1(s)[G_2(s)+G_3(s)]}
+        {1+G_1(s)\big(H_1(s)+H_2(s)[G_2(s)+G_3(s)]\big)}
+    }.
 $$

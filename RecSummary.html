@@ -34,9 +34,9 @@
     <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=a3416100" />
     <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=13237357" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css?v=be8a1c11" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
-    <link rel="stylesheet" type="text/css" href="_static/proof.css" />
+    <link rel="stylesheet" type="text/css" href="_static/proof.css?v=b4b7a797" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
   
   <!-- So that users can add custom icons -->
@@ -407,7 +407,7 @@
 <figure class="align-default" id="fig-system-b-2">
 <a class="reference internal image-reference" href="_images/s1.png"><img alt="_images/s1.png" src="_images/s1.png" style="width: 70%;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 15 </span><span class="caption-text">Negative Feedback Closed-Loop Block Diagram.</span><a class="headerlink" href="#fig-system-b-2" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 22 </span><span class="caption-text">Negative Feedback Closed-Loop Block Diagram.</span><a class="headerlink" href="#fig-system-b-2" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>where <span class="math notranslate nohighlight">\( r(t) \)</span> is the input signal, <span class="math notranslate nohighlight">\( y(t) \)</span> is the output signal, <span class="math notranslate nohighlight">\( u(t) \)</span> is the control signal, and <span class="math notranslate nohighlight">\( e(t) \)</span> is the error signal or the tracking signal:</p>
@@ -475,7 +475,7 @@ e(t) = r(t) - y(t).
 <figure class="align-default" id="id1">
 <a class="reference internal image-reference" href="_images/s2.png"><img alt="_images/s2.png" src="_images/s2.png" style="width: 70%;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 16 </span><span class="caption-text">Negative Feedback Closed-Loop Block Diagram.</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 23 </span><span class="caption-text">Negative Feedback Closed-Loop Block Diagram.</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>This system is equivalent to the system shown at the beginning of the document with the addition of a disturbance signal. Simply place the controller <span class="math notranslate nohighlight">\( C(s) \)</span> below, but it is still connected in the same line with <span class="math notranslate nohighlight">\( P(s) \)</span>. Note that the input <span class="math notranslate nohighlight">\( r(t) \)</span> enters the lower right part and the feedback enters the system in the same way as at the beginning of the document. Essentially, we can move the controller <span class="math notranslate nohighlight">\( C(s) \)</span> to the left of <span class="math notranslate nohighlight">\( P(s) \)</span> to obtain the system at the beginning of the document. Additionally, since <span class="math notranslate nohighlight">\( d = 0 \)</span>, the signals <span class="math notranslate nohighlight">\( v \)</span> and <span class="math notranslate nohighlight">\( u \)</span> merge into a single signal.</p>
@@ -486,7 +486,7 @@ e(t) = r(t) - y(t).
 <figure class="align-default" id="id2">
 <a class="reference internal image-reference" href="_images/s3.png"><img alt="_images/s3.png" src="_images/s3.png" style="width: 70%;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 17 </span><span class="caption-text">Negative Feedback Closed-Loop Block Diagram with disturbance signal.</span><a class="headerlink" href="#id2" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 24 </span><span class="caption-text">Negative Feedback Closed-Loop Block Diagram with disturbance signal.</span><a class="headerlink" href="#id2" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>When we work with a disturbance signal <span class="math notranslate nohighlight">\( d(t) \)</span>, we will use superposition between the disturbance signal and the reference/input signal <span class="math notranslate nohighlight">\( r(t) \)</span>. To calculate the transfer function between the disturbance signal and the output signal, we set the reference signal to zero.</p>
